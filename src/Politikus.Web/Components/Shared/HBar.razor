@@ -1,0 +1,28 @@
+@* Barre horizontale d'une série unique : libellé, barre proportionnelle, valeur en bout de barre. *@
+<div class="hbar" title="@($"{Label} : {ValueText}")">
+    <span class="hbar-label">
+        @if (Href is not null)
+        {
+            <a href="@Href">@Label</a>
+        }
+        else
+        {
+            @Label
+        }
+    </span>
+    <span class="hbar-track" aria-hidden="true">
+        <span class="hbar-fill" style="@($"width:{Width}%")"></span>
+    </span>
+    <span class="hbar-value">@ValueText</span>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public double Value { get; set; }
+    [Parameter] public double Max { get; set; } = 100;
+    [Parameter, EditorRequired] public string ValueText { get; set; } = "";
+    [Parameter] public string? Href { get; set; }
+
+    private string Width => (Max > 0 ? Math.Clamp(Value / Max * 100, 0, 100) : 0)
+        .ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+}

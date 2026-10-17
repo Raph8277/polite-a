@@ -1,0 +1,36 @@
+{
+  "pollster": "OpinionWay pour Les Échos et Radio Classique (Présitrack 2027, vague 3)",
+  "fieldworkStart": "2026-10-13",
+  "fieldworkEnd": "2026-10-14",
+  "sampleSize": 978,
+  "question": "Parmi les enjeux suivants, lesquels compteront le plus pour vous au moment de voter au premier tour de l'élection présidentielle ? (plusieurs réponses possibles)",
+  "sourceUrl": "https://f.dviz.factoviz.com/UserFiles/0/9/2/2027/OpinionWay%20pour%20Les%20Echos%20et%20Radio%20Classique%20-%20Barom%C3%A8tre%20Pr%C3%A9sitrack%202027%20Vague%203%20-%20Octobre%202026.pdf",
+  "groups": [
+    "Ensemble des électeurs",
+    "La France insoumise",
+    "Parti socialiste",
+    "Les Écologistes",
+    "Majorité présidentielle",
+    "Les Républicains",
+    "Rassemblement national",
+    "Sans préférence"
+  ],
+  "lowSampleGroups": [ "Les Écologistes" ],
+  "issues": [
+    { "name": "Le pouvoir d'achat",                  "values": [ 68, 66, 72, 58, 48, 68, 80, 69 ] },
+    { "name": "Le système de santé",                 "values": [ 56, 49, 70, 55, 65, 40, 52, 53 ] },
+    { "name": "La sécurité",                         "values": [ 54, 30, 43, 34, 56, 70, 67, 53 ] },
+    { "name": "La dette et les déficits",            "values": [ 45, 35, 44, 27, 67, 55, 46, 40 ] },
+    { "name": "Les retraites",                       "values": [ 45, 39, 52, 28, 45, 35, 44, 46 ] },
+    { "name": "L'immigration",                       "values": [ 42, 15, 23, 26, 30, 72, 72, 35 ] },
+    { "name": "L'éducation et la formation",         "values": [ 39, 40, 49, 40, 52, 34, 28, 36 ] },
+    { "name": "La fiscalité",                        "values": [ 33, 22, 34, 15, 36, 43, 32, 30 ] },
+    { "name": "L'emploi",                            "values": [ 33, 47, 31, 31, 23, 32, 31, 35 ] },
+    { "name": "Les inégalités sociales",             "values": [ 32, 73, 34, 63, 23, 27, 21, 30 ] },
+    { "name": "L'environnement",                     "values": [ 28, 47, 45, 59, 28, 23, 14, 28 ] },
+    { "name": "Le logement",                         "values": [ 23, 41, 20, 23, 18, 31, 15, 22 ] },
+    { "name": "Le rôle de la France dans le monde",  "values": [ 17, 11, 16, 15, 34, 20, 14, 11 ] },
+    { "name": "L'intelligence artificielle",         "values": [ 12, 9, 6, 18, 21, 8, 13, 12 ] },
+    { "name": "La construction européenne",          "values": [ 12, 7, 17, 16, 27, 7, 8, 7 ] }
+  ]
+}

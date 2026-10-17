@@ -1,0 +1,256 @@
+[
+    {
+        "pollster":  "OpinionWay",
+        "fieldworkStart":  "2026-10-13",
+        "fieldworkEnd":  "2026-10-14",
+        "sampleSize":  1043,
+        "scenario":  "Philippe, sans Attal",
+        "sourceUrl":  "https://f.dviz.factoviz.com/UserFiles/0/9/2/2027/OpinionWay%20pour%20Les%20Echos%20et%20Radio%20Classique%20-%20Barom%C3%A8tre%20Pr%C3%A9sitrack%202027%20Vague%203%20-%20Octobre%202026.pdf",
+        "results":  [
+                        {
+                            "candidateId":  "marine-le-pen",
+                            "percent":  35
+                        },
+                        {
+                            "candidateId":  "edouard-philippe",
+                            "percent":  15
+                        },
+                        {
+                            "candidateId":  "raphael-glucksmann",
+                            "percent":  15
+                        },
+                        {
+                            "candidateId":  "jean-luc-melenchon",
+                            "percent":  15
+                        },
+                        {
+                            "candidateId":  "bruno-retailleau",
+                            "percent":  8
+                        },
+                        {
+                            "candidateId":  "eric-zemmour",
+                            "percent":  4
+                        },
+                        {
+                            "candidateId":  "marine-tondelier",
+                            "percent":  3
+                        },
+                        {
+                            "candidateId":  "fabien-roussel",
+                            "percent":  2
+                        },
+                        {
+                            "candidateId":  "nicolas-dupont-aignan",
+                            "percent":  2
+                        },
+                        {
+                            "candidateId":  "nathalie-arthaud",
+                            "percent":  1
+                        }
+                    ]
+    },
+    {
+        "pollster":  "OpinionWay",
+        "fieldworkStart":  "2026-10-13",
+        "fieldworkEnd":  "2026-10-14",
+        "sampleSize":  1043,
+        "scenario":  "Attal, sans Philippe",
+        "sourceUrl":  "https://f.dviz.factoviz.com/UserFiles/0/9/2/2027/OpinionWay%20pour%20Les%20Echos%20et%20Radio%20Classique%20-%20Barom%C3%A8tre%20Pr%C3%A9sitrack%202027%20Vague%203%20-%20Octobre%202026.pdf",
+        "results":  [
+                        {
+                            "candidateId":  "marine-le-pen",
+                            "percent":  37
+                        },
+                        {
+                            "candidateId":  "raphael-glucksmann",
+                            "percent":  16
+                        },
+                        {
+                            "candidateId":  "jean-luc-melenchon",
+                            "percent":  15
+                        },
+                        {
+                            "candidateId":  "gabriel-attal",
+                            "percent":  11
+                        },
+                        {
+                            "candidateId":  "bruno-retailleau",
+                            "percent":  9
+                        },
+                        {
+                            "candidateId":  "eric-zemmour",
+                            "percent":  4
+                        },
+                        {
+                            "candidateId":  "marine-tondelier",
+                            "percent":  3
+                        },
+                        {
+                            "candidateId":  "fabien-roussel",
+                            "percent":  2
+                        },
+                        {
+                            "candidateId":  "nicolas-dupont-aignan",
+                            "percent":  2
+                        },
+                        {
+                            "candidateId":  "nathalie-arthaud",
+                            "percent":  1
+                        }
+                    ]
+    },
+    {
+        "pollster":  "OpinionWay",
+        "fieldworkStart":  "2026-10-13",
+        "fieldworkEnd":  "2026-10-14",
+        "sampleSize":  1043,
+        "scenario":  "Philippe et Attal",
+        "sourceUrl":  "https://f.dviz.factoviz.com/UserFiles/0/9/2/2027/OpinionWay%20pour%20Les%20Echos%20et%20Radio%20Classique%20-%20Barom%C3%A8tre%20Pr%C3%A9sitrack%202027%20Vague%203%20-%20Octobre%202026.pdf",
+        "results":  [
+                        {
+                            "candidateId":  "marine-le-pen",
+                            "percent":  35
+                        },
+                        {
+                            "candidateId":  "jean-luc-melenchon",
+                            "percent":  14
+                        },
+                        {
+                            "candidateId":  "raphael-glucksmann",
+                            "percent":  13
+                        },
+                        {
+                            "candidateId":  "edouard-philippe",
+                            "percent":  12
+                        },
+                        {
+                            "candidateId":  "gabriel-attal",
+                            "percent":  7
+                        },
+                        {
+                            "candidateId":  "bruno-retailleau",
+                            "percent":  7
+                        },
+                        {
+                            "candidateId":  "eric-zemmour",
+                            "percent":  4
+                        },
+                        {
+                            "candidateId":  "marine-tondelier",
+                            "percent":  3
+                        },
+                        {
+                            "candidateId":  "fabien-roussel",
+                            "percent":  3
+                        },
+                        {
+                            "candidateId":  "nicolas-dupont-aignan",
+                            "percent":  2
+                        },
+                        {
+                            "candidateId":  "nathalie-arthaud",
+                            "percent":  0.5
+                        }
+                    ]
+    },
+    {
+        "pollster":  "Ifop",
+        "fieldworkStart":  "2026-10-12",
+        "fieldworkEnd":  "2026-10-14",
+        "sampleSize":  1525,
+        "scenario":  "Attal, sans Philippe",
+        "sourceUrl":  "https://www.sudradio.fr/ifop/exclu-presidentielle-2027-glucksmann-grignote-le-pen-reste-intouchable",
+        "results":  [
+                        {
+                            "candidateId":  "marine-le-pen",
+                            "percent":  36
+                        },
+                        {
+                            "candidateId":  "jean-luc-melenchon",
+                            "percent":  17
+                        },
+                        {
+                            "candidateId":  "raphael-glucksmann",
+                            "percent":  16
+                        },
+                        {
+                            "candidateId":  "gabriel-attal",
+                            "percent":  13
+                        },
+                        {
+                            "candidateId":  "bruno-retailleau",
+                            "percent":  8
+                        },
+                        {
+                            "candidateId":  "eric-zemmour",
+                            "percent":  3
+                        },
+                        {
+                            "candidateId":  "nicolas-dupont-aignan",
+                            "percent":  2
+                        },
+                        {
+                            "candidateId":  "marine-tondelier",
+                            "percent":  2
+                        },
+                        {
+                            "candidateId":  "nathalie-arthaud",
+                            "percent":  0.5
+                        },
+                        {
+                            "candidateId":  "fabien-roussel",
+                            "percent":  2.5
+                        }
+                    ]
+    },
+    {
+        "pollster":  "Ifop",
+        "fieldworkStart":  "2026-10-12",
+        "fieldworkEnd":  "2026-10-14",
+        "sampleSize":  1525,
+        "scenario":  "Philippe, sans Attal",
+        "sourceUrl":  "https://www.sudradio.fr/ifop/exclu-presidentielle-2027-glucksmann-grignote-le-pen-reste-intouchable",
+        "results":  [
+                        {
+                            "candidateId":  "marine-le-pen",
+                            "percent":  35
+                        },
+                        {
+                            "candidateId":  "edouard-philippe",
+                            "percent":  18
+                        },
+                        {
+                            "candidateId":  "jean-luc-melenchon",
+                            "percent":  16
+                        },
+                        {
+                            "candidateId":  "raphael-glucksmann",
+                            "percent":  13.5
+                        },
+                        {
+                            "candidateId":  "bruno-retailleau",
+                            "percent":  6.5
+                        },
+                        {
+                            "candidateId":  "fabien-roussel",
+                            "percent":  3
+                        },
+                        {
+                            "candidateId":  "eric-zemmour",
+                            "percent":  3
+                        },
+                        {
+                            "candidateId":  "marine-tondelier",
+                            "percent":  2.5
+                        },
+                        {
+                            "candidateId":  "nicolas-dupont-aignan",
+                            "percent":  2
+                        },
+                        {
+                            "candidateId":  "nathalie-arthaud",
+                            "percent":  0.5
+                        }
+                    ]
+    }
+]

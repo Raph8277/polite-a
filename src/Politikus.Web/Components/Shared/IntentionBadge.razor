@@ -1,0 +1,35 @@
+@using System.Globalization
+@using Politikus.Web.Services
+
+@* Intention de vote affichée de façon neutre et identique pour tous les candidats. *@
+<MudTooltip Text="@TooltipText">
+    <MudChip T="string" Size="@Size" Variant="@(Value is null ? Variant.Text : Variant.Outlined)" Color="Color.Default"
+             Class="ma-0 intention-badge" aria-label="@($"Intentions de vote : {Text}")">
+        @Text
+    </MudChip>
+</MudTooltip>
+
+@code {
+    /// <summary>Classement de référence (moyenne des sondages récents).</summary>
+    [Parameter] public RankedCandidate? Ranked { get; set; }
+
+    /// <summary>Valeur explicite (ex. un scénario précis) ; prioritaire sur <see cref="Ranked"/>.</summary>
+    [Parameter] public double? Percent { get; set; }
+
+    [Parameter] public string? Tooltip { get; set; }
+    [Parameter] public Size Size { get; set; } = Size.Small;
+
+    private double? Value => Percent ?? Ranked?.Intention;
+
+    private string Text => Value is { } v ? Format(v) : "non testé";
+
+    private string TooltipText => Tooltip ?? (Value is null
+        ? "Non testé dans les sondages récents"
+        : $"Moyenne de {Ranked?.ScenarioCount} scénario(s) des sondages récents");
+
+    /// <summary>Format commun : « 15,5 % » (espace fine insécable).</summary>
+    public static string Format(double pct) =>
+        string.Create(CultureInfo.GetCultureInfo("fr-FR"), $"{pct:0.#} %");
+
+    public static string Format(double? pct) => pct is { } v ? Format(v) : "non testé";
+}

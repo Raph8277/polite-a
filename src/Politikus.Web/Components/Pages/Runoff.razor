@@ -1,0 +1,132 @@
+@page "/second-tour"
+@using Politikus.Web.Components.Shared
+@using Politikus.Web.Models
+@using Politikus.Web.Services
+@inject ICandidateRepository Repo
+
+<PageTitle>Second tour – Politikus</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-1">Scénarios de second tour</MudText>
+<MudText Class="mud-text-secondary mb-3">
+    Les duels testés par les instituts de sondage, et qui est en tête dans chacun.
+</MudText>
+
+<MudAlert Severity="Severity.Info" Dense="true" Class="mb-4">
+    Les intentions de vote mesurent un rapport de force à un moment donné et ne sont pas des prédictions :
+    elles ne désignent pas de vainqueur. Marge d'erreur d'environ ±@RunoffAnalysis.MarginOfErrorPoints points par score,
+    soit jusqu'à @(2 * RunoffAnalysis.MarginOfErrorPoints) points sur l'écart.
+</MudAlert>
+
+@if (_duels.Count == 0)
+{
+    <MudAlert Severity="Severity.Info">Aucun sondage de second tour pour le moment.</MudAlert>
+}
+else
+{
+    <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-3">
+        Duels du plus au moins plausible d'après les intentions de vote au premier tour. Chiffres : moyenne des sondages
+        des @RunoffAnalysis.WindowDays derniers jours de chaque duel.
+    </MudText>
+
+    <MudGrid>
+        @foreach (var d in _duels)
+        {
+            <MudItem xs="12" md="6">
+                <MudPaper Outlined="true" Class="pa-4 h-100 viz-card">
+                    <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2" Class="mb-2">
+                        <CandidateAvatar Candidate="d.A" />
+                        <MudText Typo="Typo.h6" Class="flex-grow-1">@d.A.Name <span class="mud-text-secondary">contre</span> @d.B.Name</MudText>
+                        <CandidateAvatar Candidate="d.B" />
+                    </MudStack>
+
+                    <DuelBar A="d.A" B="d.B" PercentA="d.AverageA" PercentB="d.AverageB" />
+
+                    <MudText Typo="Typo.body2" Class="mt-2">
+                        @if (d.Leader is { } leader)
+                        {
+                            <span><b>@leader.Name en tête</b> de @Points(d.Gap)</span>
+                        }
+                        else
+                        {
+                            <b>Égalité</b>
+                        }
+                        @if (d.WithinMargin)
+                        {
+                            <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Icon="@Icons.Material.Outlined.Info" Class="ml-1">
+                                Écart dans la marge d'erreur
+                            </MudChip>
+                        }
+                    </MudText>
+                    <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-3">
+                        @($"{d.RecentPollCount} sondage(s) récent(s), dernier terrain le {d.LatestFieldwork:dd/MM/yyyy} · {d.History.Count} sondage(s) au total")
+                    </MudText>
+
+                    <MudText Typo="Typo.subtitle2">Évolution du score de @d.A.Name</MudText>
+                    <DuelTrend Points="d.History" NameA="@d.A.Name" NameB="@d.B.Name" />
+
+                    <MudExpansionPanels Elevation="0" Class="mt-2">
+                        <MudExpansionPanel Text="@($"Tous les sondages ({d.History.Count})")">
+                            <div class="table-scroll">
+                                <MudSimpleTable Dense="true">
+                                    <thead>
+                                        <tr><th>Institut</th><th>Terrain</th><th>@LastName(d.A)</th><th>@LastName(d.B)</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var p in d.History.Reverse())
+                                        {
+                                            <tr>
+                                                <td><MudLink Href="@p.SourceUrl" Target="_blank" rel="noopener" aria-label="@($"{p.Pollster} (source, nouvel onglet)")">@p.Pollster</MudLink></td>
+                                                <td class="text-nowrap">@p.Date.ToString("dd/MM/yy")</td>
+                                                <td>@IntentionBadge.Format(p.PercentA)</td>
+                                                <td>@IntentionBadge.Format(p.PercentB)</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </MudSimpleTable>
+                            </div>
+                        </MudExpansionPanel>
+                    </MudExpansionPanels>
+                </MudPaper>
+            </MudItem>
+        }
+    </MudGrid>
+
+    @if (_untested.Count > 0)
+    {
+        <MudText Typo="Typo.h6" Class="mt-6 mb-1">Duels non testés</MudText>
+        <MudText Typo="Typo.body2" Class="mud-text-secondary">
+            Aucun sondage récent n'a testé de second tour avec :
+            @string.Join(", ", _untested.Select(c => c.Name)).
+        </MudText>
+    }
+
+    <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-4">
+        Source des données : sondages publiés par les instituts (liens dans chaque tableau), compilés à partir de
+        <MudLink Href="https://en.wikipedia.org/wiki/Opinion_polling_for_the_2027_French_presidential_election#Second_round" Target="_blank" rel="noopener" Typo="Typo.caption">Wikipédia</MudLink>.
+    </MudText>
+}
+
+@code {
+    private IReadOnlyList<RunoffDuel> _duels = [];
+    private IReadOnlyList<Candidate> _untested = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var ranking = await Repo.GetRankedAsync();
+        _duels = RunoffAnalysis.OrderByPlausibility(
+            RunoffAnalysis.Duels(await Repo.GetRunoffsAsync(), ranking.Select(r => r.Candidate)), ranking);
+
+        // Candidats bien placés au premier tour (≥ 5 %) jamais testés au second.
+        var tested = _duels.SelectMany(d => new[] { d.A.Id, d.B.Id }).ToHashSet();
+        _untested = ranking.Where(r => r.Intention >= 5 && !tested.Contains(r.Candidate.Id)).Select(r => r.Candidate).ToList();
+    }
+
+    private static string LastName(Candidate c)
+    {
+        var i = c.Name.IndexOf(' ');
+        return i < 0 ? c.Name : c.Name[(i + 1)..];
+    }
+
+    internal static string Points(double gap) =>
+        string.Create(System.Globalization.CultureInfo.GetCultureInfo("fr-FR"), $"{gap:0.#} point{(gap >= 2 ? "s" : "")}");
+}

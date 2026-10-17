@@ -1,0 +1,159 @@
+﻿@page "/"
+@using Politikus.Web.Components.Shared
+@using Politikus.Web.Models
+@using Politikus.Web.Services
+@inject ICandidateRepository Repo
+
+<PageTitle>Candidats – Politikus</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-1">Candidats à la présidentielle 2027</MudText>
+<MudText Class="mud-text-secondary mb-4">
+    Classés par intention de vote au premier tour. Retrouvez et comparez leurs programmes.
+</MudText>
+
+@if (_polls.Count > 0)
+{
+    <MudSelect T="int" @bind-Value="_pollIndex" Label="Intentions de vote (1er tour)"
+               Variant="Variant.Outlined" Margin="Margin.Dense" Class="mb-1">
+        <MudSelectItem T="int" Value="-1">Moyenne des sondages récents (classement de référence)</MudSelectItem>
+        @for (var i = 0; i < _polls.Count; i++)
+        {
+            var index = i;
+            <MudSelectItem T="int" Value="@index">@_polls[index].Label</MudSelectItem>
+        }
+    </MudSelect>
+    <MudText Typo="Typo.caption" Class="mud-text-secondary mb-3 d-block">
+        @if (SelectedPoll is { } poll)
+        {
+            @($"{poll.SampleSize:N0} personnes interrogées · ")
+            <MudLink Href="@poll.SourceUrl" Target="_blank" Typo="Typo.caption">Source</MudLink>
+            @(". Chiffres et ordre propres à ce scénario.")
+        }
+        else
+        {
+            @($"Moyenne des scénarios où chaque candidat est testé ({string.Join(", ", _recentPollsters)}).")
+        }
+    </MudText>
+}
+@if (SelectedPoll is null)
+{
+    <RankingNote />
+}
+
+<MudGrid Class="mb-4">
+    <MudItem xs="12" md="6">
+        <MudTextField @bind-Value="_search" Immediate="true" Placeholder="Rechercher un candidat ou un parti"
+                      Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search"
+                      Variant="Variant.Outlined" Margin="Margin.Dense" Clearable="true" />
+    </MudItem>
+    <MudItem xs="6" md="3">
+        <MudSelect T="PoliticalOrientation?" @bind-Value="_orientation" Label="Orientation" Clearable="true"
+                   Variant="Variant.Outlined" Margin="Margin.Dense">
+            @foreach (var o in Enum.GetValues<PoliticalOrientation>())
+            {
+                <MudSelectItem T="PoliticalOrientation?" Value="@o">@Labels.Of(o)</MudSelectItem>
+            }
+        </MudSelect>
+    </MudItem>
+    <MudItem xs="6" md="3">
+        <MudSelect T="CandidacyStatus?" @bind-Value="_status" Label="Statut" Clearable="true"
+                   Variant="Variant.Outlined" Margin="Margin.Dense">
+            @foreach (var s in Enum.GetValues<CandidacyStatus>())
+            {
+                <MudSelectItem T="CandidacyStatus?" Value="@s">@Labels.Of(s)</MudSelectItem>
+            }
+        </MudSelect>
+    </MudItem>
+</MudGrid>
+
+@if (!Filtered.Any())
+{
+    <MudAlert Severity="Severity.Info">Aucun candidat ne correspond à ces critères.</MudAlert>
+}
+else
+{
+    <MudGrid>
+        @foreach (var (r, pct) in Filtered)
+        {
+            var c = r.Candidate;
+            <MudItem xs="12" sm="6" md="4">
+                <MudCard Class="h-100">
+                    <MudCardHeader>
+                        <CardHeaderAvatar>
+                            <CandidateAvatar Candidate="c" Size="Size.Large" />
+                        </CardHeaderAvatar>
+                        <CardHeaderContent>
+                            <MudText Typo="Typo.h6">@c.Name</MudText>
+                            <MudText Typo="Typo.body2" Class="mud-text-secondary">@c.Party</MudText>
+                        </CardHeaderContent>
+                        <CardHeaderActions>
+                            @if (SelectedPoll is { } poll)
+                            {
+                                <IntentionBadge Percent="pct" Size="Size.Medium"
+                                                Tooltip="@(pct is null ? "Non testé dans ce scénario" : $"{poll.Pollster} · {poll.Scenario}")" />
+                            }
+                            else
+                            {
+                                <IntentionBadge Ranked="r" Size="Size.Medium" />
+                            }
+                        </CardHeaderActions>
+                    </MudCardHeader>
+                    <MudCardContent>
+                        <MudStack Row="true" Spacing="1" Wrap="Wrap.Wrap" Class="mb-2">
+                            <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Class="ma-0">@Labels.Of(c.Orientation)</MudChip>
+                            <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Class="ma-0">@Labels.Of(c.Status)</MudChip>
+                            <UnverifiedChip Candidate="c" />
+                        </MudStack>
+                        <MudText Typo="Typo.body2">@c.Summary</MudText>
+                        <MudText Typo="Typo.caption" Class="mud-text-secondary mt-2 d-block">
+                            @(c.Proposals.Count switch
+                            {
+                                0 => "Programme à renseigner",
+                                1 => "1 proposition sourcée",
+                                var n => $"{n} propositions sourcées"
+                            })
+                        </MudText>
+                    </MudCardContent>
+                    <MudCardActions>
+                        <MudButton Href="@($"/candidat/{c.Id}")" Variant="Variant.Text" Color="Color.Primary">Voir le programme</MudButton>
+                    </MudCardActions>
+                </MudCard>
+            </MudItem>
+        }
+    </MudGrid>
+}
+
+@code {
+    private string? _search;
+    private PoliticalOrientation? _orientation;
+    private CandidacyStatus? _status;
+
+    private IReadOnlyList<RankedCandidate> _ranked = [];
+    private IReadOnlyList<Poll> _polls = [];
+    private IReadOnlyList<string> _recentPollsters = [];
+    private int _pollIndex = -1;
+
+    private Poll? SelectedPoll => _pollIndex >= 0 && _pollIndex < _polls.Count ? _polls[_pollIndex] : null;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _polls = await Repo.GetPollsAsync();
+        _ranked = CandidateRanking.Rank(await Repo.GetAllAsync(), _polls);
+        _recentPollsters = CandidateRanking.RecentPolls(_polls).Select(p => p.Pollster).Distinct().ToList();
+    }
+
+    // Pourcentage affiché : celui du scénario choisi, sinon la moyenne de référence.
+    private double? PercentOf(RankedCandidate r) => SelectedPoll is { } poll
+        ? poll.Results.FirstOrDefault(x => x.CandidateId == r.Candidate.Id)?.Percent
+        : r.Intention;
+
+    // Tri stable : le classement de référence départage les égalités et les non-testés.
+    private IEnumerable<(RankedCandidate Ranked, double? Percent)> Filtered => _ranked
+        .Where(r => string.IsNullOrWhiteSpace(_search)
+                    || r.Candidate.Name.Contains(_search, StringComparison.CurrentCultureIgnoreCase)
+                    || r.Candidate.Party.Contains(_search, StringComparison.CurrentCultureIgnoreCase))
+        .Where(r => _orientation is null || r.Candidate.Orientation == _orientation)
+        .Where(r => _status is null || r.Candidate.Status == _status)
+        .Select(r => (r, PercentOf(r)))
+        .OrderByDescending(x => x.Item2 ?? -1);
+}

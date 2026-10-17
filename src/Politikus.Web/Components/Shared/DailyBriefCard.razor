@@ -1,0 +1,62 @@
+@using System.Globalization
+@using Politikus.Web.Models
+@using Politikus.Web.Services.Watch
+@inject DailyBriefService Briefs
+
+@* « Le point du jour » : n'apparaît que si un résumé récent existe (clé d'API Claude configurée). *@
+@if (_brief is not null)
+{
+    <MudPaper Outlined="true" Class="@($"pa-4 {Class}")">
+        <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Wrap="Wrap.Wrap" Spacing="1">
+            <MudText Typo="Typo.h6">@Heading</MudText>
+            <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Icon="@Icons.Material.Filled.AutoAwesome" Class="ma-0">
+                Résumé automatique
+            </MudChip>
+        </MudStack>
+        <ul class="brief-points">
+            @foreach (var point in _points)
+            {
+                <li>
+                    @point.Text
+                    <span class="brief-sources">
+                        @foreach (var s in point.Sources)
+                        {
+                            <a href="@s.Url" target="_blank" rel="noopener" title="@s.Title"
+                               aria-label="@($"{s.Title} — {s.Source} (nouvel onglet)")">@s.Source</a>
+                        }
+                    </span>
+                </li>
+            }
+        </ul>
+        <MudText Typo="Typo.caption" Class="mud-text-secondary d-block">
+            Rédigé par IA (@_brief.Model) à @ParisTime.ToParis(_brief.CreatedUtc).ToString("HH:mm"), à partir des seuls titres et chapôs de
+            @_brief.ArticleCount articles du fil. Peut contenir des erreurs : chaque point renvoie à ses articles d'origine.
+        </MudText>
+    </MudPaper>
+}
+
+@code {
+    [Parameter] public string? Class { get; set; }
+
+    private DailyBrief? _brief;
+    private IReadOnlyList<BriefPoint> _points = [];
+
+    private string Heading
+    {
+        get
+        {
+            var today = DateOnly.FromDateTime(ParisTime.Now);
+            if (_brief!.Day == today) return "Le point du jour";
+            return "Le point du " + _brief.Day.ToString("d MMMM", CultureInfo.GetCultureInfo("fr-FR"));
+        }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        var brief = await Briefs.GetLatestAsync();
+        // Au-delà de deux jours, le résumé n'est plus « le point » de l'actualité : on ne l'affiche pas.
+        if (brief is null || brief.Day < DateOnly.FromDateTime(ParisTime.Now).AddDays(-2)) return;
+        _brief = brief;
+        _points = DailyBriefService.Points(brief);
+    }
+}

@@ -1,0 +1,51 @@
+@using Politikus.Web.Models
+
+@* Liste d'articles groupés par jour (heure de Paris). Mode compact : sans chapô ni étiquettes. *@
+@if (Items.Count == 0)
+{
+    <MudText Typo="Typo.body2" Class="mud-text-secondary"><i>@EmptyText</i></MudText>
+}
+else
+{
+    @foreach (var day in Items.GroupBy(i => ParisTime.ToParis(i.PublishedUtc).Date))
+    {
+        <MudText Typo="Typo.overline" Class="mud-text-secondary d-block mt-2">@ParisTime.DayLabel(day.Key)</MudText>
+        @foreach (var item in day)
+        {
+            <article class="news-item">
+                <div class="news-meta">
+                    <span class="news-time">@ParisTime.ToParis(item.PublishedUtc).ToString("HH:mm")</span>
+                    <span class="news-source">@item.Source</span>
+                </div>
+                <div>
+                    <a href="@item.Url" target="_blank" rel="noopener" class="news-title"
+                       aria-label="@($"{item.Title} — {item.Source} (nouvel onglet)")">@item.Title</a>
+                    @if (!Compact && item.Summary is not null)
+                    {
+                        <MudText Typo="Typo.body2" Class="mud-text-secondary">@item.Summary</MudText>
+                    }
+                    @if (!Compact && Candidates is not null && item.CandidateIds.Count > 0)
+                    {
+                        <div class="news-tags">
+                            @foreach (var id in item.CandidateIds.Where(Candidates.ContainsKey))
+                            {
+                                <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Class="ma-0"
+                                         Href="@($"/candidat/{id}")">@Candidates[id]</MudChip>
+                            }
+                        </div>
+                    }
+                </div>
+            </article>
+        }
+    }
+}
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<NewsItem> Items { get; set; } = [];
+
+    /// <summary>Identifiant → nom, pour afficher les candidats cités.</summary>
+    [Parameter] public IReadOnlyDictionary<string, string>? Candidates { get; set; }
+
+    [Parameter] public bool Compact { get; set; }
+    [Parameter] public string EmptyText { get; set; } = "Aucun article pour le moment.";
+}

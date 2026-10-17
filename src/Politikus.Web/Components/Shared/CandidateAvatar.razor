@@ -1,0 +1,18 @@
+@using Politikus.Web.Models
+
+<MudAvatar Size="Size" Color="Color.Default" Style="@Style">
+    @if (Candidate.PhotoUrl is not null)
+    {
+        <MudImage Src="@Candidate.PhotoUrl" Alt="@($"Photo de {Candidate.Name}")" ObjectFit="ObjectFit.Cover" Fluid="true" Class="candidate-photo" />
+    }
+    else
+    {
+        @Candidate.Name[0]
+    }
+</MudAvatar>
+
+@code {
+    [Parameter, EditorRequired] public Candidate Candidate { get; set; } = default!;
+    [Parameter] public Size Size { get; set; } = Size.Medium;
+    [Parameter] public string? Style { get; set; }
+}
