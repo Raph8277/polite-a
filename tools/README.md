@@ -1,6 +1,6 @@
 # Outils de données
 
-Les fichiers `src/Politikus.Web/Data/*.json` sont la référence éditoriale de Politikus. Ils sont générés par ces scripts, à lancer depuis Windows PowerShell :
+Les fichiers `src/Politeia.Web/Data/*.json` sont la référence éditoriale de Politeïa. Ils sont générés par ces scripts, à lancer depuis Windows PowerShell :
 
 | Script | Produit | Source |
 |---|---|---|

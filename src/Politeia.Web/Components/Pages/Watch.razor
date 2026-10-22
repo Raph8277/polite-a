@@ -1,0 +1,318 @@
+@page "/veille"
+@implements IDisposable
+@using System.Security.Cryptography
+@using System.Text
+@using System.Text.Json
+@using Politeia.Web.Components.Shared
+@using Politeia.Web.Models
+@using Politeia.Web.Services.Watch
+@inject IReviewStore Reviews
+@inject WatchStatus Jobs
+@inject ReferencePublisher Publisher
+@inject DailyBriefService Briefs
+@inject ClaudeClient Claude
+@inject IWebHostEnvironment Env
+@inject Microsoft.Extensions.Options.IOptions<WatchOptions> Options
+@inject ISnackbar Snackbar
+
+<PageTitle>Veille – Politeïa</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-1">Veille</MudText>
+<MudText Class="mud-text-secondary mb-4">
+    Ce que les tâches automatiques ont repéré : sondages, personnalités candidates, pages programmes modifiées.
+    Rien n'est publié sans validation ; vérifiez chaque élément à sa source avant de le publier.
+</MudText>
+
+@if (!_unlocked)
+{
+    @if (string.IsNullOrEmpty(Options.Value.AdminKey))
+    {
+        <MudAlert Severity="Severity.Warning">
+            Page fermée : définissez <code>Watch:AdminKey</code> (secrets utilisateur ou variable d'environnement) pour l'ouvrir hors développement.
+        </MudAlert>
+    }
+    else
+    {
+        <MudPaper Outlined="true" Class="pa-4" Style="max-width:420px">
+            <MudTextField @bind-Value="_key" Label="Clé d'administration" InputType="InputType.Password"
+                          Variant="Variant.Outlined" Margin="Margin.Dense" OnKeyUp="@(e => e.Key == "Enter" ? Unlock() : Task.CompletedTask)" />
+            @if (_keyError)
+            {
+                <MudText Typo="Typo.caption" Color="Color.Error">Clé incorrecte.</MudText>
+            }
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="mt-3" OnClick="Unlock">Ouvrir</MudButton>
+        </MudPaper>
+    }
+}
+else
+{
+    <MudTabs Elevation="0" Outlined="true" Rounded="true" TabPanelsClass="pa-4" @bind-ActivePanelIndex="_tab">
+        <MudTabPanel Text="@($"À valider ({_pending.Count})")">
+            @if (_pending.Count == 0)
+            {
+                <MudText Class="mud-text-secondary"><i>Rien à valider pour le moment.</i></MudText>
+            }
+            @foreach (var group in _pending.GroupBy(i => i.Kind).OrderBy(g => g.Key))
+            {
+                <MudText Typo="Typo.h6" Class="mt-2">@KindTitle(group.Key) (@group.Count())</MudText>
+                <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-2">@KindHelp(group.Key)</MudText>
+                @foreach (var item in group)
+                {
+                    <MudPaper Outlined="true" Class="pa-3 mb-3 review-item">
+                        <MudText Typo="Typo.subtitle1"><b>@item.Title</b></MudText>
+                        <MudText Typo="Typo.caption" Class="mud-text-secondary d-block">
+                            Repéré @ParisTime.Ago(item.DetectedUtc)@(item.UpdatedUtc > item.DetectedUtc.AddMinutes(1) ? $" · mis à jour {ParisTime.Ago(item.UpdatedUtc)}" : "")
+                        </MudText>
+                        @if (item.Detail is not null)
+                        {
+                            <MudText Typo="Typo.body2" Class="review-detail mt-2">@item.Detail</MudText>
+                        }
+                        @if (item.Kind == ReviewKind.Candidate)
+                        {
+                            <ul class="review-evidence mt-2">
+                                @foreach (var e in EvidenceOf(item))
+                                {
+                                    <li>
+                                        <span class="mud-text-secondary">@ParisTime.ToParis(e.DateUtc).ToString("dd/MM") · @e.Source ·</span>
+                                        <a href="@e.Url" target="_blank" rel="noopener">@e.Title</a>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                        <MudStack Row="true" Spacing="2" AlignItems="AlignItems.Center" Wrap="Wrap.Wrap" Class="mt-3">
+                            <MudButton Size="Size.Small" Variant="Variant.Filled" Color="Color.Primary" Disabled="_busy"
+                                       OnClick="@(() => Accept(item))">@AcceptLabel(item.Kind)</MudButton>
+                            <MudButton Size="Size.Small" Variant="Variant.Outlined" Disabled="_busy"
+                                       OnClick="@(() => Decide(item, ReviewStatus.Dismissed))">Écarter</MudButton>
+                            @if (item.SourceUrl is not null)
+                            {
+                                <MudLink Href="@item.SourceUrl" Target="_blank" rel="noopener" Typo="Typo.body2"
+                                         aria-label="Vérifier la source (nouvel onglet)">
+                                    Vérifier la source <MudIcon Icon="@Icons.Material.Filled.OpenInNew" Size="Size.Small" Style="vertical-align:middle" />
+                                </MudLink>
+                            }
+                        </MudStack>
+                    </MudPaper>
+                }
+            }
+        </MudTabPanel>
+
+        <MudTabPanel Text="Traités">
+            @if (_decided.Count == 0)
+            {
+                <MudText Class="mud-text-secondary"><i>Aucune décision pour le moment.</i></MudText>
+            }
+            else
+            {
+                <div class="table-scroll">
+                    <MudSimpleTable Dense="true">
+                        <thead><tr><th>Décision</th><th>Type</th><th>Élément</th><th></th></tr></thead>
+                        <tbody>
+                            @foreach (var item in _decided)
+                            {
+                                <tr>
+                                    <td class="text-nowrap">
+                                        @(item.Status == ReviewStatus.Accepted ? (item.IsPublishable ? "Publié" : "Retenu") : "Écarté")
+                                        <span class="mud-text-secondary"> · @ParisTime.ToParis(item.DecidedUtc ?? item.UpdatedUtc).ToString("dd/MM HH:mm")</span>
+                                    </td>
+                                    <td>@KindTitle(item.Kind)</td>
+                                    <td>@item.Title</td>
+                                    <td>
+                                        @if (item.Status == ReviewStatus.Dismissed || !item.IsPublishable)
+                                        {
+                                            <MudButton Size="Size.Small" Variant="Variant.Text" Disabled="_busy"
+                                                       OnClick="@(() => Decide(item, ReviewStatus.Pending))">Remettre à valider</MudButton>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </MudSimpleTable>
+                </div>
+                <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-2">
+                    Les sondages et propositions publiés ici sont réappliqués à chaque démarrage. Pour les rendre définitifs,
+                    reportez-les dans Data/polls.json, runoffs.json ou candidates.json (ils ne seront alors pas dupliqués).
+                </MudText>
+            }
+        </MudTabPanel>
+
+        <MudTabPanel Text="Tâches">
+            <div class="table-scroll">
+                <MudSimpleTable Dense="true">
+                    <thead><tr><th>Tâche</th><th>Dernier passage</th><th>Résultat</th><th>Prochain</th><th></th></tr></thead>
+                    <tbody>
+                        @foreach (var job in Jobs.Jobs.Values.OrderBy(j => j.Title))
+                        {
+                            <tr>
+                                <td>@job.Title</td>
+                                <td class="text-nowrap">@(job.IsRunning ? "en cours…" : job.LastRunUtc is { } l ? ParisTime.Ago(l) : "jamais")</td>
+                                <td>
+                                    @job.LastResult
+                                    @if (job.LastError is not null)
+                                    {
+                                        <MudText Typo="Typo.caption" Color="Color.Error" Class="d-block">
+                                            <MudIcon Icon="@Icons.Material.Filled.ErrorOutline" Size="Size.Small" Style="vertical-align:middle" /> Échec : @job.LastError
+                                        </MudText>
+                                    }
+                                </td>
+                                <td class="text-nowrap">@(job.NextRunUtc is { } n ? ParisTime.ToParis(n).ToString("dd/MM HH:mm") : "–")</td>
+                                <td>
+                                    <MudButton Size="Size.Small" Variant="Variant.Outlined" Disabled="job.IsRunning"
+                                               OnClick="@(() => Jobs.RequestRun(job.Name))">Lancer</MudButton>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </MudSimpleTable>
+            </div>
+            @if (Jobs.Jobs.IsEmpty)
+            {
+                <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-2">Les tâches démarrent quelques secondes après l'application…</MudText>
+            }
+
+            <MudText Typo="Typo.h6" Class="mt-6 mb-1">Intelligence artificielle</MudText>
+            @if (Claude.IsConfigured)
+            {
+                <MudText Typo="Typo.body2" Class="mb-2">
+                    API Claude configurée (modèle @Claude.Model) : point du jour et suggestions de propositions activés.
+                </MudText>
+                <MudButton Size="Size.Small" Variant="Variant.Outlined" Disabled="_busy" OnClick="RegenerateBrief"
+                           StartIcon="@Icons.Material.Filled.AutoAwesome">Rédiger à nouveau le point du jour</MudButton>
+            }
+            else
+            {
+                <MudText Typo="Typo.body2">
+                    Désactivée : renseignez <code>Anthropic:ApiKey</code> (secrets utilisateur) ou la variable d'environnement
+                    <code>ANTHROPIC_API_KEY</code> pour activer le point du jour et les suggestions de propositions.
+                </MudText>
+            }
+        </MudTabPanel>
+    </MudTabs>
+}
+
+@code {
+    private bool _unlocked, _keyError, _busy;
+    private string? _key;
+    private int _tab;
+    private IReadOnlyList<ReviewItem> _pending = [];
+    private List<ReviewItem> _decided = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _unlocked = Env.IsDevelopment();
+        Reviews.Changed += OnChanged;
+        Jobs.Changed += OnChanged;
+        if (_unlocked) await LoadAsync();
+    }
+
+    private async Task Unlock()
+    {
+        var expected = Encoding.UTF8.GetBytes(Options.Value.AdminKey);
+        var given = Encoding.UTF8.GetBytes(_key ?? "");
+        _unlocked = expected.Length > 0 && CryptographicOperations.FixedTimeEquals(expected, given);
+        _keyError = !_unlocked;
+        _key = null;
+        if (_unlocked) await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        _pending = await Reviews.GetAsync(ReviewStatus.Pending);
+        _decided = (await Reviews.GetAsync(ReviewStatus.Accepted, 100)).Concat(await Reviews.GetAsync(ReviewStatus.Dismissed, 100))
+            .OrderByDescending(i => i.DecidedUtc).ToList();
+    }
+
+    // Appelé depuis les tâches d'arrière-plan : on repasse sur le contexte de rendu du circuit.
+    private void OnChanged() => _ = InvokeAsync(async () =>
+    {
+        if (!_unlocked) return;
+        await LoadAsync();
+        StateHasChanged();
+    });
+
+    private async Task Accept(ReviewItem item)
+    {
+        _busy = true;
+        try
+        {
+            var message = AcceptLabel(item.Kind) + " : " + item.Title;
+            if (item.IsPublishable)
+            {
+                var added = await Publisher.PublishAsync(item);
+                message = added > 0 ? $"Publié ({added} enregistrement(s)) : {item.Title}" : $"Déjà présent, rien à ajouter : {item.Title}";
+            }
+            else if (item.Kind == ReviewKind.Candidate)
+                message = $"{item.Title} retenu : la fiche reste à créer dans Data/candidates.json, avec ses sources.";
+            await Reviews.DecideAsync(item.Id, ReviewStatus.Accepted);
+            Snackbar.Add(message, Severity.Success);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Échec de la publication : {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private async Task Decide(ReviewItem item, ReviewStatus status)
+    {
+        _busy = true;
+        try { await Reviews.DecideAsync(item.Id, status); }
+        finally { _busy = false; }
+    }
+
+    private async Task RegenerateBrief()
+    {
+        _busy = true;
+        try
+        {
+            Snackbar.Add(await Briefs.GenerateAsync(DateOnly.FromDateTime(ParisTime.Now), force: true, CancellationToken.None), Severity.Info);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Échec : {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private static IEnumerable<Evidence> EvidenceOf(ReviewItem item) =>
+        item.PayloadJson is null ? [] : JsonSerializer.Deserialize<List<Evidence>>(item.PayloadJson, ReviewStore.Json) ?? [];
+
+    private static string KindTitle(ReviewKind kind) => kind switch
+    {
+        ReviewKind.Candidate => "Personnalités repérées",
+        ReviewKind.Poll => "Sondages de 1er tour",
+        ReviewKind.Runoff => "Sondages de 2nd tour",
+        ReviewKind.Program => "Programmes modifiés",
+        ReviewKind.Proposal => "Propositions suggérées",
+        _ => kind.ToString()
+    };
+
+    private static string KindHelp(ReviewKind kind) => kind switch
+    {
+        ReviewKind.Candidate => "Citées comme candidates dans la presse ou testées dans les sondages, mais absentes de Politeïa.",
+        ReviewKind.Poll => "Lus sur Wikipédia ; comparez les chiffres avec la publication de l'institut avant de publier.",
+        ReviewKind.Runoff => "Lus sur Wikipédia ; comparez les chiffres avec la publication de l'institut avant de publier.",
+        ReviewKind.Program => "Passages ajoutés depuis la dernière lecture de la page officielle.",
+        ReviewKind.Proposal => "Extraites par IA des passages ajoutés ; la citation a été retrouvée mot pour mot sur la page.",
+        _ => ""
+    };
+
+    private static string AcceptLabel(ReviewKind kind) => kind switch
+    {
+        ReviewKind.Candidate => "À ajouter",
+        ReviewKind.Program => "Lu",
+        _ => "Publier"
+    };
+
+    public void Dispose()
+    {
+        Reviews.Changed -= OnChanged;
+        Jobs.Changed -= OnChanged;
+    }
+}

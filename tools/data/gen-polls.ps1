@@ -15,5 +15,5 @@ $polls = @(
 ($polls[3].results | Where-Object { $_.candidateId -eq "roussel" }).candidateId = "fabien-roussel"
 ($polls[3].results | Where-Object { $_.candidateId -eq "fabien-roussel" }).percent = 2.5
 $json = ConvertTo-Json -InputObject $polls -Depth 6
-[System.IO.File]::WriteAllText((Join-Path $PSScriptRoot "..\..\src\Politikus.Web\Data\polls.json"), $json, (New-Object System.Text.UTF8Encoding($false)))
+[System.IO.File]::WriteAllText((Join-Path $PSScriptRoot "..\..\src\Politeia.Web\Data\polls.json"), $json, (New-Object System.Text.UTF8Encoding($false)))
 foreach ($p in $polls) { "{0} {1} -> somme {2}" -f $p.pollster, $p.scenario, (($p.results | Measure-Object percent -Sum).Sum) }

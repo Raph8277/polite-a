@@ -1,0 +1,168 @@
+@page "/actualites"
+@implements IDisposable
+@using Politeia.Web.Components.Shared
+@using Politeia.Web.Models
+@using Politeia.Web.Services
+@using Politeia.Web.Services.News
+@inject INewsStore Store
+@inject NewsStatus Status
+@inject ICandidateRepository Repo
+@inject NavigationManager Nav
+@inject Microsoft.Extensions.Options.IOptions<NewsOptions> Options
+
+<PageTitle>Actualités – Politeïa</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-1">Fil d'actualité de la campagne</MudText>
+<MudText Class="mud-text-secondary mb-2">
+    Les derniers articles de presse sur la présidentielle et les candidats, mis à jour automatiquement.
+</MudText>
+
+<MudStack Row="true" AlignItems="AlignItems.Center" Wrap="Wrap.Wrap" Spacing="2" Class="mb-3">
+    <MudText Typo="Typo.caption" Class="mud-text-secondary">
+        @if (Status.IsRunning)
+        {
+            <span>Mise à jour en cours…</span>
+        }
+        else if (Status.LastRunUtc is { } last)
+        {
+            <span>Mis à jour @ParisTime.Ago(last)</span>
+            @if (Status.NextRunUtc is { } next)
+            {
+                <span> · prochaine mise à jour vers @ParisTime.ToParis(next).ToString("HH:mm")</span>
+            }
+        }
+        else
+        {
+            <span>Première mise à jour en attente…</span>
+        }
+        @if (FailingFeeds.Count > 0)
+        {
+            <span title="@string.Join("\n", FailingFeeds.Select(f => $"{f.Name} : {f.LastError}"))"> · @FailingFeeds.Count source(s) indisponible(s)</span>
+        }
+    </MudText>
+    <MudButton Size="Size.Small" Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Refresh"
+               Disabled="Status.IsRunning" OnClick="Refresh">Actualiser</MudButton>
+</MudStack>
+
+@if (_pendingNew > 0)
+{
+    <MudAlert Severity="Severity.Info" Dense="true" Class="mb-3" ContentAlignment="HorizontalAlignment.Left">
+        @($"{_pendingNew} nouvel(s) article(s).")
+        <MudButton Size="Size.Small" Variant="Variant.Text" Color="Color.Primary" OnClick="ShowNew">Afficher</MudButton>
+    </MudAlert>
+}
+
+<DailyBriefCard Class="mb-4" />
+
+<MudGrid Class="mb-2">
+    <MudItem xs="12" md="4">
+        <MudSelect T="string" Value="_candidateId" ValueChanged="OnCandidateChanged" Label="Candidat" Clearable="true"
+                   Variant="Variant.Outlined" Margin="Margin.Dense">
+            @foreach (var r in _ranked)
+            {
+                <MudSelectItem T="string" Value="@r.Candidate.Id">@r.Candidate.Name</MudSelectItem>
+            }
+        </MudSelect>
+    </MudItem>
+    <MudItem xs="12" md="3">
+        <MudSelect T="string" Value="_source" ValueChanged="OnSourceChanged" Label="Média" Clearable="true"
+                   Variant="Variant.Outlined" Margin="Margin.Dense">
+            @foreach (var s in _sources)
+            {
+                <MudSelectItem T="string" Value="@s">@s</MudSelectItem>
+            }
+        </MudSelect>
+    </MudItem>
+    <MudItem xs="12" md="5">
+        <MudTextField T="string" Value="_search" ValueChanged="OnSearchChanged" DebounceInterval="400" Immediate="true"
+                      Placeholder="Rechercher dans les titres" Clearable="true"
+                      Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search"
+                      Variant="Variant.Outlined" Margin="Margin.Dense" />
+    </MudItem>
+</MudGrid>
+
+<MudPaper Outlined="true" Class="pa-4">
+    <NewsList Items="_items" Candidates="_names"
+              EmptyText="@(Status.LastRunUtc is null ? "Le fil se remplit à la première mise à jour…" : "Aucun article ne correspond à ces critères.")" />
+    @if (_items.Count >= _take)
+    {
+        <div class="d-flex justify-center mt-3">
+            <MudButton Variant="Variant.Text" OnClick="LoadMore">Voir plus</MudButton>
+        </div>
+    }
+</MudPaper>
+
+<MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-3">
+    Titres et extraits issus des flux RSS publics des médias ; chaque lien mène à l'article original chez son éditeur.
+    Articles rattachés automatiquement aux candidats cités (le rattachement peut être imparfait).
+    Mise à jour toutes les @Options.Value.IntervalMinutes minutes, conservation @Options.Value.RetentionDays jours.
+</MudText>
+
+@code {
+    [SupplyParameterFromQuery(Name = "candidat")] public string? CandidateQuery { get; set; }
+
+    private IReadOnlyList<NewsItem> _items = [];
+    private IReadOnlyList<RankedCandidate> _ranked = [];
+    private IReadOnlyDictionary<string, string> _names = new Dictionary<string, string>();
+    private IReadOnlyList<string> _sources = [];
+    private string? _candidateId, _source, _search;
+    private int _take = 50;
+    private int _pendingNew;
+
+    private List<FeedRunStatus> FailingFeeds => Status.Feeds.Values.Where(f => f.LastError is not null).OrderBy(f => f.Name).ToList();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _ranked = await Repo.GetRankedAsync();
+        _names = _ranked.ToDictionary(r => r.Candidate.Id, r => r.Candidate.Name);
+        Status.Updated += OnUpdated;
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _candidateId = CandidateQuery is not null && _names.ContainsKey(CandidateQuery) ? CandidateQuery : null;
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        _items = await Store.GetLatestAsync(_take, _candidateId, _source, _search);
+        _sources = await Store.GetSourcesAsync();
+        _pendingNew = 0;
+    }
+
+    // Appelé depuis le service d'arrière-plan : on repasse sur le contexte de rendu de ce circuit.
+    // On n'insère pas les articles d'office (la liste ne « saute » pas) : on propose de les afficher.
+    private void OnUpdated(int newCount) => _ = InvokeAsync(() =>
+    {
+        _pendingNew += newCount;
+        StateHasChanged();
+    });
+
+    private async Task ShowNew() => await LoadAsync();
+
+    private void Refresh() => Status.RequestRefresh();
+
+    private void OnCandidateChanged(string? id) =>
+        Nav.NavigateTo(Nav.GetUriWithQueryParameter("candidat", id), replace: true);
+
+    private async Task OnSourceChanged(string? source)
+    {
+        _source = source;
+        await LoadAsync();
+    }
+
+    private async Task OnSearchChanged(string? search)
+    {
+        _search = search;
+        await LoadAsync();
+    }
+
+    private async Task LoadMore()
+    {
+        _take += 50;
+        await LoadAsync();
+    }
+
+    public void Dispose() => Status.Updated -= OnUpdated;
+}

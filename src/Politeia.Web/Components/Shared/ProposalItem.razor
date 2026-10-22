@@ -1,0 +1,23 @@
+@using Politeia.Web.Models
+
+@* Une proposition avec son sous-thème et un lien explicite vers sa source officielle. *@
+<div class="proposal-item">
+    @if (Proposal.Topic is not null)
+    {
+        <MudChip T="string" Size="Size.Small" Variant="Variant.Text" Class="ml-0">@Proposal.Topic</MudChip>
+    }
+    <MudText Typo="@TitleTypo">@Proposal.Title</MudText>
+    @if (Proposal.Description is not null)
+    {
+        <MudText Typo="Typo.body2">@Proposal.Description</MudText>
+    }
+    <MudLink Href="@Proposal.SourceUrl" Target="_blank" rel="noopener" Typo="Typo.caption"
+             aria-label="@($"Source officielle : {Proposal.Title} (nouvel onglet)")">
+        Source officielle <MudIcon Icon="@Icons.Material.Filled.OpenInNew" Style="font-size:14px; vertical-align:middle" />
+    </MudLink>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Proposal Proposal { get; set; } = default!;
+    [Parameter] public Typo TitleTypo { get; set; } = Typo.subtitle2;
+}

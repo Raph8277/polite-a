@@ -1,6 +1,6 @@
-# Politikus — Procédure de mise en production
+# Politeïa — Procédure de mise en production
 
-Destinée à la personne qui installe ou met à jour Politikus sur un serveur.
+Destinée à la personne qui installe ou met à jour Politeïa sur un serveur.
 Deux cibles sont décrites : **Linux (systemd + nginx)**, recommandée, et **Windows Server (IIS)**.
 
 ---
@@ -11,7 +11,7 @@ Deux cibles sont décrites : **Linux (systemd + nginx)**, recommandée, et **Win
 |---|---|
 | Application **Blazor Server** (.NET 10) | Le proxy doit laisser passer les **WebSockets**. |
 | **Une seule instance** | Les tâches d'arrière-plan (actualités, veille) et SQLite supposent un seul processus. Pas de répartition de charge ni de « scale-out ». |
-| `politikus.db` | Base de référence **effacée et reconstruite à chaque démarrage** depuis `Data/*.json`. Aucune sauvegarde nécessaire, mais le dossier doit être accessible en écriture. |
+| `politeia.db` | Base de référence **effacée et reconstruite à chaque démarrage** depuis `Data/*.json`. Aucune sauvegarde nécessaire, mais le dossier doit être accessible en écriture. |
 | `news.db` | Base **persistante** : actualités, éléments de veille, **sondages et propositions validés**, point du jour. **À sauvegarder.** Son schéma est complété automatiquement au démarrage. |
 | Chemins des bases | Les chaînes de connexion par défaut sont **relatives** (`Data Source=news.db`). En production, toujours donner un **chemin absolu**, sinon le fichier atterrit dans le dossier courant du service (sous IIS : `C:\Windows\System32\inetsrv`). |
 | Accès sortant | Le serveur doit joindre en HTTPS les flux RSS (lemonde.fr, francetvinfo.fr, lefigaro.fr, liberation.fr, 20minutes.fr, lcp.fr), `en.wikipedia.org`, les sites des candidats et, si l'IA est activée, `api.anthropic.com`. |
@@ -21,7 +21,7 @@ Deux cibles sont décrites : **Linux (systemd + nginx)**, recommandée, et **Win
 | Paramètre | Valeur | Obligatoire |
 |---|---|---|
 | `ASPNETCORE_ENVIRONMENT` | `Production` | oui |
-| `ConnectionStrings__Politikus` | `Data Source=<dossier données>/politikus.db` | oui |
+| `ConnectionStrings__Politeia` | `Data Source=<dossier données>/politeia.db` | oui |
 | `ConnectionStrings__News` | `Data Source=<dossier données>/news.db` | oui |
 | `Watch__AdminKey` | Clé longue et aléatoire (32 caractères ou plus) protégeant `/veille` | oui, sinon `/veille` reste fermée |
 | `ANTHROPIC_API_KEY` | Clé `sk-ant-api03-…` | non : sans elle, le point du jour et les suggestions de propositions sont désactivés |
@@ -46,15 +46,15 @@ openssl rand -base64 36          # Linux
 Prérequis : SDK .NET 10.
 
 ```powershell
-dotnet test Politikus.slnx                                  # doit afficher : échec 0
-dotnet publish src/Politikus.Web/Politikus.Web.csproj -c Release -o publish
+dotnet test Politeia.slnx                                  # doit afficher : échec 0
+dotnet publish src/Politeia.Web/Politeia.Web.csproj -c Release -o publish
 ```
 
 Contrôle du dossier `publish/` (environ 50 Mo) :
-- `Politikus.Web.dll`, `wwwroot/`, `web.config` ;
+- `Politeia.Web.dll`, `wwwroot/`, `web.config` ;
 - `Data/candidates.json`, `polls.json`, `issues.json`, `runoffs.json`.
 
-Compressez `publish/` en `politikus-<date>.zip` et conservez l'archive précédente pour un éventuel retour arrière.
+Compressez `publish/` en `politeia-<date>.zip` et conservez l'archive précédente pour un éventuel retour arrière.
 
 ---
 
@@ -63,43 +63,43 @@ Compressez `publish/` en `politikus-<date>.zip` et conservez l'archive précéde
 ### Prérequis
 ```bash
 sudo apt install -y aspnetcore-runtime-10.0 nginx      # dépôt Microsoft si absent de la distribution
-sudo useradd --system --create-home --home-dir /var/lib/politikus politikus
-sudo mkdir -p /opt/politikus /var/lib/politikus/data
-sudo chown -R politikus:politikus /var/lib/politikus
+sudo useradd --system --create-home --home-dir /var/lib/politeia politeia
+sudo mkdir -p /opt/politeia /var/lib/politeia/data
+sudo chown -R politeia:politeia /var/lib/politeia
 ```
-Le dossier personnel `/var/lib/politikus` sert aussi à conserver les clés de protection des données d'ASP.NET Core entre deux redémarrages.
+Le dossier personnel `/var/lib/politeia` sert aussi à conserver les clés de protection des données d'ASP.NET Core entre deux redémarrages.
 
 ### Déployer les fichiers
 ```bash
-sudo unzip politikus-<date>.zip -d /opt/politikus
-sudo chown -R root:root /opt/politikus        # code en lecture seule pour le service
+sudo unzip politeia-<date>.zip -d /opt/politeia
+sudo chown -R root:root /opt/politeia        # code en lecture seule pour le service
 ```
 
-### Secrets et paramètres : `/etc/politikus.env` (droits 600)
+### Secrets et paramètres : `/etc/politeia.env` (droits 600)
 ```ini
 ASPNETCORE_ENVIRONMENT=Production
 ASPNETCORE_URLS=http://127.0.0.1:5000
 ASPNETCORE_FORWARDEDHEADERS_ENABLED=true
-ConnectionStrings__Politikus=Data Source=/var/lib/politikus/data/politikus.db
-ConnectionStrings__News=Data Source=/var/lib/politikus/data/news.db
+ConnectionStrings__Politeia=Data Source=/var/lib/politeia/data/politeia.db
+ConnectionStrings__News=Data Source=/var/lib/politeia/data/news.db
 Watch__AdminKey=<clé générée>
 ANTHROPIC_API_KEY=<facultatif>
 ```
 ```bash
-sudo chmod 600 /etc/politikus.env && sudo chown root:root /etc/politikus.env
+sudo chmod 600 /etc/politeia.env && sudo chown root:root /etc/politeia.env
 ```
 
-### Service : `/etc/systemd/system/politikus.service`
+### Service : `/etc/systemd/system/politeia.service`
 ```ini
 [Unit]
-Description=Politikus (présidentielle 2027)
+Description=Politeïa (présidentielle 2027)
 After=network-online.target
 
 [Service]
-User=politikus
-WorkingDirectory=/opt/politikus
-ExecStart=/usr/bin/dotnet /opt/politikus/Politikus.Web.dll
-EnvironmentFile=/etc/politikus.env
+User=politeia
+WorkingDirectory=/opt/politeia
+ExecStart=/usr/bin/dotnet /opt/politeia/Politeia.Web.dll
+EnvironmentFile=/etc/politeia.env
 Restart=always
 RestartSec=10
 KillSignal=SIGINT
@@ -109,17 +109,17 @@ TimeoutStopSec=30
 WantedBy=multi-user.target
 ```
 ```bash
-sudo systemctl daemon-reload && sudo systemctl enable --now politikus
-journalctl -u politikus -f        # suivre le démarrage
+sudo systemctl daemon-reload && sudo systemctl enable --now politeia
+journalctl -u politeia -f        # suivre le démarrage
 ```
 
-### nginx (HTTPS + WebSockets) : `/etc/nginx/sites-available/politikus`
+### nginx (HTTPS + WebSockets) : `/etc/nginx/sites-available/politeia`
 ```nginx
 map $http_upgrade $connection_upgrade { default upgrade; '' close; }
 
 server {
     listen 443 ssl http2;
-    server_name politikus.example.fr;
+    server_name politeia.example.fr;
     # ssl_certificate / ssl_certificate_key : certificat Let's Encrypt (certbot --nginx)
 
     location / {
@@ -133,10 +133,10 @@ server {
         proxy_read_timeout 3600s;       # circuits Blazor de longue durée
     }
 }
-server { listen 80; server_name politikus.example.fr; return 301 https://$host$request_uri; }
+server { listen 80; server_name politeia.example.fr; return 301 https://$host$request_uri; }
 ```
 ```bash
-sudo ln -s /etc/nginx/sites-available/politikus /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/politeia /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
@@ -146,20 +146,20 @@ sudo nginx -t && sudo systemctl reload nginx
 
 1. Installer le rôle IIS avec la fonctionnalité **Protocole WebSocket** (Gestionnaire de serveur → Rôles → Serveur Web → Développement d'applications).
 2. Installer le **.NET 10 Hosting Bundle**, puis exécuter `iisreset`.
-3. Copier `publish/` dans `D:\Sites\Politikus` et créer le dossier de données `D:\PolitikusData`.
-4. Créer un pool d'applications `Politikus` : **Aucun code managé**, mode intégré, démarrage **AlwaysRunning**, délai d'inactivité **0**. Sans ces deux réglages, IIS arrête le processus et les tâches d'arrière-plan s'interrompent.
+3. Copier `publish/` dans `D:\Sites\Politeia` et créer le dossier de données `D:\PoliteiaData`.
+4. Créer un pool d'applications `Politeia` : **Aucun code managé**, mode intégré, démarrage **AlwaysRunning**, délai d'inactivité **0**. Sans ces deux réglages, IIS arrête le processus et les tâches d'arrière-plan s'interrompent.
 5. Créer le site sur ce pool, avec une liaison HTTPS et un certificat.
-6. Donner à `IIS AppPool\Politikus` le droit **Modifier** sur `D:\PolitikusData`.
+6. Donner à `IIS AppPool\Politeia` le droit **Modifier** sur `D:\PoliteiaData`.
 7. Définir les variables dans `web.config`, section `<aspNetCore>` :
    ```xml
    <environmentVariables>
      <environmentVariable name="ASPNETCORE_ENVIRONMENT" value="Production" />
-     <environmentVariable name="ConnectionStrings__Politikus" value="Data Source=D:\PolitikusData\politikus.db" />
-     <environmentVariable name="ConnectionStrings__News" value="Data Source=D:\PolitikusData\news.db" />
+     <environmentVariable name="ConnectionStrings__Politeia" value="Data Source=D:\PoliteiaData\politeia.db" />
+     <environmentVariable name="ConnectionStrings__News" value="Data Source=D:\PoliteiaData\news.db" />
    </environmentVariables>
    ```
    Placer les **secrets** (`Watch__AdminKey`, `ANTHROPIC_API_KEY`) hors de `web.config` : variables d'environnement système, ou configuration du pool via
-   `appcmd set config -section:system.applicationHost/applicationPools /+"[name='Politikus'].environmentVariables.[name='Watch__AdminKey',value='…']" /commit:apphost`.
+   `appcmd set config -section:system.applicationHost/applicationPools /+"[name='Politeia'].environmentVariables.[name='Watch__AdminKey',value='…']" /commit:apphost`.
 8. Dans les paramètres avancés du site, activer **Préchargement** pour que les tâches démarrent sans attendre une première visite.
 
 ---
@@ -173,7 +173,7 @@ sudo nginx -t && sudo systemctl reload nginx
 | 3 | `/actualites` | « Mis à jour à l'instant », articles visibles. Le bouton **Actualiser** fonctionne : les WebSockets passent. |
 | 4 | `/veille` | Demande la clé d'administration. Une fois ouverte, l'onglet **Tâches** liste 4 tâches avec un dernier passage. |
 | 5 | Onglet Tâches, section IA | « API Claude configurée » si une clé a été fournie. |
-| 6 | Dossier de données | `politikus.db` et `news.db` présents au **chemin absolu** prévu. |
+| 6 | Dossier de données | `politeia.db` et `news.db` présents au **chemin absolu** prévu. |
 | 7 | Navigation | Aucune entrée « Veille » dans le menu (normal en Production). |
 
 Échecs connus et sans gravité : les pages programmes du RN et des Écologistes répondent « 403 » aux robots. Elles apparaissent « en erreur » dans l'onglet Tâches.
@@ -185,8 +185,8 @@ sudo nginx -t && sudo systemctl reload nginx
 Seul `news.db` est à sauvegarder : il contient les validations faites dans `/veille`.
 
 ```bash
-# Linux, tous les jours à 3 h (crontab de l'utilisateur politikus)
-0 3 * * * sqlite3 /var/lib/politikus/data/news.db ".backup '/var/backups/politikus/news-$(date +\%F).db'"
+# Linux, tous les jours à 3 h (crontab de l'utilisateur politeia)
+0 3 * * * sqlite3 /var/lib/politeia/data/news.db ".backup '/var/backups/politeia/news-$(date +\%F).db'"
 ```
 Sous Windows, une tâche planifiée qui exécute `sqlite3.exe ... ".backup ..."` fonctionne de la même façon. Une simple copie du fichier pendant que le service tourne n'est pas fiable.
 Conservez 30 jours de sauvegardes.
@@ -199,8 +199,8 @@ Pour rendre définitifs les sondages et propositions validés, reportez-les rég
 
 1. Construire et tester le nouveau paquet (§ 2).
 2. Sauvegarder `news.db` (§ 5).
-3. Arrêter : `sudo systemctl stop politikus`, ou arrêter le pool IIS.
-4. Remplacer le contenu de `/opt/politikus` (ou `D:\Sites\Politikus`) par le nouveau paquet. Ne **pas** toucher au dossier de données ni à `/etc/politikus.env`. Sous IIS, conserver les ajouts faits au `web.config`.
+3. Arrêter : `sudo systemctl stop politeia`, ou arrêter le pool IIS.
+4. Remplacer le contenu de `/opt/politeia` (ou `D:\Sites\Politeia`) par le nouveau paquet. Ne **pas** toucher au dossier de données ni à `/etc/politeia.env`. Sous IIS, conserver les ajouts faits au `web.config`.
 5. Redémarrer, puis refaire les vérifications du § 4.
 
 Durée d'interruption : moins d'une minute. Les visiteurs connectés voient « Rejoining the server… », puis la page se recharge.
@@ -224,7 +224,7 @@ Arrêter le service, restaurer l'archive précédente et, si la nouvelle version
 
 - **Coût de l'IA** : un point du jour par jour, plus des suggestions uniquement quand une page programme change. Fixez une limite de dépense mensuelle dans la console Anthropic.
 - **Clé d'administration compromise** : en générer une nouvelle, mettre à jour l'environnement, redémarrer.
-- **Journaux** : `journalctl -u politikus` (Linux) ou journal d'événements Windows / `stdoutLogEnabled` d'ASP.NET Core Module (IIS).
+- **Journaux** : `journalctl -u politeia` (Linux) ou journal d'événements Windows / `stdoutLogEnabled` d'ASP.NET Core Module (IIS).
 
 ---
 
@@ -233,4 +233,4 @@ Arrêter le service, restaurer l'archive précédente et, si la nouvelle version
 - **Accès à `/veille`** : une clé partagée, sans comptes ni limitation du nombre d'essais. Suffisant pour un petit nombre d'administrateurs. Pour plus de sécurité, restreindre en plus `/veille` par adresse IP au niveau de nginx ou d'IIS.
 - **Pas de point de contrôle d'état** (`/health`) pour une supervision automatique : surveiller la page d'accueil (HTTP 200).
 - **Montée en charge** : une seule instance (voir § 1). Si un jour plusieurs serveurs sont nécessaires, il faudra une base partagée (PostgreSQL), un processus de mise à jour séparé et un backplane SignalR.
-- **Robot** : le User-Agent `PolitikusBot/1.0` n'indique pas de contact. Wikimedia recommande d'y ajouter une URL ou une adresse de contact du site en production.
+- **Robot** : le User-Agent `PoliteiaBot/1.0` n'indique pas de contact. Wikimedia recommande d'y ajouter une URL ou une adresse de contact du site en production.

@@ -1,5 +1,5 @@
 ﻿$ErrorActionPreference = 'Stop'
-$ua = "PolitikusApp/1.0 (educational)"
+$ua = "PoliteiaApp/1.0 (educational)"
 function P($theme, $topic, $title, $desc, $url) { [ordered]@{ theme = $theme; topic = $topic; title = $title; description = $desc; sourceUrl = $url } }
 
 # Enjeux OpinionWay (doivent correspondre exactement à Data/issues.json)
@@ -245,5 +245,5 @@ $out = foreach ($d in $defs) {
   }
 }
 $json = ConvertTo-Json -InputObject @($out) -Depth 6
-[System.IO.File]::WriteAllText((Join-Path $PSScriptRoot "..\..\src\Politikus.Web\Data\candidates.json"), $json, (New-Object System.Text.UTF8Encoding($false)))
+[System.IO.File]::WriteAllText((Join-Path $PSScriptRoot "..\..\src\Politeia.Web\Data\candidates.json"), $json, (New-Object System.Text.UTF8Encoding($false)))
 "ok: $($out.Count) candidats, $(($out | ForEach-Object { $_.proposals.Count } | Measure-Object -Sum).Sum) propositions"

@@ -14,7 +14,7 @@ TestResults/
 .vscode/*
 !.vscode/extensions.json
 
-# Bases SQLite locales (politikus.db est reconstruite au démarrage, news.db contient des données d'exploitation)
+# Bases SQLite locales (politeia.db est reconstruite au démarrage, news.db contient des données d'exploitation)
 *.db
 *.db-shm
 *.db-wal
@@ -26,4 +26,4 @@ appsettings.*.local.json
 .claude/settings.local.json
 
 # Fichier ayant contenu une clé d'API (désormais vide)
-docs/politikus
+docs/politeia

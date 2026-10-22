@@ -1,0 +1,13 @@
+@using Politeia.Web.Models
+
+@if (!Candidate.Verified)
+{
+    <MudTooltip Text="Fiche non vérifiée : sources partielles, anciennes ou non officielles. Voir le détail du candidat.">
+        <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Color="Color.Default"
+                 Icon="@Icons.Material.Outlined.Info" Class="ma-0">Non vérifié</MudChip>
+    </MudTooltip>
+}
+
+@code {
+    [Parameter, EditorRequired] public Candidate Candidate { get; set; } = default!;
+}

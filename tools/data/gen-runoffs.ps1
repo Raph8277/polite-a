@@ -1,5 +1,5 @@
 ﻿$ErrorActionPreference = 'Stop'
-$h = (Invoke-WebRequest "https://en.wikipedia.org/w/index.php?title=Opinion_polling_for_the_2027_French_presidential_election&action=raw" -UseBasicParsing -UserAgent "PolitikusApp/1.0").Content
+$h = (Invoke-WebRequest "https://en.wikipedia.org/w/index.php?title=Opinion_polling_for_the_2027_French_presidential_election&action=raw" -UseBasicParsing -UserAgent "PoliteiaApp/1.0").Content
 $lines = $h -split "`n"
 
 $months = @{ Jan=1; January=1; Feb=2; February=2; Mar=3; March=3; Apr=4; April=4; May=5; Jun=6; June=6; Jul=7; July=7; Aug=8; August=8; Sep=9; Sept=9; September=9; Oct=10; October=10; Nov=11; November=11; Dec=12; December=12 }
@@ -41,5 +41,5 @@ $out = foreach ($s in $sections) {
   }
 }
 $json = ConvertTo-Json -InputObject @($out) -Depth 4
-[System.IO.File]::WriteAllText((Join-Path $PSScriptRoot "..\..\src\Politikus.Web\Data\runoffs.json"), $json, (New-Object System.Text.UTF8Encoding($false)))
+[System.IO.File]::WriteAllText((Join-Path $PSScriptRoot "..\..\src\Politeia.Web\Data\runoffs.json"), $json, (New-Object System.Text.UTF8Encoding($false)))
 $out | ForEach-Object { "{0,-20} {1}..{2} {3,-18} {4}% / {5}%  (n={6})" -f $_.candidateA, $_.fieldworkStart, $_.fieldworkEnd, $_.pollster, $_.percentA, $_.percentB, $_.sampleSize }

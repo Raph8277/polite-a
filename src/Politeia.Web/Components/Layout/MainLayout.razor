@@ -1,0 +1,117 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject NavigationManager Nav
+@inject IWebHostEnvironment Env
+@inject Politeia.Web.Services.Watch.IReviewStore Reviews
+
+<MudThemeProvider @ref="_themeProvider" @bind-IsDarkMode="_isDark" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<MudLayout Class="@($"politeia-layout {(_isDark ? "theme-dark" : "")}")">
+    <MudAppBar Elevation="1" Dense="true">
+        <MudLink Href="/" Color="Color.Inherit" Underline="Underline.None" Class="d-flex align-center" aria-label="Politeïa, accueil">
+            <MudIcon Icon="@Icons.Material.Filled.HowToVote" Class="mr-2" />
+            <MudText Typo="Typo.h6" Class="d-none d-sm-flex">Politeïa</MudText>
+        </MudLink>
+        <MudText Typo="Typo.caption" Class="ml-3 d-none d-md-block">Présidentielle 2027</MudText>
+        <MudSpacer />
+        @foreach (var item in _nav)
+        {
+            var active = IsActive(item.Href);
+            <MudTooltip Text="@item.Label">
+                <MudButton Href="@item.Href" Color="Color.Inherit" StartIcon="@item.Icon"
+                           Variant="@(active ? Variant.Outlined : Variant.Text)"
+                           aria-label="@item.Label" aria-current="@(active ? "page" : null)" Class="ml-1 nav-button">
+                    <span class="d-none d-sm-inline">@item.Label</span>
+                </MudButton>
+            </MudTooltip>
+        }
+        @if (Env.IsDevelopment())
+        {
+            var active = IsActive("/veille");
+            <MudTooltip Text="@($"Veille : {_pending} élément(s) à valider")">
+                <MudBadge Content="_pending" Visible="_pending > 0" Color="Color.Warning" Overlap="true" Bordered="true">
+                    <MudButton Href="/veille" Color="Color.Inherit" StartIcon="@Icons.Material.Filled.FactCheck"
+                               Variant="@(active ? Variant.Outlined : Variant.Text)"
+                               aria-label="@($"Veille, {_pending} élément(s) à valider")" aria-current="@(active ? "page" : null)" Class="ml-1 nav-button">
+                        <span class="d-none d-lg-inline">Veille</span>
+                    </MudButton>
+                </MudBadge>
+            </MudTooltip>
+        }
+        <MudIconButton Icon="@(_isDark ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
+                       Color="Color.Inherit" OnClick="@(() => _isDark = !_isDark)"
+                       aria-label="@(_isDark ? "Passer en thème clair" : "Passer en thème sombre")" />
+    </MudAppBar>
+    <MudMainContent>
+        <MudContainer MaxWidth="MaxWidth.Large" Class="my-6">
+            @Body
+        </MudContainer>
+    </MudMainContent>
+</MudLayout>
+
+<div id="blazor-error-ui" data-nosnippet>
+    Une erreur est survenue.
+    <a href="." class="reload">Recharger</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+@code {
+    private sealed record NavItem(string Href, string Label, string Icon);
+
+    private static readonly NavItem[] _nav =
+    [
+        new("/tableau-de-bord", "Tableau de bord", Icons.Material.Filled.Dashboard),
+        new("/actualites", "Actualités", Icons.Material.Filled.Newspaper),
+        new("/", "Candidats", Icons.Material.Filled.People),
+        new("/enjeux", "Enjeux", Icons.Material.Filled.Category),
+        new("/second-tour", "Second tour", Icons.Material.Filled.SwapHoriz),
+        new("/comparer", "Comparer", Icons.Material.Filled.CompareArrows)
+    ];
+
+    private MudThemeProvider? _themeProvider;
+    private bool _isDark;
+    private int _pending;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Nav.LocationChanged += OnLocationChanged;
+        if (!Env.IsDevelopment()) return;
+        Reviews.Changed += OnReviewsChanged;
+        _pending = await Reviews.CountPendingAsync();
+    }
+
+    private void OnReviewsChanged() => _ = InvokeAsync(async () =>
+    {
+        _pending = await Reviews.CountPendingAsync();
+        StateHasChanged();
+    });
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // Suit la préférence du système au premier rendu interactif.
+        if (firstRender && _themeProvider is not null)
+        {
+            _isDark = await _themeProvider.GetSystemDarkModeAsync();
+            StateHasChanged();
+        }
+    }
+
+    private bool IsActive(string href)
+    {
+        var path = "/" + Nav.ToBaseRelativePath(Nav.Uri).Split('?', '#')[0];
+        return href == "/"
+            ? path == "/" || path.StartsWith("/candidat/")
+            : path.StartsWith(href) || (href == "/enjeux" && path.StartsWith("/par-theme"));
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) => InvokeAsync(StateHasChanged);
+
+    public void Dispose()
+    {
+        Nav.LocationChanged -= OnLocationChanged;
+        Reviews.Changed -= OnReviewsChanged;
+    }
+}

@@ -1,8 +1,0 @@
-<Solution>
-  <Folder Name="/src/">
-    <Project Path="src/Politikus.Web/Politikus.Web.csproj" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/Politikus.Tests/Politikus.Tests.csproj" />
-  </Folder>
-</Solution>

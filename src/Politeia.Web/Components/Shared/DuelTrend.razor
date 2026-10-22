@@ -1,0 +1,63 @@
+@using System.Globalization
+@using System.Net
+@using Politeia.Web.Services
+
+@* Évolution du score du candidat A dans un duel : un seul axe (25–75 % des exprimés), repère à 50 %,
+   un point par sondage avec info-bulle, dernière valeur étiquetée.
+   Les éléments SVG <text> sont émis via SvgText : en Razor, <text> est une balise réservée. *@
+@if (Points.Count > 0)
+{
+    <svg class="duel-trend" viewBox="0 0 @F(W) @F(H)" role="img"
+         aria-label="@($"Évolution du score de {NameA} au second tour, de {Points[0].Date:MM/yyyy} à {Points[^1].Date:MM/yyyy}")">
+        @foreach (var y in new[] { 30, 40, 50, 60, 70 })
+        {
+            <line x1="@F(Pad)" x2="@F(W - PadRight)" y1="@Y(y)" y2="@Y(y)" class="@(y == 50 ? "trend-mid" : "trend-grid")" />
+            @SvgText(F(Pad - 4), F(YVal(y) + 3), "trend-axis", "end", $"{y} %")
+        }
+        @if (Points.Count > 1)
+        {
+            <polyline class="trend-line" points="@Polyline" />
+        }
+        @foreach (var p in Points)
+        {
+            <circle class="trend-hit" cx="@X(p.Date)" cy="@Y(p.PercentA)" r="10">
+                <title>@($"{p.Pollster}, {p.Date:dd/MM/yyyy} : {NameA} {IntentionBadge.Format(p.PercentA)} – {NameB} {IntentionBadge.Format(p.PercentB)}")</title>
+            </circle>
+            <circle class="trend-dot" cx="@X(p.Date)" cy="@Y(p.PercentA)" r="4" />
+        }
+        @SvgText(F(XVal(Points[^1].Date) + 8), F(YVal(Points[^1].PercentA) + 4), "trend-label", "start", IntentionBadge.Format(Points[^1].PercentA))
+        @SvgText(F(Pad), F(H - 4), "trend-axis", "start", Points[0].Date.ToString("MMM yyyy", Fr))
+        @if (Points[^1].Date.ToString("MMM yyyy", Fr) != Points[0].Date.ToString("MMM yyyy", Fr))
+        {
+            @SvgText(F(W - PadRight), F(H - 4), "trend-axis", "end", Points[^1].Date.ToString("MMM yyyy", Fr))
+        }
+    </svg>
+}
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<RunoffPoint> Points { get; set; } = [];
+    [Parameter, EditorRequired] public string NameA { get; set; } = "";
+    [Parameter, EditorRequired] public string NameB { get; set; } = "";
+
+    private static readonly CultureInfo Fr = CultureInfo.GetCultureInfo("fr-FR");
+    private const double W = 520, H = 170, Pad = 40, PadRight = 48, Top = 8, Bottom = 22, YMin = 25, YMax = 75;
+
+    private double XVal(DateOnly d)
+    {
+        var first = Points[0].Date.DayNumber;
+        var span = Math.Max(1, Points[^1].Date.DayNumber - first);
+        return Pad + (d.DayNumber - first) / (double)span * (W - Pad - PadRight);
+    }
+
+    private double YVal(double v) => Top + (YMax - Math.Clamp(v, YMin, YMax)) / (YMax - YMin) * (H - Top - Bottom);
+
+    private string X(DateOnly d) => F(XVal(d));
+    private string Y(double v) => F(YVal(v));
+
+    private string Polyline => string.Join(" ", Points.Select(p => $"{X(p.Date)},{Y(p.PercentA)}"));
+
+    private static string F(double v) => v.ToString("0.#", CultureInfo.InvariantCulture);
+
+    private static MarkupString SvgText(string x, string y, string cssClass, string anchor, string content) =>
+        new($"<text x=\"{x}\" y=\"{y}\" class=\"{cssClass}\" text-anchor=\"{anchor}\">{WebUtility.HtmlEncode(content)}</text>");
+}
