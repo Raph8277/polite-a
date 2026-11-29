@@ -1,0 +1,77 @@
+@using Politeia.Web.Services
+
+@* Page ludique de la Déclaration de 1789 : les 17 articles en cartes à retourner, puis le jeu des situations. *@
+<section class="ddhc" aria-labelledby="ddhc-cards-title">
+    <blockquote class="ddhc-preamble">
+        <span class="ddhc-preamble-tag">Préambule · 26 août 1789</span>
+        <p>« @Ddhc.PreambleExcerpt »</p>
+    </blockquote>
+
+    <div class="ddhc-head">
+        <div>
+            <h2 id="ddhc-cards-title" class="guide-section-title ma-0">Les 17 articles à retourner</h2>
+            <MudText Typo="Typo.body2" Class="mud-text-secondary">Cliquez sur une carte pour lire l'article original, avec la traduction de Plito.</MudText>
+        </div>
+        <div class="ddhc-progress">
+            <span><b>@_flipped.Count</b> / @Ddhc.Articles.Count découverts</span>
+            <MudButton Size="Size.Small" Variant="Variant.Outlined" StartIcon="@(AllFlipped ? Icons.Material.Filled.VisibilityOff : Icons.Material.Filled.AutoStories)"
+                       OnClick="ToggleAll">@(AllFlipped ? "Tout retourner" : "Tout découvrir")</MudButton>
+        </div>
+    </div>
+    @if (AllFlipped)
+    {
+        <div class="ddhc-bravo" role="status">
+            <img src="@PlitoScript.ImageOf(PlitoPose.Saute)" alt="" />
+            <span>Les 17 articles découverts ! Vous connaissez maintenant la Déclaration de 1789. Prêt pour le jeu des situations ?</span>
+        </div>
+    }
+
+    <ol class="ddhc-grid">
+        @foreach (var a in Ddhc.Articles)
+        {
+            var art = a;
+            var flipped = _flipped.Contains(art.Number);
+            <li style="--delay:@((art.Number - 1) * 45)ms">
+                <button type="button" class="@($"ddhc-card{(flipped ? " flipped" : "")}")" aria-pressed="@(flipped ? "true" : "false")"
+                        aria-label="@($"{art.Label} : {art.Title}{(flipped ? "" : " (retourner la carte)")}")" @onclick="() => Flip(art.Number)">
+                    <span class="ddhc-face ddhc-front" aria-hidden="@(flipped ? "true" : "false")">
+                        <span class="ddhc-num">@(art.Number == 1 ? "1er" : art.Number.ToString())</span>
+                        <span class="ddhc-icon"><MudIcon Icon="@art.Icon" /></span>
+                        <span class="ddhc-title">@art.Title</span>
+                    </span>
+                    <span class="ddhc-face ddhc-back" aria-hidden="@(flipped ? "false" : "true")">
+                        <span class="ddhc-label">@art.Label</span>
+                        <span class="ddhc-text">@art.Text</span>
+                        <span class="ddhc-plain"><img src="@PlitoScript.ImageOf(PlitoPose.Pouce)" alt="" /> <span>@art.Plain</span></span>
+                    </span>
+                </button>
+            </li>
+        }
+    </ol>
+
+    <h2 class="guide-section-title" id="ddhc-game-title">Le jeu des situations</h2>
+    <SituationGame Rounds="Ddhc.Rounds" Label="Situation" Prompt="Quel article de la Déclaration vous protège ?"
+                   Perfect="Sans faute ! Vous êtes un vrai défenseur des droits de l'homme." />
+
+    <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-3">
+        Texte de la Déclaration du 26 août 1789 ; présentation et repères historiques d'après
+        <MudLink Href="@Ddhc.SourceUrl" Target="_blank" rel="noopener" Typo="Typo.caption">le site de la présidence de la République</MudLink>.
+        Les « traductions » de Plito simplifient le texte et ne le remplacent pas.
+    </MudText>
+</section>
+
+@code {
+    private readonly HashSet<int> _flipped = [];
+    private bool AllFlipped => _flipped.Count == Ddhc.Articles.Count;
+
+    private void Flip(int number)
+    {
+        if (!_flipped.Remove(number)) _flipped.Add(number);
+    }
+
+    private void ToggleAll()
+    {
+        if (AllFlipped) _flipped.Clear();
+        else foreach (var a in Ddhc.Articles) _flipped.Add(a.Number);
+    }
+}

@@ -1,0 +1,130 @@
+@using Politeia.Web.Services
+
+@* L'édifice de la Constitution : un fronton (préambule), trois piliers (les textes de référence), puis les titres
+   en blocs à explorer ; enfin le jeu « Qui fait quoi ? ». *@
+<section class="cst" aria-labelledby="cst-title">
+    <div class="ddhc-head">
+        <div>
+            <h2 id="cst-title" class="guide-section-title ma-0">L'édifice de la Constitution</h2>
+            <MudText Typo="Typo.body2" Class="mud-text-secondary">Cliquez sur le fronton, puis sur chaque bloc pour découvrir ce que contient chaque titre.</MudText>
+        </div>
+        <div class="ddhc-progress"><span><b>@_explored.Count</b> / @ConstitutionGuide.Titles.Count titres explorés</span></div>
+    </div>
+
+    <div class="cst-temple">
+        <button type="button" class="@($"cst-pediment{(_selected == Pediment ? " selected" : "")}")" aria-expanded="@(_selected == Pediment ? "true" : "false")"
+                @onclick="() => Select(Pediment)">
+            <span class="cst-pediment-label">Préambule · Article premier</span>
+            <span class="cst-pediment-motto">Liberté · Égalité · Fraternité</span>
+        </button>
+        @if (_selected == Pediment)
+        {
+            <div class="cst-detail" style="--fam:#1f4e9c" role="region" aria-label="Préambule et article premier">
+                <div class="cst-detail-plito">
+                    <img src="@PlitoScript.ImageOf(PlitoPose.GardeAVous)" alt="" />
+                    <span>Le préambule renvoie à trois textes : ce sont les piliers de l'édifice !</span>
+                </div>
+                <dl class="cst-keys">
+                    @foreach (var k in ConstitutionGuide.Preamble)
+                    {
+                        <div><dt>@k.Article</dt><dd>@k.Text</dd></div>
+                    }
+                </dl>
+            </div>
+        }
+        <div class="cst-pillars">
+            @foreach (var (year, name) in ConstitutionGuide.Pillars)
+            {
+                @if (year == "1789")
+                {
+                    <a class="cst-pillar" href="/memo?parcours=ddhc" title="Ouvrir le parcours sur la Déclaration de 1789"><b>@year</b><span>@name</span></a>
+                }
+                else
+                {
+                    <div class="cst-pillar"><b>@year</b><span>@name</span></div>
+                }
+            }
+        </div>
+
+        <div class="cst-legend" aria-label="Familles de titres">
+            @foreach (var f in ConstitutionGuide.Families)
+            {
+                <span style="--fam:@f.Color"><i></i>@f.Name</span>
+            }
+        </div>
+
+        <ol class="cst-blocks">
+            @for (var i = 0; i < ConstitutionGuide.Titles.Count; i++)
+            {
+                var t = ConstitutionGuide.Titles[i];
+                var selected = _selected == t.Number;
+                <li style="--fam:@t.Family.Color; --delay:@(i * 40)ms">
+                    <button type="button" class="@($"cst-block{(selected ? " selected" : "")}{(_explored.Contains(t.Number) ? " explored" : "")}")"
+                            aria-expanded="@(selected ? "true" : "false")" @onclick="() => Select(t.Number)">
+                        <span class="cst-block-num">Titre @t.Number</span>
+                        <span class="cst-block-icon"><MudIcon Icon="@t.Icon" Size="Size.Small" /></span>
+                        <span class="cst-block-name">@t.Name</span>
+                        <span class="cst-block-arts">@t.Articles</span>
+                        @if (_explored.Contains(t.Number))
+                        {
+                            <span class="cst-block-check" aria-label="exploré"><MudIcon Icon="@Icons.Material.Filled.Check" Size="Size.Small" /></span>
+                        }
+                    </button>
+                </li>
+                @if (selected)
+                {
+                    <li class="cst-detail-row" style="--fam:@t.Family.Color">
+                        <div class="cst-detail" role="region" aria-label="@($"Titre {t.Number} : {t.Name}")">
+                            <div class="cst-detail-head">
+                                <span class="cst-detail-tag">Titre @t.Number · @t.Articles · @t.Family.Name</span>
+                                <h3>@t.Name</h3>
+                                <p>@t.Summary</p>
+                            </div>
+                            <dl class="cst-keys">
+                                @foreach (var k in t.Key)
+                                {
+                                    <div><dt>@k.Article</dt><dd>@k.Text</dd></div>
+                                }
+                            </dl>
+                            <div class="cst-detail-plito">
+                                <img src="@PlitoScript.ImageOf(PlitoPose.Pouce)" alt="" />
+                                <span>@t.Plito</span>
+                            </div>
+                        </div>
+                    </li>
+                }
+            }
+        </ol>
+        <div class="cst-base">Révisable selon l'article 89 · sauf la forme républicaine du Gouvernement</div>
+    </div>
+
+    @if (_explored.Count == ConstitutionGuide.Titles.Count)
+    {
+        <div class="ddhc-bravo" role="status">
+            <img src="@PlitoScript.ImageOf(PlitoPose.Saute)" alt="" />
+            <span>Tous les titres explorés ! Vous avez fait le tour de la Constitution. Place au jeu !</span>
+        </div>
+    }
+
+    <h2 class="guide-section-title">Qui fait quoi ?</h2>
+    <SituationGame Rounds="ConstitutionGuide.WhoDoesWhat" Prompt="D'après la Constitution, c'est…"
+                   Perfect="Sans faute ! Vous connaissez les institutions sur le bout des doigts." />
+
+    <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-3">
+        Résumés de vulgarisation de la Constitution du 4 octobre 1958, qui ne remplacent pas le texte officiel :
+        <MudLink Href="@ConstitutionGuide.SourceUrl" Target="_blank" rel="noopener" Typo="Typo.caption">lire la Constitution sur Légifrance</MudLink>.
+    </MudText>
+</section>
+
+@code {
+    private const string Pediment = "preambule";
+
+    private string? _selected;
+    private readonly HashSet<string> _explored = [];
+
+    private void Select(string id)
+    {
+        _selected = _selected == id ? null : id;
+        if (id != Pediment) _explored.Add(id);
+    }
+}

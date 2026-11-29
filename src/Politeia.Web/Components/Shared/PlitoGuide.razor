@@ -1,0 +1,82 @@
+@implements IDisposable
+@using Politeia.Web.Services
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+@* Plito, la mascotte guide : une bulle par page et un bouton vers l'étape suivante du parcours.
+   Repliée, elle devient une petite tête en bas à droite ; le choix est retenu dans le navigateur. *@
+@if (_tip is { } tip)
+{
+    @if (_collapsed)
+    {
+        <MudTooltip Text="Plito a un conseil pour cette page" Placement="Placement.Left">
+            <button type="button" class="plito-fab" @onclick="() => SetCollapsed(false)"
+                    aria-label="Afficher le conseil de Plito">
+                <img src="img/plito-tete.png" alt="" width="56" height="56" />
+            </button>
+        </MudTooltip>
+    }
+    else
+    {
+        <aside class="plito-guide mb-5" aria-label="Plito, votre guide">
+            <img src="@PlitoScript.ImageOf(tip.Pose)" alt="" class="plito-pose" height="160" />
+            <div class="plito-bubble">
+                <MudIconButton Icon="@Icons.Material.Filled.Close" Size="Size.Small" Class="plito-close"
+                               OnClick="() => SetCollapsed(true)" aria-label="Replier le conseil de Plito" />
+                <MudText Typo="Typo.subtitle1" Class="plito-title"><b>@tip.Title</b></MudText>
+                <MudText Typo="Typo.body2">@tip.Message</MudText>
+                @if (tip.NextHref is not null)
+                {
+                    <MudButton Href="@tip.NextHref" Variant="Variant.Text" Color="Color.Primary" Size="Size.Small"
+                               EndIcon="@Icons.Material.Filled.ArrowForward" Class="mt-1 plito-next">
+                        @tip.NextLabel
+                    </MudButton>
+                }
+            </div>
+        </aside>
+    }
+}
+
+@code {
+    private const string PrefKey = "politeia.plito.collapsed";
+    private PlitoTip? _tip;
+    private bool _collapsed;
+
+    protected override void OnInitialized()
+    {
+        Nav.LocationChanged += OnLocationChanged;
+        _tip = TipFor(Nav.ToBaseRelativePath(Nav.Uri));
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            if (await JS.InvokeAsync<string?>("politeia.getPref", PrefKey) == "1")
+            {
+                _collapsed = true;
+                StateHasChanged();
+            }
+        }
+        catch (JSException) { /* stockage indisponible : bulle dépliée par défaut */ }
+    }
+
+    private async Task SetCollapsed(bool collapsed)
+    {
+        _collapsed = collapsed;
+        try { await JS.InvokeVoidAsync("politeia.setPref", PrefKey, collapsed ? "1" : null); }
+        catch (JSException) { }
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) => InvokeAsync(() =>
+    {
+        _tip = TipFor(Nav.ToBaseRelativePath(e.Location));
+        StateHasChanged();
+    });
+
+    // Le guide civique met déjà Plito en scène à chaque étape : pas de bulle en double.
+    private static PlitoTip? TipFor(string path) => PlitoScript.HasOwnPlito(path) ? null : PlitoScript.For(path);
+
+    public void Dispose() => Nav.LocationChanged -= OnLocationChanged;
+}

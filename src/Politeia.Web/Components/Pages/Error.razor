@@ -1,0 +1,28 @@
+﻿@page "/Error"
+@using System.Diagnostics
+
+<PageTitle>Erreur – Politeïa</PageTitle>
+
+<div class="plito-page">
+    <img src="img/plito/gene.png" alt="Plito, un peu gêné" />
+    <div class="plito-page-text">
+        <h1>Oups, quelque chose s'est mal passé.</h1>
+        <p>Plito est désolé : une erreur est survenue pendant le traitement de votre demande. Réessayez dans un instant.</p>
+        @if (ShowRequestId)
+        {
+            <p><small>Identifiant de la requête : <code>@RequestId</code></small></p>
+        }
+        <p><a href="/">Revenir à l'accueil</a></p>
+    </div>
+</div>
+
+@code{
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    private string? RequestId { get; set; }
+    private bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
+
+    protected override void OnInitialized() =>
+        RequestId = Activity.Current?.Id ?? HttpContext?.TraceIdentifier;
+}

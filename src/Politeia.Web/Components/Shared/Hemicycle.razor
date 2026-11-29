@@ -1,0 +1,76 @@
+@using System.Globalization
+@using Politeia.Web.Services
+@* Schéma d'hémicycle : un point par siège, groupes de gauche à droite, non-inscrits puis sièges vacants à l'extrême droite du schéma. *@
+
+<figure class="hemicycle @(Animation is null ? null : "hemicycle-" + Animation)">
+    <svg viewBox="0 0 @F(Width) @F(Height)" role="img" aria-label="@AriaLabel">
+        @foreach (var block in _blocks)
+        {
+            <g class="@(block.Vacant ? "hemicycle-vacant" : null)" style="@(block.Vacant ? null : $"fill:{block.Color}")">
+                <title>@($"{block.Label} : {block.Seats} siège{(block.Seats > 1 ? "s" : "")}")</title>
+                @for (var i = block.Start; i < block.Start + block.Seats; i++)
+                {
+                    var p = _shape.Seats[i];
+                    <circle cx="@F(Cx + p.X * Scale)" cy="@F(Cy - p.Y * Scale)" r="@F(_shape.SeatRadius * Scale)" style="@(Animation is null ? null : $"--i:{i}")" />
+                }
+            </g>
+        }
+        <text x="@F(Cx)" y="@F(Cy - 6)" text-anchor="middle" class="hemicycle-total">@Composition.Total</text>
+        <text x="@F(Cx)" y="@F(Cy + 3)" text-anchor="middle" class="hemicycle-caption">@Unit</text>
+    </svg>
+    @if (!HideLegend)
+    {
+    <figcaption>
+        <ul class="hemicycle-legend">
+            @foreach (var block in _blocks)
+            {
+                <li title="@block.Name">
+                    <span class="hemicycle-swatch @(block.Vacant ? "hemicycle-vacant" : null)" style="@(block.Vacant ? null : $"background:{block.Color}")"></span>
+                    <span>@block.Label</span>
+                    <b>@block.Seats</b>
+                </li>
+            }
+        </ul>
+    </figcaption>
+    }
+</figure>
+
+@code {
+    private const double Width = 200, Height = 106, Cx = 100, Cy = 101, Scale = 96;
+
+    [Parameter, EditorRequired] public Composition Composition { get; set; } = default!;
+    /// <summary>Mot affiché sous le total (« députés », « sénateurs »).</summary>
+    [Parameter] public string Unit { get; set; } = "sièges";
+    /// <summary>« pop » : les sièges apparaissent un à un ; « fade » : ils s'éteignent (dissolution). Null : sans animation.</summary>
+    [Parameter] public string? Animation { get; set; }
+    /// <summary>Masque la légende (schéma purement illustratif).</summary>
+    [Parameter] public bool HideLegend { get; set; }
+
+    private sealed record Block(string Label, string Name, int Seats, string Color, int Start, bool Vacant = false);
+
+    private HemicycleShape _shape = new([], 0);
+    private List<Block> _blocks = [];
+
+    private string AriaLabel => "Hémicycle : " + string.Join(", ", _blocks.Select(b => $"{b.Name} {b.Seats}"));
+
+    protected override void OnParametersSet()
+    {
+        _shape = HemicycleLayout.Compute(Composition.Total);
+        _blocks = [];
+        var start = 0;
+        foreach (var g in Composition.Groups)
+        {
+            _blocks.Add(new(g.Acronym, g.Name, g.Seats, g.Color, start));
+            start += g.Seats;
+        }
+        if (Composition.Unaffiliated > 0)
+        {
+            _blocks.Add(new("NI", "Non-inscrits", Composition.Unaffiliated, "#9e9e9e", start));
+            start += Composition.Unaffiliated;
+        }
+        if (Composition.Vacant > 0)
+            _blocks.Add(new("Vacants", "Sièges vacants", Composition.Vacant, "", start, Vacant: true));
+    }
+
+    private static string F(double v) => v.ToString("0.##", CultureInfo.InvariantCulture);
+}

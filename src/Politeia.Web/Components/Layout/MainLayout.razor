@@ -1,0 +1,180 @@
+@inherits LayoutComponentBase
+@implements IDisposable
+@inject NavigationManager Nav
+@inject IWebHostEnvironment Env
+@inject IJSRuntime JS
+@inject Politeia.Web.Services.Watch.IReviewStore Reviews
+
+<MudThemeProvider @ref="_themeProvider" @bind-IsDarkMode="_isDark" Theme="_theme" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
+<MudLayout Class="@($"politeia-layout {(_isDark ? "theme-dark" : "")}")">
+    <MudAppBar Elevation="1" Dense="true">
+        <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" Class="d-md-none mr-1"
+                       OnClick="() => _drawerOpen = !_drawerOpen" aria-label="Ouvrir le menu" aria-expanded="@(_drawerOpen ? "true" : "false")" />
+        <MudLink Href="/" Color="Color.Inherit" Underline="Underline.None" Class="d-flex align-center" aria-label="Politeïa, accueil">
+            <img src="img/plito-tete.png" alt="" class="appbar-plito" width="34" height="34" />
+            <MudText Typo="Typo.h6">Politeïa</MudText>
+        </MudLink>
+        <MudText Typo="Typo.caption" Class="ml-3 d-none d-sm-block appbar-tagline">Présidentielle 2027</MudText>
+        <MudSpacer />
+        <MudIconButton Icon="@(_isDark ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
+                       Color="Color.Inherit" OnClick="@(() => _isDark = !_isDark)"
+                       aria-label="@(_isDark ? "Passer en thème clair" : "Passer en thème sombre")" />
+    </MudAppBar>
+
+    <MudDrawer @bind-Open="_drawerOpen" ClipMode="DrawerClipMode.Always" Variant="DrawerVariant.Responsive"
+               Breakpoint="Breakpoint.Md" Elevation="0" Class="politeia-drawer" aria-label="Navigation principale">
+        <MudNavMenu Class="py-2">
+            <MudNavLink Href="/" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home">Accueil</MudNavLink>
+            @foreach (var group in _nav)
+            {
+                <div class="nav-group" role="presentation">@group.Title</div>
+                @foreach (var item in group.Items)
+                {
+                    <MudNavLink Href="@item.Href" Match="NavLinkMatch.Prefix" Icon="@item.Icon"
+                                Class="@(IsActive(item) ? "active" : null)">@item.Label</MudNavLink>
+                }
+            }
+            @if (Env.IsDevelopment())
+            {
+                <div class="nav-group" role="presentation">Coulisses</div>
+                <MudNavLink Href="/veille" Match="NavLinkMatch.Prefix" Icon="@Icons.Material.Filled.FactCheck">
+                    <span class="d-flex align-center justify-space-between" style="width:100%">
+                        Veille
+                        @if (_pending > 0)
+                        {
+                            <MudChip T="string" Size="Size.Small" Color="Color.Warning" Class="ma-0" aria-label="@($"{_pending} élément(s) à valider")">@_pending</MudChip>
+                        }
+                    </span>
+                </MudNavLink>
+            }
+        </MudNavMenu>
+        <div class="drawer-plito" aria-hidden="true">
+            <img src="img/plito/salut.png" alt="" height="96" />
+            <span>Plito vous guide&nbsp;!</span>
+        </div>
+    </MudDrawer>
+
+    <MudMainContent>
+        <MudContainer MaxWidth="MaxWidth.Large" Class="my-6" id="contenu" tabindex="-1">
+            <Politeia.Web.Components.Shared.PlitoGuide />
+            @Body
+        </MudContainer>
+    </MudMainContent>
+</MudLayout>
+
+<div id="blazor-error-ui" data-nosnippet>
+    Une erreur est survenue.
+    <a href="." class="reload">Recharger</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+@code {
+    private sealed record NavItem(string Href, string Label, string Icon, string? AlsoActiveOn = null);
+    private sealed record NavGroup(string Title, NavItem[] Items);
+
+    // Regroupé par question que se pose l'électeur, plutôt qu'une rangée de boutons.
+    private static readonly NavGroup[] _nav =
+    [
+        new("Suivre la campagne",
+        [
+            new("/actualites", "Actualités", Icons.Material.Filled.Newspaper),
+            new("/second-tour", "Second tour", Icons.Material.Filled.SwapHoriz)
+        ]),
+        new("Les candidats",
+        [
+            new("/candidats", "Tous les candidats", Icons.Material.Filled.People, "/candidat/"),
+            new("/comparer", "Comparer", Icons.Material.Filled.CompareArrows)
+        ]),
+        new("Les idées",
+        [
+            new("/enjeux", "Enjeux et propositions", Icons.Material.Filled.Category, "/par-theme")
+        ]),
+        new("Comprendre",
+        [
+            new("/memo", "Mémo des institutions", Icons.Material.Filled.AccountBalance)
+        ])
+    ];
+
+    // Couleurs de la République, sobres : bleu en primaire, rouge réservé aux alertes.
+    private readonly MudTheme _theme = new()
+    {
+        PaletteLight = new PaletteLight
+        {
+            Primary = "#1f4e9c",
+            AppbarBackground = "#1f4e9c",
+            Secondary = "#c8102e",
+            Background = "#f6f7fb",
+            DrawerBackground = "#ffffff"
+        },
+        PaletteDark = new PaletteDark
+        {
+            Primary = "#7aa7ff",
+            AppbarBackground = "#16213a",
+            Secondary = "#ff6b7d",
+            Background = "#11151d",
+            Surface = "#1a202b",
+            DrawerBackground = "#151a23"
+        },
+        LayoutProperties = new LayoutProperties { DrawerWidthLeft = "248px" }
+    };
+
+    private MudThemeProvider? _themeProvider;
+    private bool _isDark;
+    private bool _drawerOpen = true;
+    private int _pending;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Nav.LocationChanged += OnLocationChanged;
+        if (!Env.IsDevelopment()) return;
+        Reviews.Changed += OnReviewsChanged;
+        _pending = await Reviews.CountPendingAsync();
+    }
+
+    private void OnReviewsChanged() => _ = InvokeAsync(async () =>
+    {
+        _pending = await Reviews.CountPendingAsync();
+        StateHasChanged();
+    });
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // Suit la préférence du système au premier rendu interactif.
+        if (firstRender && _themeProvider is not null)
+        {
+            _isDark = await _themeProvider.GetSystemDarkModeAsync();
+            StateHasChanged();
+        }
+    }
+
+    // Les pages filles (fiche candidat, ancienne adresse des enjeux) gardent leur rubrique en surbrillance.
+    private bool IsActive(NavItem item)
+    {
+        if (item.AlsoActiveOn is null) return false;
+        var path = "/" + Nav.ToBaseRelativePath(Nav.Uri).Split('?', '#')[0];
+        return path.StartsWith(item.AlsoActiveOn, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) => _ = InvokeAsync(async () =>
+    {
+        // Sur mobile, le tiroir se referme une fois la page choisie.
+        try
+        {
+            if (_drawerOpen && await JS.InvokeAsync<bool>("politeia.isNarrow")) _drawerOpen = false;
+        }
+        catch (JSException) { }
+        StateHasChanged();
+    });
+
+    public void Dispose()
+    {
+        Nav.LocationChanged -= OnLocationChanged;
+        Reviews.Changed -= OnReviewsChanged;
+    }
+}

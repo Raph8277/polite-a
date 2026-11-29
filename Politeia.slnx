@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Politeia.Web/Politeia.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Politeia.Tests/Politeia.Tests.csproj" />
+  </Folder>
+</Solution>
