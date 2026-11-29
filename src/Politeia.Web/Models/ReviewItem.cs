@@ -11,7 +11,11 @@ public enum ReviewKind
     /// <summary>Page programme officielle modifiée.</summary>
     Program,
     /// <summary>Proposition repérée dans un programme modifié (suggestion de l'IA, citation vérifiée).</summary>
-    Proposal
+    Proposal,
+    /// <summary>Candidature déclarée recensée par Wikipédia, avec une fiche prête à publier (non vérifiée).</summary>
+    Candidacy,
+    /// <summary>Écart entre une fiche publiée et ses sources (statut, parti, lien qui ne répond plus).</summary>
+    Card
 }
 
 public enum ReviewStatus
@@ -49,7 +53,7 @@ public sealed class ReviewItem
     public DateTime UpdatedUtc { get; set; }
     public DateTime? DecidedUtc { get; set; }
 
-    public bool IsPublishable => Kind is ReviewKind.Poll or ReviewKind.Runoff or ReviewKind.Proposal;
+    public bool IsPublishable => Kind is ReviewKind.Poll or ReviewKind.Runoff or ReviewKind.Proposal or ReviewKind.Candidacy;
 }
 
 /// <summary>Un indice ayant conduit à une détection (article, sondage…).</summary>
@@ -70,6 +74,22 @@ public sealed class ProgramSnapshot
     public DateTime CheckedUtc { get; set; }
     public DateTime? ChangedUtc { get; set; }
     public string? LastError { get; set; }
+}
+
+/// <summary>
+/// Dernière tentative de remplissage des enjeux d'un candidat : on ne réinterroge l'IA que si le programme
+/// ou la liste des enjeux sans proposition a changé.
+/// </summary>
+public sealed class IssueFillAttempt
+{
+    public required string CandidateId { get; set; }
+
+    /// <summary>Empreinte du texte lu et des enjeux manquants lors de la tentative.</summary>
+    public required string Fingerprint { get; set; }
+
+    public DateTime AttemptedUtc { get; set; }
+    public int PagesRead { get; set; }
+    public int Added { get; set; }
 }
 
 /// <summary>« Le point du jour » : résumé du fil généré par IA, chaque point renvoyant à ses articles.</summary>

@@ -45,6 +45,15 @@ public class CandidateRankingTests
     }
 
     [Fact]
+    public void Withdrawn_candidates_leave_the_ranking()
+    {
+        var withdrawn = new Candidate { Id = "b", Name = "Bravo", Party = "P", Status = CandidacyStatus.Withdrawn };
+        var ranked = CandidateRanking.Rank([C("a", "Alpha"), withdrawn], [Poll(Oct14, ("a", 10), ("b", 20))]);
+
+        Assert.Equal(["a"], ranked.Select(r => r.Candidate.Id));
+    }
+
+    [Fact]
     public void Ignores_polls_older_than_the_window()
     {
         var old = Oct14.AddDays(-(CandidateRanking.WindowDays + 1));

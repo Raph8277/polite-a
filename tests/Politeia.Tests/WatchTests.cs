@@ -3,6 +3,7 @@ using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Politeia.Web.Models;
+using Politeia.Web.Services;
 using Politeia.Web.Services.News;
 using Politeia.Web.Services.Watch;
 
@@ -163,6 +164,19 @@ public class PollMatcherTests
     }
 
     [Fact]
+    public void Recognises_a_published_scenario_despite_a_one_point_typo()
+    {
+        var known = new[] { Known(("a", 34), ("b", 19), ("c", 2.5), ("d", 1.5), ("e", 0)) };
+        ParsedPoll Parsed(params (string, double)[] r) => new("Ifop", new(2026, 10, 12), new(2026, 10, 14), 1000, "https://y",
+            [new ParsedScenario(r.ToDictionary(x => x.Item1, x => x.Item2), new Dictionary<string, string>())]);
+
+        var typo = Parsed(("a", 34), ("b", 19), ("c", 2.5), ("d", 2.5));
+        var otherCandidate = Parsed(("a", 34), ("b", 18), ("c", 2.5), ("f", 9));
+        Assert.True(PollMatcher.IsKnown(typo, typo.Scenarios[0], known));
+        Assert.False(PollMatcher.IsKnown(otherCandidate, otherCandidate.Scenarios[0], known));
+    }
+
+    [Fact]
     public void Names_scenarios_by_what_distinguishes_them()
     {
         var names = new Dictionary<string, string> { ["a"] = "Gabriel Attal", ["p"] = "Édouard Philippe", ["l"] = "Marine Le Pen" };
@@ -197,6 +211,283 @@ public class CandidateRadarTests
             "Le maire de Cannes s'est déclaré candidat. Par Anne-Charlotte Dusseaulx"));
         Assert.Empty(CandidateRadar.NamesNearCandidacy(
             "Que disent les sondages ? Soizic BONVARLET répond", "La candidature de Raphaël Glucksmann…"));
+    }
+}
+
+public class WikipediaCandidacyParserTests
+{
+    // Extrait réel (novembre 2026) de « Candidatures à l'élection présidentielle française de 2027 », abrégé.
+    private const string Wikitext = """
+        == Candidats déclarés ==
+        {| class="wikitable sortable sticky-header" width="100%" style="text-align:center"
+        ! colspan="3" width="30%" scope="col" | Candidat (nom et âge)<br>Parti politique
+        ! width="25%" scope="col" | Fonction(s) politique(s) lors de la campagne
+        |-
+        ! {{TriNom|Delphine|Batho}}<br>({{Âge|23|3|1973|18|04|2027}})<br>[[Génération écologie]]
+        | [[Fichier:Delphine_Batho_(cropped-2).png|80px|Delphine Batho]]
+        | {{Infobox Parti politique français/couleurs|GE}} |
+        |
+        * Présidente de [[Génération écologie]] <small>(depuis 2018)</small>
+        * [[Député français|Députée]] de la {{Circonscription fr|2|Deux-Sèvres}} <small>(depuis 2013)</small>
+        |[[Fichier:Delphine Batho - L'espérance (2027).svg|sans_cadre|150x150px]]<br>''L'espérance''
+        |
+        * [[Député français|Députée]] de la {{Circonscription fr|2|Deux-Sèvres}} <small>(2007-2012)</small>
+        ----
+        Le {{date|25 novembre 2025}}, elle annonce sa candidature à la présidentielle de 2027 « pour reconstruire une écologie capable de gouverner »<ref>{{Lien web |titre=Delphine Batho : « Je suis candidate » |url=https://example.org}}</ref>. Elle précise ensuite son projet.
+        |-
+        !{{TriNom|Bernard|Cazeneuve}}<br>({{Âge|2|6|1963|18|04|2027}})<br>[[La Convention]]
+        |[[Fichier:Bernard Cazeneuve, (42399145362) (cropped).jpg|80px|Bernard Cazeneuve]]
+        | {{Infobox Parti politique français/couleurs|DVG}} |
+        |''Aucune''
+        |''Tenir la promesse de la France''
+        |
+        * [[Premier ministre français|Premier ministre]] <small>(2016-2017)</small>
+        ----
+        Le {{Date|16 juillet 2026}}, il annonce sa candidature sans passer par la primaire mais par {{Citation|un contrat qui [l]e lie aux Français}}.
+        |-
+        !{{TriNom|Selma|Labib|nolink=oui}}<br>({{Âge|25|08|1995|18|04|2027}})<br>[[Nouveau Parti anticapitaliste|NPA – Révolutionnaires]]
+        |[[Fichier:Silver - replace this image female.svg|80px]]
+        |{{Infobox Parti politique français/couleurs|NPA}}|
+        |
+        * Porte-parole du [[Nouveau Parti anticapitaliste|NPA – Révolutionnaires]]
+        |[[Fichier:Logo-Selma Labib-2027.png|sans_cadre|187x187px]]
+        |Le NPA-R annonce sa candidature le {{date|17|06|2026}}.
+        |-
+        ! {{TriNom|Marine|Le Pen}}<br>({{Âge|5|8|1968|18|04|2027}})<br>[[Rassemblement national]]{{note|groupe=alpha|texte=Candidature soutenue par :
+        * l'[[Union des droites pour la République]]}}
+        | [[Fichier:Marine Le Pen (2022).jpg|80px]]
+        |}
+
+        == Candidats pressentis ==
+        {| class="wikitable"
+        |-
+        ![[Jean-Noël Barrot]]
+        |}
+        """;
+
+    [Fact]
+    public void Reads_the_declared_candidates_table_only()
+    {
+        var parsed = WikipediaCandidacyParser.Parse(Wikitext);
+        Assert.Equal(["Delphine Batho", "Bernard Cazeneuve", "Selma Labib", "Marine Le Pen"], parsed.Select(p => p.Name));
+
+        var batho = parsed[0];
+        Assert.Equal("Génération écologie", batho.Party);
+        Assert.Equal("Présidente de Génération écologie (depuis 2018)", batho.Function);
+        Assert.Equal("Le 25 novembre 2025, elle annonce sa candidature à la présidentielle de 2027 « pour reconstruire une écologie capable de gouverner ».",
+            batho.Announcement); // référence retirée, première phrase seulement
+        Assert.Equal("Delphine_Batho_(cropped-2).png", batho.PhotoFile);
+
+        var cazeneuve = parsed[1];
+        Assert.Null(cazeneuve.Function); // « Aucune » : pas de fonction en cours
+        Assert.Equal("Le 16 juillet 2026, il annonce sa candidature sans passer par la primaire mais par « un contrat qui [l]e lie aux Français ».",
+            cazeneuve.Announcement);
+
+        var labib = parsed[2];
+        Assert.Equal("NPA – Révolutionnaires", labib.Party);
+        Assert.Null(labib.PhotoFile); // image de remplacement ignorée
+        Assert.Equal("Le NPA-R annonce sa candidature le 17 juin 2026.", labib.Announcement);
+
+        Assert.Equal("Rassemblement national", parsed[3].Party); // note de soutien ignorée
+    }
+
+    [Fact]
+    public void Builds_an_unverified_card_with_the_orientation_of_a_known_party()
+    {
+        var known = new[] { new Candidate { Id = "x", Name = "X", Party = "Rassemblement national", Orientation = PoliticalOrientation.FarRight } };
+        var parsed = WikipediaCandidacyParser.Parse(Wikitext);
+
+        var lePen = WikipediaCandidacyParser.ToCandidate(parsed[3], known);
+        Assert.Equal("marine-le-pen", lePen.Id);
+        Assert.Equal(PoliticalOrientation.FarRight, lePen.Orientation);
+        Assert.False(lePen.Verified);
+        Assert.Equal(CandidacyStatus.Declared, lePen.Status);
+        Assert.Equal("https://fr.wikipedia.org/wiki/Special:FilePath/Marine_Le_Pen_%282022%29.jpg?width=330", lePen.PhotoUrl);
+        Assert.Equal("https://fr.wikipedia.org/wiki/Fichier:Marine_Le_Pen_%282022%29.jpg", lePen.PhotoCreditUrl);
+
+        var batho = WikipediaCandidacyParser.ToCandidate(parsed[0], known);
+        Assert.Equal(PoliticalOrientation.Other, batho.Orientation); // parti inconnu : à préciser
+        Assert.StartsWith("Présidente de Génération écologie (depuis 2018). Le 25 novembre 2025", batho.Summary);
+        Assert.Null(WikipediaCandidacyParser.ToCandidate(parsed[2], known).PhotoUrl);
+    }
+
+    [Fact]
+    public void Prefers_the_announcement_to_past_candidacies()
+    {
+        var p = Assert.Single(WikipediaCandidacyParser.Parse("""
+            == Candidats déclarés ==
+            {|
+            |-
+            ! {{TriNom|François|Asselineau}}<br>({{Âge|14|09|1957|18|04|2027}})<br>[[Union populaire républicaine (2007)|Union populaire républicaine]]
+            | [[Fichier:François ASSELINEAU.jpg|80px|François Asselineau]]
+            | {{Infobox Parti politique français/couleurs|UPR}} |
+            |
+            * Président de l'[[Union populaire républicaine (2007)|Union populaire républicaine]] <small>(depuis 2007)</small>
+            |''La France retrouvée''
+            |
+            Il annonce vouloir se présenter de nouveau en 2027 le {{date|01|09|2023}}.
+            ----
+            Candidat à l'élection présidentielle en [[Élection présidentielle française de 2017|2017]] <small>({{9e}} - 0,92 %)</small>.
+            |}
+            """));
+        Assert.Equal("Union populaire républicaine", p.Party);
+        Assert.Equal("Il annonce vouloir se présenter de nouveau en 2027 le 1er septembre 2023.", p.Announcement);
+    }
+
+    [Fact]
+    public void Finds_nothing_when_the_section_is_missing() =>
+        Assert.Empty(WikipediaCandidacyParser.Parse("== Autre section ==\n{|\n|-\n! {{TriNom|A|B}}\n|}"));
+}
+
+public class CardCheckTests
+{
+    // Structure réelle de la page (novembre 2026) : en-têtes TriNom ou lien simple, pressentis, retraits en liste.
+    private const string Wikitext = """
+        == Candidats déclarés ==
+        {|
+        |-
+        ! {{TriNom|Marine|Le Pen}}<br>({{Âge|5|8|1968|18|04|2027}})<br>[[Rassemblement national]]
+        | [[Fichier:Marine Le Pen (2022).jpg|80px]]
+        |-
+        ![[Raphaël Glucksmann]]<br>({{Âge|15|10|1979|18|04|2027}})<br>[[Place publique (parti politique)|Place publique]]{{note|groupe=alpha|texte=Candidature soutenue par :
+        * le [[Parti socialiste (France)|PS]]}}
+        |[[Fichier:Glucksmann.jpg|120x120px|Raphaël Glucksmann]]
+        |}
+
+        == Candidats pressentis ==
+        {|
+        |-
+        ![[Bernard Cazeneuve]]{{,}}{{,}}<br>({{Âge|2|6|1963|18|04|2027}})<br>[[La Convention]]
+        |[[Fichier:Bernard Cazeneuve.jpg|80px|Bernard Cazeneuve]]
+        |}
+
+        == Élection primaire ==
+        == Candidatures retirées ==
+        * [[Clémentine Autain]] ([[L'Après]]), députée de la {{Circonscription fr|11|Seine-Saint-Denis}}.
+
+        == Candidats pressentis ayant décliné ==
+        === Centre ===
+        * [[François Bayrou]] ([[Mouvement démocrate (France)|MoDem]])
+        == Notes et références ==
+        """;
+
+    private static Candidate C(string name, string party, CandidacyStatus status = CandidacyStatus.Declared) =>
+        new() { Id = TextKey.Normalize(name), Name = name, Party = party, Status = status };
+
+    [Fact]
+    public void Reads_both_header_formats_and_the_other_sections()
+    {
+        Assert.Equal(["Marine Le Pen", "Raphaël Glucksmann"], WikipediaCandidacyParser.Parse(Wikitext).Select(p => p.Name));
+        Assert.Equal("Place publique", WikipediaCandidacyParser.Parse(Wikitext)[1].Party);
+        var cazeneuve = Assert.Single(WikipediaCandidacyParser.Parse(Wikitext, WikipediaCandidacyParser.Potential));
+        Assert.Equal(("Bernard Cazeneuve", "La Convention"), (cazeneuve.Name, cazeneuve.Party));
+        Assert.Equal(["Clémentine Autain"], WikipediaCandidacyParser.ListedNames(Wikitext, WikipediaCandidacyParser.Withdrawn));
+        Assert.Equal(["François Bayrou"], WikipediaCandidacyParser.ListedNames(Wikitext, WikipediaCandidacyParser.Declined));
+    }
+
+    [Fact]
+    public void Flags_status_and_party_differences_with_wikipedia()
+    {
+        var issues = CardCheck.CompareWithWikipedia([
+            C("Marine Le Pen", "Rassemblement national"),           // conforme
+            C("Raphaël Glucksmann", "Nouvelle Donne"),              // parti différent
+            C("Bernard Cazeneuve", "La Convention"),                // déclaré ici, pressenti là-bas
+            C("Clémentine Autain", "L'Après"),                      // retirée
+            C("François Bayrou", "MoDem", CandidacyStatus.Potential), // a décliné
+            C("Inconnu Total", "Aucun")
+        ], Wikitext).ToList();
+
+        Assert.Equal([
+            ("raphael-glucksmann", "party"), ("bernard-cazeneuve", "status"), ("clementine-autain", "status"),
+            ("francois-bayrou", "status"), ("inconnu-total", "status")
+        ], issues.Select(i => (i.CandidateId, i.Code)));
+        Assert.Equal("Fiche : « Nouvelle Donne » ; Wikipédia : « Place publique ».", issues[0].Detail);
+        Assert.Equal("Bernard Cazeneuve : classé parmi les pressentis", issues[1].Title);
+    }
+
+    [Fact]
+    public void Treats_the_various_no_party_labels_as_the_same()
+    {
+        const string page = """
+            == Candidats déclarés ==
+            {|
+            |-
+            ![[Natacha Polony]]<br>({{Âge|15|04|1975|18|04|2027}})<br>[[Indépendant (politique)|Sans étiquette]]
+            |}
+            """;
+        Assert.Empty(CardCheck.CompareWithWikipedia([C("Natacha Polony", "Sans parti (revue L'Audace !)")], page));
+    }
+
+    [Fact]
+    public async Task Daily_job_reopens_issues_marked_corrected_and_resolves_fixed_ones()
+    {
+        using var db = new TestDb();
+        using var news = new TestNewsDb();
+        var store = new ReviewStore(news);
+        var http = new StubHttpFactory(new StatusHandler(_ => HttpStatusCode.OK, Wikitext));
+        var job = new CardCheckJob(http, new CandidateRepository(db), store, Options.Create(new WatchOptions()));
+
+        await db.SeedAsync([C("Bernard Cazeneuve", "La Convention")]); // déclaré ici, pressenti sur Wikipédia
+        await job.RunAsync(CancellationToken.None);
+        var issue = Assert.Single(await store.GetAsync(ReviewStatus.Pending));
+        Assert.Equal(ReviewKind.Card, issue.Kind);
+
+        await store.DecideAsync(issue.Id, ReviewStatus.Accepted); // « Corrigé »… sans corriger la fiche
+        await job.RunAsync(CancellationToken.None);
+        Assert.Equal(issue.Id, Assert.Single(await store.GetAsync(ReviewStatus.Pending)).Id);
+
+        await db.SeedAsync([C("Bernard Cazeneuve", "La Convention", CandidacyStatus.Potential)]); // fiche corrigée
+        Assert.EndsWith("1 résolu(s).", await job.RunAsync(CancellationToken.None));
+        Assert.Empty(await store.GetAsync(ReviewStatus.Pending));
+    }
+
+    private sealed class StubHttpFactory(HttpMessageHandler handler) : IHttpClientFactory
+    {
+        public HttpClient CreateClient(string name) => new(handler, disposeHandler: false);
+    }
+
+    [Fact]
+    public void Refuses_to_compare_when_the_declared_table_is_missing() =>
+        Assert.Throws<InvalidOperationException>(() => CardCheck.CompareWithWikipedia([C("A B", "P")], "== Autre ==").ToList());
+
+    [Fact]
+    public void Lists_each_link_once_per_card()
+    {
+        var c = new Candidate
+        {
+            Id = "a", Name = "A", Party = "P", ProgramUrl = "https://a.example/programme", PhotoUrl = "https://img.example/a.jpg",
+            Proposals = [
+                new() { Theme = "T", Title = "1", SourceUrl = "https://a.example/programme" },
+                new() { Theme = "T", Title = "2", SourceUrl = "https://a.example/pdf" },
+                new() { Theme = "T", Title = "3", SourceUrl = "https://a.example/pdf#page=3" }, // même document
+                new() { Theme = "T", Title = "4", SourceUrl = "https://a.example/pdf#page=9" }]
+        };
+        Assert.Equal([
+            ("https://a.example/programme", "programme, source d'une proposition"),
+            ("https://img.example/a.jpg", "photo"),
+            ("https://a.example/pdf", "source de 3 propositions")
+        ], CardCheck.Links([c]).Select(l => (l.Url, l.Role)));
+    }
+
+    /// <summary>Répond par un code donné ; renvoie <paramref name="body"/> pour la page Wikipédia.</summary>
+    private sealed class StatusHandler(Func<HttpRequestMessage, HttpStatusCode> status, string body = "") : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct) =>
+            Task.FromResult(new HttpResponseMessage(status(request)) { Content = new StringContent(body) });
+    }
+
+    [Theory]
+    [InlineData(HttpStatusCode.OK, HttpStatusCode.OK, false, false)]
+    [InlineData(HttpStatusCode.MethodNotAllowed, HttpStatusCode.OK, false, false)] // HEAD refusé, GET accepté
+    [InlineData(HttpStatusCode.NotFound, HttpStatusCode.OK, true, false)]          // 404 : mort, sans second essai
+    [InlineData(HttpStatusCode.Gone, HttpStatusCode.Gone, true, false)]
+    [InlineData(HttpStatusCode.Forbidden, HttpStatusCode.Forbidden, false, true)]  // anti-robots : non concluant
+    [InlineData(HttpStatusCode.ServiceUnavailable, HttpStatusCode.ServiceUnavailable, false, true)]
+    public async Task Classifies_links(HttpStatusCode head, HttpStatusCode get, bool broken, bool inconclusive)
+    {
+        using var client = new HttpClient(new StatusHandler(r => r.Method == HttpMethod.Head ? head : get));
+        var state = await CardCheck.ProbeAsync(client, "https://site.example/page", CancellationToken.None);
+        Assert.Equal((broken, inconclusive), (state.Broken, state.Inconclusive));
     }
 }
 
@@ -267,7 +558,7 @@ public class ReferencePublisherTests : IDisposable
         var store = new ReviewStore(_news);
         var poll = new Poll
         {
-            Pollster = "Elabe", FieldworkStart = new(2026, 10, 15), FieldworkEnd = new(2026, 10, 16), SampleSize = 1500,
+            Pollster = "Institut Exemple", FieldworkStart = new(2026, 12, 1), FieldworkEnd = new(2026, 12, 2), SampleSize = 1500,
             Scenario = "Scénario unique", SourceUrl = "https://elabe.example",
             Results = [new() { CandidateId = "marine-le-pen", Percent = 34 }, new() { CandidateId = "gabriel-attal", Percent = 12 },
                        new() { CandidateId = "jean-luc-melenchon", Percent = 14 }, new() { CandidateId = "inconnu", Percent = 3 }]
@@ -282,10 +573,38 @@ public class ReferencePublisherTests : IDisposable
         Assert.Equal(2, await ReferencePublisher.ApplyAcceptedAsync(db, _news));
         Assert.Equal(0, await ReferencePublisher.ApplyAcceptedAsync(db, _news)); // déjà présents : pas de doublon
 
-        var published = await db.Polls.Include(p => p.Results).SingleAsync(p => p.Pollster == "Elabe");
+        var published = await db.Polls.Include(p => p.Results).SingleAsync(p => p.Pollster == "Institut Exemple");
         Assert.Equal(pollsBefore + 1, await db.Polls.CountAsync());
         Assert.DoesNotContain(published.Results, r => r.CandidateId == "inconnu"); // candidat non suivi retiré
         Assert.True(await db.Proposals.AnyAsync(p => p.CandidateId == "gabriel-attal" && p.Title == "Nouvelle mesure test"));
+    }
+
+    [Fact]
+    public async Task Publishes_an_accepted_candidacy_before_the_polls_that_test_it()
+    {
+        await _db.SeedAsync(TestDb.LoadSeedData());
+        var store = new ReviewStore(_news);
+        var candidate = new Candidate { Id = "jeanne-exemple", Name = "Jeanne Exemple", Party = "Parti exemple", Status = CandidacyStatus.Declared };
+        var poll = new Poll
+        {
+            Pollster = "Institut Exemple", FieldworkStart = new(2026, 12, 1), FieldworkEnd = new(2026, 12, 2), SampleSize = 1000,
+            Scenario = "Avec Exemple", SourceUrl = "https://ifop.example",
+            Results = [new() { CandidateId = "marine-le-pen", Percent = 33 }, new() { CandidateId = "jean-luc-melenchon", Percent = 12 },
+                       new() { CandidateId = "jeanne-exemple", Percent = 6 }]
+        };
+        // Sondage validé avant le candidat : il doit quand même garder le résultat de la candidate.
+        await store.UpsertAsync(new ReviewItem { Kind = ReviewKind.Poll, Key = "p", Title = "p", PayloadJson = JsonSerializer.Serialize(new[] { poll }, ReviewStore.Json) });
+        await store.UpsertAsync(new ReviewItem { Kind = ReviewKind.Candidacy, Key = "candidacy:jeanne-exemple", Title = "c", PayloadJson = JsonSerializer.Serialize(candidate, ReviewStore.Json) });
+        foreach (var item in (await store.GetAsync(ReviewStatus.Pending)).OrderBy(i => i.Kind)) await store.DecideAsync(item.Id, ReviewStatus.Accepted);
+
+        await using var db = _db.CreateDbContext();
+        Assert.Equal(2, await ReferencePublisher.ApplyAcceptedAsync(db, _news));
+        Assert.Equal(0, await ReferencePublisher.ApplyAcceptedAsync(db, _news));
+
+        var exemple = await db.Candidates.SingleAsync(c => c.Id == "jeanne-exemple");
+        Assert.False(exemple.Verified);
+        var published = await db.Polls.Include(p => p.Results).SingleAsync(p => p.Pollster == "Institut Exemple" && p.Scenario == "Avec Exemple");
+        Assert.Contains(published.Results, r => r.CandidateId == "jeanne-exemple");
     }
 
     public void Dispose()

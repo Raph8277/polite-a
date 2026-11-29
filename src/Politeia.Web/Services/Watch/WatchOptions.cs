@@ -31,6 +31,27 @@ public sealed class WatchOptions
 
     /// <summary>Volume minimal de texte ajouté pour signaler une page programme modifiée.</summary>
     public int ProgramMinChangedChars { get; set; } = 200;
+
+    public int CandidaciesIntervalHours { get; set; } = 12;
+
+    /// <summary>
+    /// Publie sans validation les propositions repérées par l'IA dont la citation figure mot pour mot sur la
+    /// page officielle (marquées « ajoutée automatiquement », retirables dans /veille). False : file de validation.
+    /// </summary>
+    public bool AutoPublishProposals { get; set; } = true;
+
+    /// <summary>Remplissage des enjeux sans proposition, d'après les pages programmes officielles.</summary>
+    public int IssuesFillIntervalHours { get; set; } = 24;
+
+    /// <summary>Pages lues au plus par candidat (page programme et ses sous-pages du même site).</summary>
+    public int IssuesFillMaxPages { get; set; } = 12;
+
+    /// <summary>Contrôle des fiches publiées (statut et parti sur Wikipédia, liens) : quotidien par défaut.</summary>
+    public int CardsCheckIntervalHours { get; set; } = 24;
+
+    /// <summary>Page Wikipédia (wikitext brut) recensant les candidatures déclarées.</summary>
+    public string CandidaciesSourceUrl { get; set; } =
+        "https://fr.wikipedia.org/w/index.php?title=Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027&action=raw";
 }
 
 /// <summary>Section « Anthropic » : accès à l'API Claude (facultatif ; sans clé, les fonctions IA sont désactivées).</summary>

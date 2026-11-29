@@ -1,0 +1,58 @@
+@using System.Text.RegularExpressions
+@using Politeia.Web.Services
+
+@* Un texte où les mots du lexique sont soulignés en pointillé, avec leur définition en infobulle (title) au survol. *@
+@foreach (var (text, term) in Split(Text))
+{
+    if (term is null)
+    {
+        @text
+    }
+    else
+    {
+        <abbr class="gloss" title="@term.Definition" tabindex="0">@text</abbr>
+    }
+}
+
+@code {
+    [Parameter, EditorRequired] public string Text { get; set; } = "";
+
+    private static readonly Dictionary<string, GlossaryTerm> Terms = BuildTerms();
+
+    // Termes du lexique, du plus long au plus court (« Décret d'application » avant « Décret »), en mots entiers.
+    private static readonly Regex Pattern = new(
+        @"(?<![\p{L}\p{N}])(" + string.Join("|", Terms.Keys.OrderByDescending(k => k.Length).Select(Regex.Escape)) + @")(?![\p{L}\p{N}])",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled);
+
+    private static Dictionary<string, GlossaryTerm> BuildTerms()
+    {
+        var terms = new Dictionary<string, GlossaryTerm>(StringComparer.OrdinalIgnoreCase);
+        foreach (var t in InstitutionMemo.Glossary)
+        {
+            if (t.Term.Contains('/')) continue; // « Domaine de la loi / du règlement » : pas une expression qu'on retrouve telle quelle
+            var name = t.Term.Split(" (")[0].Trim();
+            terms.TryAdd(name, t);
+            // Sigle entre parenthèses : « Commission mixte paritaire (CMP) » → « CMP ».
+            if (Regex.Match(t.Term, @"\(([A-Z0-9-]{2,})\)") is { Success: true } m) terms.TryAdd(m.Groups[1].Value, t);
+        }
+        return terms;
+    }
+
+    /// <summary>Découpe un texte en morceaux, en repérant la première occurrence de chaque terme du lexique.</summary>
+    public static List<(string Text, GlossaryTerm? Term)> Split(string text)
+    {
+        var parts = new List<(string, GlossaryTerm?)>();
+        var used = new HashSet<GlossaryTerm>();
+        var last = 0;
+        foreach (Match m in Pattern.Matches(text))
+        {
+            var term = Terms[m.Value];
+            if (!used.Add(term)) continue;
+            if (m.Index > last) parts.Add((text[last..m.Index], null));
+            parts.Add((m.Value, term));
+            last = m.Index + m.Length;
+        }
+        if (last < text.Length) parts.Add((text[last..], null));
+        return parts;
+    }
+}

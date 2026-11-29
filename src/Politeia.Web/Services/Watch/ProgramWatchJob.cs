@@ -104,6 +104,7 @@ public sealed class ProgramWatchJob(
     ICandidateRepository repo,
     IIssueCatalog issues,
     IReviewStore reviews,
+    ProposalIntake intake,
     ClaudeClient claude,
     IOptions<WatchOptions> options,
     ILogger<ProgramWatchJob> logger) : IntervalJob(TimeSpan.FromHours(Math.Max(1, options.Value.ProgramsIntervalHours)))
@@ -194,25 +195,7 @@ public sealed class ProgramWatchJob(
 
         var count = 0;
         foreach (var s in ProposalSuggester.Parse(answer, themes, added))
-        {
-            var proposal = new Proposal
-            {
-                CandidateId = c.Id, Theme = s.Theme, Topic = string.IsNullOrWhiteSpace(s.Topic) ? null : s.Topic.Trim(),
-                Title = s.Title.Trim(), Description = s.Description?.Trim(), SourceUrl = url
-            };
-            if (await reviews.UpsertAsync(new ReviewItem
-            {
-                Kind = ReviewKind.Proposal,
-                Key = $"proposal:{c.Id}:{TextKey.ShortHash(TextKey.Normalize(proposal.Title))}",
-                Title = proposal.Title,
-                Detail = $"{c.Name} · {proposal.Theme}{(proposal.Topic is null ? "" : " · " + proposal.Topic)}\n" +
-                         $"{proposal.Description}\nCitation : « {s.Quote.Trim()} »",
-                SourceUrl = url,
-                CandidateId = c.Id,
-                PayloadJson = JsonSerializer.Serialize(proposal, ReviewStore.Json),
-                Score = 1
-            }, ct)) count++;
-        }
+            if (await intake.SubmitAsync(c, s.Theme, s.Topic, s.Title, s.Description, s.Quote, url, ct)) count++;
         return count;
     }
 

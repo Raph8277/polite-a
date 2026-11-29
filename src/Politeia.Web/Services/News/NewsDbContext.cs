@@ -14,6 +14,7 @@ public sealed class NewsDbContext(DbContextOptions<NewsDbContext> options) : DbC
     public DbSet<ProgramSnapshot> ProgramSnapshots => Set<ProgramSnapshot>();
     public DbSet<DailyBrief> DailyBriefs => Set<DailyBrief>();
     public DbSet<JobState> JobStates => Set<JobState>();
+    public DbSet<IssueFillAttempt> IssueFillAttempts => Set<IssueFillAttempt>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -33,6 +34,7 @@ public sealed class NewsDbContext(DbContextOptions<NewsDbContext> options) : DbC
         b.Entity<ProgramSnapshot>().HasKey(s => s.CandidateId);
         b.Entity<DailyBrief>().HasIndex(d => d.Day).IsUnique();
         b.Entity<JobState>().HasKey(j => j.Name);
+        b.Entity<IssueFillAttempt>().HasKey(a => a.CandidateId);
     }
 
     /// <summary>

@@ -6,7 +6,7 @@ using Politeia.Web.Services.News;
 namespace Politeia.Web.Services.Watch;
 
 /// <summary>
-/// Publie dans la base de référence les détections validées (sondages, propositions). Cette base étant
+/// Publie dans la base de référence les détections validées (candidats, sondages, propositions). Cette base étant
 /// reconstruite depuis Data/*.json à chaque démarrage, les validations y sont réappliquées ensuite,
 /// sauf si elles figurent désormais dans les JSON.
 /// </summary>
@@ -17,6 +17,21 @@ public sealed class ReferencePublisher(IDbContextFactory<PoliteiaDbContext> fact
     {
         await using var db = await factory.CreateDbContextAsync(ct);
         return await ApplyAsync(db, [item], ct);
+    }
+
+    /// <summary>Retire de la base de référence une proposition publiée (effet immédiat ; la décision « écartée » évite sa réapplication).</summary>
+    public async Task<int> RetractAsync(ReviewItem item, CancellationToken ct = default)
+    {
+        if (item.Kind != ReviewKind.Proposal || item.PayloadJson is null) return 0;
+        var proposal = JsonSerializer.Deserialize<Proposal>(item.PayloadJson, ReviewStore.Json);
+        if (proposal is null) return 0;
+        await using var db = await factory.CreateDbContextAsync(ct);
+        var title = TextKey.Normalize(proposal.Title);
+        var matches = (await db.Proposals.Where(p => p.CandidateId == proposal.CandidateId).ToListAsync(ct))
+            .Where(p => TextKey.Normalize(p.Title) == title).ToList();
+        db.Proposals.RemoveRange(matches);
+        await db.SaveChangesAsync(ct);
+        return matches.Count;
     }
 
     public static async Task<int> ApplyAcceptedAsync(PoliteiaDbContext db, IDbContextFactory<NewsDbContext> news, CancellationToken ct = default)
@@ -35,10 +50,18 @@ public sealed class ReferencePublisher(IDbContextFactory<PoliteiaDbContext> fact
         var runoffs = await db.RunoffPolls.AsNoTracking().ToListAsync(ct);
         var added = 0;
 
-        foreach (var item in items)
+        // Les candidats d'abord : les sondages et propositions validés peuvent les concerner.
+        foreach (var item in items.OrderBy(i => i.Kind != ReviewKind.Candidacy))
         {
             switch (item.Kind)
             {
+                case ReviewKind.Candidacy:
+                    var candidate = JsonSerializer.Deserialize<Candidate>(item.PayloadJson!, ReviewStore.Json);
+                    if (candidate is null || !candidates.Add(candidate.Id)) break;
+                    db.Candidates.Add(candidate);
+                    added++;
+                    break;
+
                 case ReviewKind.Poll:
                     foreach (var poll in JsonSerializer.Deserialize<List<Poll>>(item.PayloadJson!, ReviewStore.Json) ?? [])
                     {

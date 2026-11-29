@@ -27,12 +27,12 @@ $pcf = "https://www.pcf.fr"
 $eco = "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf"
 $dlf = "https://www.debout-la-france.fr/projet"
 $lo = "https://www.lutte-ouvriere.org/portail/brochures/meeting-26-septembre-2026-discours-nathalie-arthaud-197446.html"
-$rn22 = "https://rassemblementnational.fr/22-mesures"
-$rnRet = "https://rassemblementnational.fr/communiques/le-groupe-rassemblement-national-depose-une-proposition-de-loi-pour-empecher-la-retraite-a-64-ans"
+$rn22 = "https://mlafrance.fr/programme"
+$ne = "https://www.unenouvelleenergie.fr/notre-programme"
 
 $defs = @(
  @{ id="edouard-philippe"; wiki="Édouard Philippe"; party="Horizons"; o="Center"; el=$gMAJ; verified=$true
-    summary="Ancien Premier ministre, président d'Horizons. Candidat déclaré depuis septembre 2024."; program="https://www.edouardphilippe.fr/"; proposals=@(
+    summary="Ancien Premier ministre, président d'Horizons. Candidat déclaré depuis septembre 2024."; program="https://www.edouardphilippe.fr/programme"; proposals=@(
    (P $PA "SMIC" "Environ 1 000 € de plus par an au SMIC" "Pour deux heures travaillées de plus par semaine, et hausse du salaire net par un rééquilibrage du financement de la protection sociale." $epP),
    (P $PA "Famille" "Allocation familiale unique de 350 € dès le premier enfant" "Fusion des dispositifs existants, dégressive avec le revenu." $epE),
    (P $SEC "Justice" "Peines planchers et courtes peines" "Peines planchers pour les infractions graves et courtes peines dès la première infraction." $epS),
@@ -49,7 +49,11 @@ $defs = @(
    (P $EMP "Temps de travail" "Sortir des 35 heures" "Fixer librement le temps de travail ; zéro cotisation patronale et exonération d'impôt sur le revenu au-delà de la 37e heure." $epP),
    (P $ENV "Énergie" "8 EPR supplémentaires" "Lancer 8 EPR en plus des 6 déjà prévus et électrifier massivement l'économie." $epC),
    (P $LOG "Famille" "Prêt à taux zéro pour chaque naissance" "Pour faciliter le déménagement des familles qui s'agrandissent." $epE),
-   (P $MON "Défense" "250 000 réservistes" "Passer de 45 000 à 250 000 réservistes et de 3 000 à 50 000 places annuelles de service militaire volontaire." $epS)) },
+   (P $MON "Défense" "250 000 réservistes" "Passer de 45 000 à 250 000 réservistes et de 3 000 à 50 000 places annuelles de service militaire volontaire." $epS),
+   # Programme présenté le 18/11/2026.
+   (P $IA "Calcul" "Des « zones d'accélération de l'IA »" "Faire de la France le leader européen de la puissance de calcul et des centres de données." "https://www.edouardphilippe.fr/programme/intelligence-artificielle"),
+   (P $IA "Services publics" "Un grand plan IA pour les services publics" "Transformer les services publics grâce à l'intelligence artificielle." "https://www.edouardphilippe.fr/programme/intelligence-artificielle"),
+   (P $EUR "Numérique" "Un pacte européen de puissance numérique" "Avec une priorité européenne dans l'achat technologique." "https://www.edouardphilippe.fr/programme/intelligence-artificielle")) },
 
  @{ id="gabriel-attal"; wiki="Gabriel Attal"; party="Renaissance"; o="Center"; el=$gMAJ; verified=$true
     summary="Secrétaire général de Renaissance, ancien Premier ministre. Candidat déclaré depuis le 22 mai 2026."; program=$at; proposals=@(
@@ -64,7 +68,21 @@ $defs = @(
    (P $EMP "Industrie" "Taxes ciblées sur les produits chinois vendus à perte" "Taxes à l'importation sur l'acier, les voitures électriques et les panneaux solaires ; investissements chinois interdits dans les infrastructures sensibles." "$at/frontieres"),
    (P $ENV "Climat" "Tripler le rythme de baisse des émissions" "Passer de 1,8 % à 5 % de réduction des émissions par an d'ici 2030." "$at/dette-ecologique"),
    (P $IA "Formation" "Formation universelle à l'IA" "Formation obligatoire et exigeante à l'IA, du primaire à la reconversion professionnelle." "$at/intelligence-artificielle"),
-   (P $IA "Souveraineté" "Maîtriser toute la chaîne de l'IA" "Énergie, centres de données et soutien aux acteurs européens comme Mistral." "$at/intelligence-artificielle")) },
+   (P $IA "Souveraineté" "Maîtriser toute la chaîne de l'IA" "Énergie, centres de données et soutien aux acteurs européens comme Mistral." "$at/intelligence-artificielle"),
+   # Mise à jour du 19/11/2026 : pages « mesures » du site de campagne.
+   (P $SEC "Justice" "Recruter 3 000 magistrats et greffiers" "Pour raccourcir les délais de jugement." "$at/mesures/trois-mille-magistrats-greffiers"),
+   (P $SEC "Violences sexuelles" "Perpétuité réelle pour les prédateurs sexuels en série" "Sans aménagement possible, pour les auteurs de viols en série et les prédateurs sexuels les plus dangereux." "$at/mesures/perpetuite-reelle-predateurs"),
+   (P $SAN "Accès aux soins" "Un assistant médical IA pour chaque Français" "En appui des médecins, sans les remplacer, pour obtenir un premier conseil et être mieux orienté." "$at/mesures/assistant-medical-ia"),
+   (P $DET "Sécurité sociale" "Sécurité sociale à l'équilibre en 2032" "Avant la fin du quinquennat ; l'équilibre de l'ensemble des comptes publics est visé en 2037." "$at/mesures/equilibre-securite-sociale"),
+   (P $RET "Épargne" "La moitié de l'intéressement fléchée vers l'épargne retraite" "Fléchage obligatoire de 50 % de l'intéressement et de la participation vers des plans d'épargne retraite." "$at/mesures/interessement-vers-epargne-retraite"),
+   (P $FIS $null "Aucune hausse d'impôts pendant cinq ans" "Le redressement des comptes passe par 150 milliards d'euros d'économies, pas par les impôts." "$at/mesures/aucune-hausse-impots"),
+   (P $FIS "Entreprises" "Une loi fixant les règles fiscales pour dix ans" "Loi de programmation économique, fiscale et énergétique votée dès 2027 ; pérennité du crédit d'impôt recherche et du pacte Dutreil." "$at/mesures/loi-de-stabilite-fiscale"),
+   (P $PA "Familles" "Défiscaliser les pensions alimentaires" "Les pensions reçues pour les enfants sortent du revenu imposable du parent qui en a la charge." "$at/mesures/defiscaliser-pensions-alimentaires"),
+   (P $INE "Familles monoparentales" "Une carte « famille monoparentale »" "Sur le modèle de la carte famille nombreuse : avantages sur les transports, les loisirs, la culture, les vacances et la garde d'enfants." "$at/mesures/carte-famille-monoparentale"),
+   (P $MON "Défense" "Un dôme de fer européen contre les missiles et les drones" "Construit avec une coalition de pays volontaires (Italie, Espagne, Pologne, Royaume-Uni…)." "$at/mesures/dome-de-fer-europeen"),
+   (P $MON "Défense" "Diviser par deux la dépendance militaire hors d'Europe" "Par des coopérations industrielles européennes sur les équipements militaires." "$at/mesures/diviser-par-deux-dependance-militaire"),
+   (P $EUR "Défense" "Préférence européenne dans les achats de défense" "Dès le premier budget, et défendue au Conseil européen comme condition des financements communs." "$at/mesures/preference-europeenne-defense"),
+   (P $EUR "Commerce" "Refuser le traité Mercosur en l'état" "Et exiger des clauses miroir systématiques dans les accords commerciaux." "$at/mesures/refuser-mercosur")) },
 
  @{ id="bruno-retailleau"; wiki="Bruno Retailleau"; party="Les Républicains"; o="Right"; el=$gLR; verified=$true
     summary="Président des Républicains, désigné candidat du parti. Projet en 120 mesures (justice, sécurité et santé « à venir »)."; program="https://www.avecretailleau.fr/projet"; proposals=@(
@@ -90,18 +108,28 @@ $defs = @(
     summary="Président de la région Hauts-de-France. Propositions détaillées non lisibles sur le site de son mouvement."; program="https://www.nousfrance.fr/programme/"; proposals=@() },
 
  @{ id="marine-le-pen"; wiki="Marine Le Pen"; party="Rassemblement national"; o="FarRight"; el=$gRN; verified=$false
-    summary="Candidate déclarée depuis le 7 juillet 2026. Programme 2027 non publié : positions ci-dessous issues du programme 2022 et de propositions de loi du RN."; program="https://rassemblementnational.fr"; proposals=@(
+    summary="Députée du Pas-de-Calais, ancienne présidente du Rassemblement national. Candidate déclarée depuis le 7 juillet 2026. Elle a présenté un contre-budget en octobre 2026 (140 Md€ d'économies d'ici 2032, selon le RN) et une réforme des retraites le 17 novembre 2026. Les propositions ci-dessous restent celles du programme 2022, seul document officiel que nous avons pu consulter."; program="https://rassemblementnational.fr"; proposals=@(
    (P $PA "Énergie" "TVA à 5,5 % sur l'énergie" "Programme 2022 : baisser la TVA de 20 % à 5,5 % sur les carburants, le fioul, le gaz et l'électricité." $rn22),
    (P $SAN $null "Plan d'urgence de 20 Md€ pour la santé" "Programme 2022." $rn22),
    (P $SEC "Justice" "Rétablir les peines planchers" "Programme 2022." $rn22),
    (P $SEC "Prisons" "85 000 places de prison" "Programme 2022 : objectif fixé pour 2027." $rn22),
-   (P $RET $null "Retraite à 60 ans pour les carrières longues" "Programme 2022 / proposition de loi de mai 2023 : 60 ans pour ceux ayant commencé avant 20 ans, puis progressivement jusqu'à 62 ans ; 40 à 42 annuités." $rnRet),
+   (P $RET $null "Retraite à 60 ans pour les carrières longues" "Programme 2022 : départ à 60 ans pour ceux ayant commencé à travailler avant 20 ans, avec 40 annuités. Position actualisée le 17 novembre 2026 : de 60 à 62 ans selon l'âge d'entrée dans la vie active." $rn22),
    (P $RET $null "Réindexer les retraites sur l'inflation" "Programme 2022." $rn22),
    (P $IMM $null "Référendum sur l'immigration" "Programme 2022 : arrêter l'immigration incontrôlée par référendum." $rn22),
    (P $MON "Défense" "Budget de la défense à 55 Md€" "Programme 2022 : objectif fixé pour 2027." $rn22)) },
 
- @{ id="eric-zemmour"; wiki="Éric Zemmour"; party="Reconquête"; o="FarRight"; el=$null; verified=$false
-    summary="Fondateur de Reconquête. Candidat déclaré depuis le 17 septembre 2026. Programme officiel 2027 non trouvé."; program=$null; proposals=@() },
+ @{ id="eric-zemmour"; wiki="Éric Zemmour"; party="Reconquête"; o="FarRight"; el=$null; verified=$true
+    summary="Président de Reconquête, candidat en 2022 (7,07 %). Candidat déclaré depuis le 17 septembre 2026 sur BFMTV, candidature confirmée sur TF1 le 10 novembre. Son site de campagne présente cinq priorités ; il n'y figure pas encore de programme détaillé."; program="https://www.ericzemmour.fr/priorites"; proposals=@(
+   (P $PA "Salaires" "10 % de hausse de revenus par la suppression de la CSG" "Pour tous les actifs." "https://www.ericzemmour.fr/priorites"),
+   (P $PA "Carburants" "40 centimes de baisse de taxes sur les carburants" $null "https://www.ericzemmour.fr/priorites"),
+   (P $SAN "Accès aux soins" "Agir contre les déserts médicaux" "Et « rendre le pouvoir aux soignants à l'hôpital »." "https://www.ericzemmour.fr/priorites"),
+   (P $SEC "Justice" "Peines planchers et fin de l'excuse de minorité" "Avec la fin des aménagements de peine et une loi anti-casseurs." "https://www.ericzemmour.fr/priorites"),
+   (P $SEC "Prisons" "100 000 places de prison en 24 mois" "Amendes prélevées sur les salaires et les aides sociales." "https://www.ericzemmour.fr/priorites"),
+   (P $IMM $null "« Immigration négative »" "Arrêter l'immigration légale et illégale ; « remigrer les étrangers en situation irrégulière, délinquants et chômeurs de longue durée »." "https://www.ericzemmour.fr/priorites"),
+   (P $IMM "Préférence nationale" "Réserver des aides sociales aux Français" "Aides sociales non contributives, allocations familiales et logement social." "https://www.ericzemmour.fr/priorites"),
+   (P $IMM "AME" "Supprimer l'Aide médicale d'État" $null "https://www.ericzemmour.fr/priorites"),
+   (P $EDU "École" "Fin du collège unique" "Avec des examens exigeants à chaque cycle et un recentrage sur les savoirs fondamentaux." "https://www.ericzemmour.fr/priorites"),
+   (P $FIS "Patrimoine" "Supprimer les droits de succession et l'impôt sur la fortune" $null "https://www.ericzemmour.fr/priorites")) },
 
  @{ id="jean-luc-melenchon"; wiki="Jean-Luc Mélenchon"; party="La France insoumise"; o="FarLeft"; el=$gLFI; verified=$true
     summary="Candidat pour la quatrième fois. Programme : L'Avenir en commun (en réactualisation) et le programme du Nouveau Front populaire (2024), publiés sur son site de campagne."; program="https://melenchon2027.fr/programme/decouvrir/"; proposals=@(
@@ -142,24 +170,24 @@ $defs = @(
    (P $EUR "Défense" "Fonds européen de défense de 500 Md€" "Financé par un emprunt commun, réservé aux productions européennes." $pp)) },
 
  @{ id="fabien-roussel"; wiki="Fabien Roussel"; party="Parti communiste français"; o="Left"; el=$null; verified=$false
-    summary="Secrétaire national du PCF. Candidat déclaré depuis le 6 septembre 2026. Son site de campagne ne détaille pas encore de mesures : propositions issues du programme publié sur pcf.fr (non daté, vraisemblablement celui de 2022)."; program="https://www.fabienroussel2027.fr/"; proposals=@(
-   (P $PA "SMIC" "SMIC à 1 600 € net" "Soit 2 021 € bruts par mois ; égalité salariale femmes-hommes en un an." "$pcf/objectif_1"),
+    summary="Secrétaire national du PCF, maire de Saint-Amand-les-Eaux. Candidat désigné par son parti le 6 septembre 2026, sous le slogan « Vivre ! ». Son site de campagne ne détaille pas encore de mesures : propositions issues du programme de 2022 publié sur pcf.fr, qui peuvent avoir évolué."; program="https://www.fabienroussel2027.fr/"; proposals=@(
+   (P $PA "SMIC" "SMIC à 1 600 € net" "Programme 2022 : soit 2 021 € bruts par mois. Le candidat a avancé 1 700 € net en août 2026." "$pcf/objectif_1"),
    (P $PA "Salaires" "+30 % pour les salaires de la fonction publique" "Revalorisation des agents publics." "$pcf/objectif_1"),
    (P $PA "Énergie" "Chèque énergie de 700 € minimum" "Et TVA ramenée à 5,5 % sur l'énergie." "$pcf/objectif_4"),
    (P $SAN "Hôpital" "100 000 emplois à l'hôpital" "Et suppression des franchises et participations forfaitaires." "$pcf/objectif_2"),
-   (P $SEC "Police" "Récépissé contre les contrôles au faciès" "Et poursuites contre les violences policières racistes." "$pcf/objectif_6"),
+   (P $SEC "Police" "Récépissé contre les contrôles au faciès" "Document attestant qu'une personne a déjà été contrôlée." "$pcf/objectif_6"),
    (P $RET $null "Retraite à 60 ans à taux plein" "Pension de 75 % du salaire." "$pcf/objectif_1"),
    (P $RET $null "Pension minimale de 1 200 € net" "Garantie pour tous les retraités." "$pcf/objectif_1"),
    (P $EDU $null "Classes de 15, 20 et 25 élèves maximum" "En maternelle, primaire et secondaire." "$pcf/objectif_2"),
    (P $EDU "Jeunesse" "850 € par mois pour les étudiants" "Allocation garantie pour tous les étudiants." "$pcf/objectif_3"),
-   (P $FIS $null "Rétablir l'ISF et tripler son rendement" "Impôt sur les sociétés modulé selon l'emploi et l'environnement ; droits de succession plus progressifs." "$pcf/moyen_1"),
+   (P $FIS $null "Rétablir l'ISF et tripler son montant" "Impôt sur les sociétés modulé selon l'emploi et l'environnement ; droits de succession plus progressifs." "$pcf/moyen_1"),
    (P $EMP "Temps de travail" "Semaine de 32 heures" "Sans perte de salaire." "$pcf/objectif_1"),
-   (P $EMP "Services publics" "500 000 recrutements dans la fonction publique" "Santé, éducation, justice, infrastructures." "$pcf/objectif_2"),
+   (P $EMP "Services publics" "500 000 recrutements dans la fonction publique" "Dont hôpitaux, Ehpad, éducation, énergie, justice et police de proximité." "$pcf/objectif_2"),
    (P $EMP "Banques" "Nationaliser BNP-Paribas, Société Générale et Axa" "Pôle financier public orientant le crédit vers l'emploi ; fonds de développement de 250 Md€." "$pcf/moyen_1"),
    (P $INE "Égalité femmes-hommes" "1 Md€ contre les violences sexistes et sexuelles" "Et égalité salariale en six mois dans le public, un an dans le privé." "$pcf/objectif_5"),
    (P $ENV "Énergie" "Au moins six EPR supplémentaires" "Avec 140 Md€ par an pour le climat et 700 000 logements rénovés par an." "$pcf/objectif_4"),
    (P $LOG $null "200 000 logements sociaux par an" "Et 10 Md€ par an pour rénover 700 000 logements." "$pcf/objectif_6"),
-   (P $EUR $null "Sortir de la règle des 3 % de déficit" "Renégocier les traités européens." "$pcf/moyen_3")) },
+   (P $EUR $null "Sortir de la règle des 3 % de déficit" "Et du « carcan austéritaire » du pacte de stabilité européen." "$pcf/moyen_3")) },
 
  @{ id="marine-tondelier"; wiki="Marine Tondelier"; party="Les Écologistes"; o="Left"; el=$gECO; verified=$true
     summary="Secrétaire nationale des Écologistes. Candidate déclarée depuis le 21 septembre 2026. Programme « Pour une prospérité écologique » adopté en juillet 2026 (550 mesures numérotées)."; program=$eco; proposals=@(
@@ -230,16 +258,78 @@ $defs = @(
    (P $MON "Défense" "Défense à 2,5 % du PIB" "Et sortie du commandement intégré de l'OTAN." "$dlf/defense/")) },
 
  @{ id="natacha-polony"; wiki="Natacha Polony"; party="Sans parti (revue L'Audace !)"; o="Other"; el=$null; verified=$false
-    summary="Journaliste et essayiste, directrice de la revue L'Audace !. Candidate déclarée depuis le 14 octobre 2026, sous le slogan « Nous sommes la France »."; program=$null; proposals=@() }
+    summary="Journaliste et essayiste, directrice de la revue L'Audace !. Candidate déclarée depuis le 14 octobre 2026, sous le slogan « Nous sommes la France »."; program=$null; proposals=@() },
+
+ # Candidatures déclarées recensées par fr.wikipedia.org/wiki/Candidatures_à_l'élection_présidentielle_française_de_2027
+ @{ id="david-lisnard"; wiki="David Lisnard"; party="Nouvelle Énergie"; o="Right"; el=$null; verified=$true
+    summary="Maire de Cannes, président de l'Association des maires de France (réélu le 25 novembre 2026), fondateur de Nouvelle Énergie. Candidat déclaré depuis le 31 mars 2026, date de son départ des Républicains ; il reste favorable à une primaire de la droite."; program="https://www.unenouvelleenergie.fr/notre-programme/"; proposals=@(
+   (P $EDU "École" "Supprimer la carte scolaire et créer un chèque-éducation" "Libre choix de l'école, garanti par la transparence des résultats et l'instauration progressive d'un chèque-éducation." "$ne/education/"),
+   (P $EDU "Enseignants" "+20 % de rémunération des enseignants en cinq ans" "Conditionnée à une réorganisation : autonomie accrue, présence renforcée dans l'établissement, formation continue obligatoire." "$ne/education/"),
+   (P $IMM $null "Diviser par huit la délivrance de titres de séjour" "Avec des quotas de main-d'œuvre qualifiée et un regroupement familial conditionné à des ressources et à des tests d'intégration." "$ne/immigration/"),
+   (P $IMM "AME" "Remplacer l'Aide médicale d'État par une aide d'urgence" "Économie annoncée de 700 millions d'euros." "$ne/immigration/"),
+   (P $SAN "Formation" "Doubler le nombre d'étudiants en médecine d'ici 2030" "Et supprimer Parcoursup, simplifier la LAS/PASS, autoriser l'exercice sous supervision dès la 5e année." "$ne/sante/"),
+   (P $SAN "Organisation" "Supprimer les agences régionales de santé" "Transférer leurs responsabilités aux préfets et aux élus ; les maires retrouvent la présidence des conseils d'administration des hôpitaux." "$ne/sante/"),
+   (P $SEC "Justice" "Peines planchers pour les récidivistes, fin des réductions de peine automatiques" "Et une sanction systématique, même courte, dès la première infraction." "$ne/securite/"),
+   (P $SEC "Mineurs" "Majorité pénale abaissée à 16 ans" "Inversion de l'excuse de minorité dès 13 ans et internats disciplinaires fermés." "$ne/securite/"),
+   (P $RET $null "Âge légal de la retraite à 65 ans" "Préalable à une réforme combinant répartition et capitalisation." "$ne/reussir-une-nouvelle-ambition-francaise/"),
+   (P $RET "Capitalisation" "Socle par répartition et minimum vieillesse à 1 000 € par mois" "Les autres régimes évoluent vers la capitalisation, à partir des cotisations obligatoires." "$ne/reussir-une-nouvelle-ambition-francaise/"),
+   (P $EMP "Contrat de travail" "Contrat de travail unique pour les nouveaux emplois" "Fusion du CDI et du CDD, avec des indemnités de licenciement progressives." "$ne/reussir-une-nouvelle-ambition-francaise/"),
+   (P $EMP "Insertion" "Charges patronales négatives pour embaucher des allocataires du RSA" "Pour les personnes au RSA depuis plus de deux ans." "$ne/reussir-une-nouvelle-ambition-francaise/"),
+   (P $FIS "Entreprises" "Supprimer la C3S et la CVAE" "Poursuivre la baisse des impôts de production et réformer les droits de succession sur les entreprises." "$ne/reussir-une-nouvelle-ambition-francaise/"),
+   (P $DET $null "Une « règle d'or » de limitation des déficits publics" "Inscrite dans les institutions, avec un plan de lutte contre les gaspillages et doublons pendant cinq ans." "$ne/etre-maitre-de-notre-destin/"),
+   (P $EUR $null "Négocier un traité de démocratisation de l'Europe" "Et permettre un référendum quand des règles supranationales bloquent l'exercice de la souveraineté." "$ne/etre-maitre-de-notre-destin/")) },
+
+ @{ id="bernard-cazeneuve"; wiki="Bernard Cazeneuve"; party="La Convention"; o="Left"; el=$null; verified=$false
+    summary="Ancien Premier ministre (2016-2017). Candidat déclaré depuis le 16 juillet 2026, sans passer par la primaire socialiste, sous le slogan « Tenir la promesse de la France »."; program=$null; proposals=@() },
+
+ @{ id="karim-bouamrane"; wiki="Karim Bouamrane"; party="Parti socialiste"; o="Left"; el=$gPS; verified=$false
+    summary="Maire de Saint-Ouen-sur-Seine, vice-président du conseil départemental de la Seine-Saint-Denis. Candidat déclaré depuis le 9 juin 2026, sous le slogan « La France humaine et forte »."; program=$null; proposals=@() },
+
+ @{ id="delphine-batho"; wiki="Delphine Batho"; party="Génération écologie"; o="Left"; el=$null; verified=$false
+    summary="Présidente de Génération écologie, députée des Deux-Sèvres, ancienne ministre de l'Écologie. Candidate déclarée depuis le 25 novembre 2025, sous le slogan « L'espérance »."; program=$null; proposals=@() },
+
+ @{ id="selma-labib"; name="Selma Labib"; wiki=$null; party="NPA – Révolutionnaires"; o="FarLeft"; el=$null; verified=$false
+    summary="Porte-parole du NPA – Révolutionnaires. Candidature annoncée par son parti le 17 juin 2026."; program=$null; proposals=@() },
+
+ @{ id="florian-philippot"; wiki="Florian Philippot"; party="Les Patriotes"; o="FarRight"; el=$null; verified=$false
+    summary="Président des Patriotes, ancien vice-président du Front national. Candidat déclaré depuis le 9 mai 2026 ; il se dit prêt à se retirer au profit d'une candidature souverainiste « plus rassembleuse »."; program=$null; proposals=@() },
+
+ # Mise à jour du 19/11/2026 : candidatures déclarées testées dans les sondages ou portées par un parti établi.
+ @{ id="teddy-riner"; wiki="Teddy Riner"; party="Sans étiquette"; o="Other"; el=$null; verified=$false
+    summary="Judoka, champion olympique et du monde. Candidat déclaré depuis le 9 novembre 2026, « ni à droite, ni à gauche », sous le slogan « La France qu'on veut ». Programme non publié au 29 novembre 2026 : seules des orientations ont été données dans la presse."; program=$null; proposals=@() },
+
+ @{ id="francois-ruffin"; wiki="François Ruffin"; party="Debout !"; o="Left"; el=$null; verified=$false; st="Withdrawn"
+    summary="Député de la Somme, président de Debout !. Candidat déclaré le 1er avril 2025, il a retiré sa candidature le 21 novembre 2026, faute de « grande primaire » de toute la gauche."; program=$null; proposals=@() },
+
+ @{ id="francois-asselineau"; wiki="François Asselineau"; party="Union populaire républicaine"; o="Other"; el=$null; verified=$false
+    summary="Président de l'Union populaire républicaine, candidat en 2017 (0,92 %). Candidat déclaré depuis le 31 août 2023, sous le slogan « La France retrouvée »."; program=$null; proposals=@() },
+
+ @{ id="olivier-becht"; wiki="Olivier Becht"; party="Renaissance / Agir"; o="Center"; el=$gMAJ; verified=$false
+    summary="Député du Haut-Rhin, ancien ministre délégué au Commerce extérieur. Candidat déclaré depuis le 24 septembre 2026, sous le slogan « Le projet France »."; program=$null; proposals=@() },
+
+ @{ id="gilles-platret"; name="Gilles Platret"; wiki=$null; party="Divers droite"; o="Right"; el=$null; verified=$false
+    summary="Maire de Chalon-sur-Saône, ancien vice-président des Républicains. Candidat déclaré depuis le 8 octobre 2026, sous le slogan « Parlons de la France ! »."; program=$null; proposals=@() },
+
+ @{ id="anasse-kazib"; wiki="Anasse Kazib"; party="Révolution permanente"; o="FarLeft"; el=$null; verified=$false
+    summary="Cheminot, porte-parole de Révolution permanente. Candidat déclaré depuis le 1er juin 2026, sous le slogan « Faire entendre la voix de notre classe »."; program=$null; proposals=@() },
+
+ @{ id="mira-markovic"; name="Mira Markovic"; wiki=$null; party="Parti animaliste"; o="Other"; el=$null; verified=$false
+    summary="Cofondatrice du Parti animaliste. Candidate déclarée depuis le 2 octobre 2026, sous le slogan « Les animaux ont leur candidate »."; program=$null; proposals=@() }
 )
 
 $out = foreach ($d in $defs) {
-  $t = [uri]::EscapeDataString($d.wiki.Replace(' ', '_'))
-  $r = Invoke-RestMethod "https://fr.wikipedia.org/api/rest_v1/page/summary/$t" -UserAgent $ua
+  # Sans article Wikipédia (wiki = $null) : ni photo ni page de crédit.
+  # ($null explicite : un $(if) sans branche else serait sérialisé en objet vide.)
+  $photo = $null; $credit = $null; $name = $d.wiki
+  if ($d.wiki) {
+    $t = [uri]::EscapeDataString($d.wiki.Replace(' ', '_'))
+    $r = Invoke-RestMethod "https://fr.wikipedia.org/api/rest_v1/page/summary/$t" -UserAgent $ua
+    $photo = $r.thumbnail.source -replace '\?.*$', ''; $credit = $r.content_urls.desktop.page
+  } else { $name = $d.name }
   [ordered]@{
-    id = $d.id; name = $d.wiki; party = $d.party; status = "Declared"; orientation = $d.o
+    id = $d.id; name = $name; party = $d.party; status = $(if ($d.st) { $d.st } else { "Declared" }); orientation = $d.o
     summary = $d.summary; programUrl = $d.program; electorate = $d.el
-    photoUrl = ($r.thumbnail.source -replace '\?.*$', ''); photoCreditUrl = $r.content_urls.desktop.page
+    photoUrl = $photo; photoCreditUrl = $credit
     verified = $d.verified
     proposals = @($d.proposals)
   }

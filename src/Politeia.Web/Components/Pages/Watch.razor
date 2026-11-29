@@ -19,7 +19,7 @@
 
 <MudText Typo="Typo.h4" Class="mb-1">Veille</MudText>
 <MudText Class="mud-text-secondary mb-4">
-    Ce que les tâches automatiques ont repéré : sondages, personnalités candidates, pages programmes modifiées.
+    Ce que les tâches automatiques ont repéré : sondages, candidatures déclarées, personnalités citées, pages programmes modifiées.
     Rien n'est publié sans validation ; vérifiez chaque élément à sa source avant de le publier.
 </MudText>
 
@@ -112,7 +112,7 @@ else
                             {
                                 <tr>
                                     <td class="text-nowrap">
-                                        @(item.Status == ReviewStatus.Accepted ? (item.IsPublishable ? "Publié" : "Retenu") : "Écarté")
+                                        @(item.Status == ReviewStatus.Accepted ? (item.IsPublishable ? (IsAuto(item) ? "Publié auto." : "Publié") : item.Kind == ReviewKind.Card ? "Corrigé" : "Retenu") : "Écarté")
                                         <span class="mud-text-secondary"> · @ParisTime.ToParis(item.DecidedUtc ?? item.UpdatedUtc).ToString("dd/MM HH:mm")</span>
                                     </td>
                                     <td>@KindTitle(item.Kind)</td>
@@ -123,6 +123,11 @@ else
                                             <MudButton Size="Size.Small" Variant="Variant.Text" Disabled="_busy"
                                                        OnClick="@(() => Decide(item, ReviewStatus.Pending))">Remettre à valider</MudButton>
                                         }
+                                        else if (item.Kind == ReviewKind.Proposal)
+                                        {
+                                            <MudButton Size="Size.Small" Variant="Variant.Text" Color="Color.Error" Disabled="_busy"
+                                                       OnClick="@(() => Retract(item))">Retirer</MudButton>
+                                        }
                                     </td>
                                 </tr>
                             }
@@ -130,7 +135,7 @@ else
                     </MudSimpleTable>
                 </div>
                 <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-2">
-                    Les sondages et propositions publiés ici sont réappliqués à chaque démarrage. Pour les rendre définitifs,
+                    Les candidats, sondages et propositions publiés ici sont réappliqués à chaque démarrage. Pour les rendre définitifs,
                     reportez-les dans Data/polls.json, runoffs.json ou candidates.json (ils ne seront alors pas dupliqués).
                 </MudText>
             }
@@ -174,7 +179,7 @@ else
             @if (Claude.IsConfigured)
             {
                 <MudText Typo="Typo.body2" Class="mb-2">
-                    API Claude configurée (modèle @Claude.Model) : point du jour et suggestions de propositions activés.
+                    API Claude configurée (modèle @Claude.Model) : point du jour et remplissage automatique des enjeux activés.
                 </MudText>
                 <MudButton Size="Size.Small" Variant="Variant.Outlined" Disabled="_busy" OnClick="RegenerateBrief"
                            StartIcon="@Icons.Material.Filled.AutoAwesome">Rédiger à nouveau le point du jour</MudButton>
@@ -183,7 +188,7 @@ else
             {
                 <MudText Typo="Typo.body2">
                     Désactivée : renseignez <code>Anthropic:ApiKey</code> (secrets utilisateur) ou la variable d'environnement
-                    <code>ANTHROPIC_API_KEY</code> pour activer le point du jour et les suggestions de propositions.
+                    <code>ANTHROPIC_API_KEY</code> pour activer le point du jour et le remplissage automatique des enjeux.
                 </MudText>
             }
         </MudTabPanel>
@@ -256,6 +261,29 @@ else
         }
     }
 
+    // Proposition publiée d'office par la tâche de remplissage des enjeux.
+    private static bool IsAuto(ReviewItem item) =>
+        item.Kind == ReviewKind.Proposal && item.PayloadJson?.Contains("\"autoExtracted\":true") == true;
+
+    private async Task Retract(ReviewItem item)
+    {
+        _busy = true;
+        try
+        {
+            var removed = await Publisher.RetractAsync(item);
+            await Reviews.DecideAsync(item.Id, ReviewStatus.Dismissed);
+            Snackbar.Add(removed > 0 ? $"Retirée : {item.Title}" : $"Déjà absente : {item.Title}", Severity.Info);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Échec du retrait : {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
     private async Task Decide(ReviewItem item, ReviewStatus status)
     {
         _busy = true;
@@ -290,6 +318,8 @@ else
         ReviewKind.Runoff => "Sondages de 2nd tour",
         ReviewKind.Program => "Programmes modifiés",
         ReviewKind.Proposal => "Propositions suggérées",
+        ReviewKind.Candidacy => "Candidatures déclarées",
+        ReviewKind.Card => "Fiches à vérifier",
         _ => kind.ToString()
     };
 
@@ -299,7 +329,9 @@ else
         ReviewKind.Poll => "Lus sur Wikipédia ; comparez les chiffres avec la publication de l'institut avant de publier.",
         ReviewKind.Runoff => "Lus sur Wikipédia ; comparez les chiffres avec la publication de l'institut avant de publier.",
         ReviewKind.Program => "Passages ajoutés depuis la dernière lecture de la page officielle.",
-        ReviewKind.Proposal => "Extraites par IA des passages ajoutés ; la citation a été retrouvée mot pour mot sur la page.",
+        ReviewKind.Proposal => "Extraites par IA des pages officielles ; la citation a été retrouvée mot pour mot. Avec Watch:AutoPublishProposals (par défaut), elles sont publiées d'office et retirables dans « Traités ».",
+        ReviewKind.Candidacy => "Recensées par Wikipédia et absentes de Politeïa. Publier ajoute une fiche marquée « Non vérifié », sans programme ni propositions.",
+        ReviewKind.Card => "Contrôle quotidien : statut ou parti différent sur Wikipédia, liens qui ne répondent plus. Corrigez Data/candidates.json (ou gen-candidates.ps1) : un écart disparu est classé automatiquement, un écart marqué « Corrigé » mais encore constaté revient. « Écarter » signale un faux positif, qui ne reviendra pas.",
         _ => ""
     };
 
@@ -307,6 +339,7 @@ else
     {
         ReviewKind.Candidate => "À ajouter",
         ReviewKind.Program => "Lu",
+        ReviewKind.Card => "Corrigé",
         _ => "Publier"
     };
 

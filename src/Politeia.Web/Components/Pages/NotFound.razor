@@ -1,5 +1,17 @@
 ﻿@page "/not-found"
 @layout MainLayout
 
-<h3>Not Found</h3>
-<p>Sorry, the content you are looking for does not exist.</p>
+<PageTitle>Page introuvable – Politeïa</PageTitle>
+
+<div class="plito-page">
+    <img src="img/plito/surpris.png" alt="Plito, les mains en l'air, surpris" />
+    <div class="plito-page-text">
+        <MudText Typo="Typo.h4" Class="mb-2">Euh… cette page n'existe pas.</MudText>
+        <MudText Class="mb-4">
+            Plito a cherché partout, même dans la poche de sa veste. Le lien est peut-être ancien ou mal recopié.
+        </MudText>
+        <MudButton Href="/" Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Home">
+            Retour à l'accueil
+        </MudButton>
+    </div>
+</div>

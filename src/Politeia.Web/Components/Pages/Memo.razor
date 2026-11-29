@@ -1,0 +1,440 @@
+@page "/memo"
+@using Politeia.Web.Components.Shared
+@using Politeia.Web.Services
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+@if (_journey is { } journey)
+{
+    <PageTitle>@journey.Title – Guide civique – Politeïa</PageTitle>
+    <GuideJourneyView Journey="journey" OnCompleted="r => MarkDone(journey.Id, r.Score, r.Total)" />
+    @if (journey == CivicGuide.Declaration)
+    {
+        <DdhcArticles />
+    }
+    else if (journey == CivicGuide.Constitution)
+    {
+        <ConstitutionExplorer />
+    }
+}
+else if (_page is null)
+{
+    <PageTitle>Guide civique – Politeïa</PageTitle>
+
+    <header class="guide-hero">
+        <img src="@PlitoScript.ImageOf(PlitoPose.GardeAVous)" alt="" class="guide-hero-plito" />
+        <div>
+            <h1>Le guide civique de Plito</h1>
+            <MudText Class="mud-text-secondary">
+                Comment naît une loi ? Qui élit les sénateurs ? Que se passe-t-il en cas de dissolution ?
+                Choisissez un parcours : Plito vous l'explique étape par étape, puis vous testez vos connaissances.
+            </MudText>
+            <div class="guide-progress">
+                <MudProgressLinear Value="@(_done.Count * 100.0 / CivicGuide.Journeys.Count)" Rounded="true" Size="Size.Medium" Color="Color.Primary"
+                                   aria-label="@($"{_done.Count} parcours terminés sur {CivicGuide.Journeys.Count}")" />
+                <span>@_done.Count / @CivicGuide.Journeys.Count parcours terminés</span>
+                @if (_done.Count == CivicGuide.Journeys.Count)
+                {
+                    <MudChip T="string" Color="Color.Success" Icon="@Icons.Material.Filled.EmojiEvents" Size="Size.Small">Citoyen incollable !</MudChip>
+                }
+            </div>
+            <ul class="guide-badges" aria-label="Badges : une famille de parcours entièrement terminée">
+                @foreach (var cat in CivicGuide.Categories)
+                {
+                    var left = cat.Journeys.Count(j => !_done.ContainsKey(j.Id));
+                    <li class="@($"guide-badge{(left == 0 ? " earned" : "")}")"
+                        title="@(left == 0 ? $"Badge « {cat.Name} » obtenu !" : $"Encore {left} parcours pour obtenir ce badge")">
+                        <span class="guide-badge-medal"><MudIcon Icon="@(left == 0 ? cat.Icon : Icons.Material.Filled.Lock)" Size="Size.Small" /></span>
+                        <span>@cat.Name</span>
+                    </li>
+                }
+            </ul>
+        </div>
+    </header>
+
+    <h2 class="guide-section-title">Les parcours</h2>
+    var n = 0;
+    @foreach (var cat in CivicGuide.Categories)
+    {
+        var doneInCat = cat.Journeys.Count(j => _done.ContainsKey(j.Id));
+        <section class="guide-cat" aria-label="@cat.Name">
+            <div class="guide-cat-head">
+                <span class="guide-cat-icon"><MudIcon Icon="@cat.Icon" Size="Size.Small" /></span>
+                <div>
+                    <h3 class="guide-cat-title">@cat.Name</h3>
+                    <span class="guide-cat-teaser">@cat.Teaser</span>
+                </div>
+                <span class="@($"guide-cat-count{(doneInCat == cat.Journeys.Count ? " complete" : "")}")">@doneInCat / @cat.Journeys.Count</span>
+            </div>
+            <div class="guide-grid">
+                @foreach (var j in cat.Journeys)
+                {
+                    var done = _done.TryGetValue(j.Id, out var score);
+                    <a class="guide-card @(done ? "done" : null)" href="@($"/memo?parcours={j.Id}")" style="--accent:@j.Accent; --delay:@(n++ * 60)ms">
+                        <img src="@PlitoScript.ImageOf(j.Pose)" alt="" class="guide-card-plito" />
+                        <div class="guide-card-body">
+                            <span class="guide-card-meta">@j.Steps.Count étapes · @j.Quiz.Count questions</span>
+                            <b class="guide-card-title">@j.Title</b>
+                            <span class="guide-card-teaser">@j.Teaser</span>
+                            @if (done)
+                            {
+                                <span class="guide-card-done"><MudIcon Icon="@Icons.Material.Filled.CheckCircle" Size="Size.Small" /> Terminé · quiz @score</span>
+                            }
+                        </div>
+                    </a>
+                }
+            </div>
+        </section>
+    }
+
+    @foreach (var (group, name, teaser, icon) in Groups)
+    {
+        var cards = Cards.Where(c => c.Group == group).ToList();
+        <section class="guide-cat" aria-label="@name">
+            <div class="guide-cat-head" id="@group">
+                <span class="guide-cat-icon"><MudIcon Icon="@icon" Size="Size.Small" /></span>
+                <div>
+                    <h3 class="guide-cat-title">@name</h3>
+                    <span class="guide-cat-teaser">@teaser</span>
+                </div>
+                <span class="guide-cat-count">@cards.Count fiches</span>
+            </div>
+            <div class="guide-grid">
+                @foreach (var c in cards)
+                {
+                    <a class="guide-card" href="@($"/memo?onglet={c.Id}")" style="--accent:@c.Accent; --delay:@(n++ * 60)ms">
+                        <img src="@PlitoScript.ImageOf(c.Pose)" alt="" class="guide-card-plito" />
+                        <div class="guide-card-body">
+                            <span class="guide-card-meta"><MudIcon Icon="@c.Icon" Style="font-size:.9rem;vertical-align:-2px" /> @c.Meta</span>
+                            <b class="guide-card-title">@c.Title</b>
+                            <span class="guide-card-teaser">@c.Teaser</span>
+                        </div>
+                    </a>
+                }
+            </div>
+        </section>
+    }
+}
+else
+{
+    var card = Cards.First(c => c.Id == _page);
+    <PageTitle>@card.Title – Guide civique – Politeïa</PageTitle>
+    <section class="journey inst-page" style="--accent:@card.Accent" aria-labelledby="inst-title">
+        <div class="journey-head">
+            <MudButton Href="@($"/memo#{card.Group}")" Variant="Variant.Text" StartIcon="@Icons.Material.Filled.ArrowBack" Size="Size.Small">Tout le guide</MudButton>
+        </div>
+        <header class="inst-hero">
+            <img src="@PlitoScript.ImageOf(card.Pose)" alt="" class="inst-hero-plito" />
+            <div class="inst-hero-text">
+                <span class="guide-card-meta"><MudIcon Icon="@card.Icon" Style="font-size:.9rem;vertical-align:-2px" /> @card.Meta</span>
+                <h2 id="inst-title" class="journey-title">@card.Title</h2>
+                @if (InstitutionMemo.Institutions.FirstOrDefault(i => i.Id == card.Id)?.Seat is { } seat)
+                {
+                    <span class="inst-hero-seat"><MudIcon Icon="@Icons.Material.Filled.Place" Style="font-size:1rem;vertical-align:-3px" /> @seat</span>
+                }
+                <p class="inst-hero-summary">@card.Teaser</p>
+                <div class="journey-plito-bubble inst-hero-bubble">@card.Plito</div>
+            </div>
+        </header>
+        <nav class="inst-nav" aria-label="Autres fiches">
+            @foreach (var other in Cards.Where(c => c.Group == card.Group))
+            {
+                <a href="@($"/memo?onglet={other.Id}")" class="@($"inst-nav-item{(other.Id == _page ? " current" : "")}")" style="--accent:@other.Accent"
+                   aria-current="@(other.Id == _page ? "page" : null)">
+                    <MudIcon Icon="@other.Icon" Size="Size.Small" /> @other.Title
+                </a>
+            }
+        </nav>
+
+        @if (_page == "frise")
+        {
+            <VeTimeline />
+        }
+        else if (_page == GrandQuizId)
+        {
+            <SituationGame @key="_quizRound" Rounds="_grandQuiz" Label="Question"
+                           Perfect="Sans faute ! Vous méritez le titre de citoyen incollable." />
+            <div class="d-flex justify-center mt-3">
+                <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Shuffle" OnClick="NewGrandQuiz">Tirer 10 nouvelles questions</MudButton>
+            </div>
+        }
+        else if (InstitutionMemo.Institutions.FirstOrDefault(i => i.Id == _page) is { } inst)
+        {
+                <MudGrid>
+                    <MudItem xs="12" md="6">
+                        <MudPaper Outlined="true" Class="pa-4 h-100">
+                            <MudText Typo="Typo.h6" Class="mb-2">Ce que dit la Constitution</MudText>
+                            @foreach (var p in inst.Constitution)
+                            {
+                                <div class="memo-provision">
+                                    <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Class="ml-0">@p.Article</MudChip>
+                                    <MudText Typo="Typo.body2">@p.Text</MudText>
+                                </div>
+                            }
+                            <MudLink Href="@InstitutionMemo.ConstitutionUrl" Target="_blank" rel="noopener" Typo="Typo.caption">
+                                Lire la Constitution sur Légifrance
+                            </MudLink>
+                        </MudPaper>
+                    </MudItem>
+                    <MudItem xs="12" md="6">
+                        <MudPaper Outlined="true" Class="pa-4 h-100">
+                            <MudText Typo="Typo.h6" Class="mb-2">Fonctionnement</MudText>
+                            <ul class="memo-list">
+                                @foreach (var f in inst.Functioning)
+                                {
+                                    <li><MudText Typo="Typo.body2">@f</MudText></li>
+                                }
+                            </ul>
+                        </MudPaper>
+                    </MudItem>
+
+                    @if (inst.Composition is not null || inst.Members is not null)
+                    {
+                    <MudItem xs="12">
+                        <MudPaper Outlined="true" Class="pa-4 viz-card">
+                            @if (inst.Composition is { } c)
+                            {
+                                <MudText Typo="Typo.h6">Répartition actuelle</MudText>
+                                <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-3">
+                                    @($"{c.Seated} membres en exercice sur {c.Total} · majorité absolue : {c.AbsoluteMajority} · au {c.AsOf}")
+                                </MudText>
+                                <Hemicycle Composition="c" Unit="@(inst.Id == "senat" ? "sénateurs" : "députés")" Animation="pop" />
+                                <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-1">
+                                    Groupes placés de la gauche vers la droite, couleurs usuelles des schémas parlementaires ; survolez un secteur pour le détail.
+                                    @(c.Groups.Any(g => g.Seats >= c.AbsoluteMajority) ? "" : $"Aucun groupe n'atteint seul la majorité absolue ({c.AbsoluteMajority} sièges).")
+                                </MudText>
+
+                                <MudExpansionPanels Elevation="0" Class="mt-2">
+                                    <MudExpansionPanel Text="Détail des groupes">
+                                        <div class="table-scroll">
+                                            <MudSimpleTable Dense="true">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Sigle</th><th>Groupe</th>
+                                                        @if (c.Groups.Any(g => g.Leader is not null)) { <th>Président(e)</th> }
+                                                        <th class="text-right">Sièges</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @foreach (var g in c.Groups.OrderByDescending(g => g.Seats))
+                                                    {
+                                                        <tr>
+                                                            <td><b>@g.Acronym</b></td>
+                                                            <td>@g.Name</td>
+                                                            @if (c.Groups.Any(x => x.Leader is not null)) { <td>@g.Leader</td> }
+                                                            <td class="text-right">@g.Seats</td>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </MudSimpleTable>
+                                        </div>
+                                    </MudExpansionPanel>
+                                </MudExpansionPanels>
+                                <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-2">
+                                    Effectifs apparentés et rattachés compris. Source :
+                                    <MudLink Href="@c.SourceUrl" Target="_blank" rel="noopener" Typo="Typo.caption">@c.SourceLabel</MudLink>.
+                                    Les effectifs évoluent au fil des démissions, élections partielles et changements de groupe.
+                                </MudText>
+                            }
+                            else if (inst.Members is { } members)
+                            {
+                                <MudText Typo="Typo.h6">Composition actuelle</MudText>
+                                <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-3">
+                                    Neuf membres nommés, renouvelés par tiers. Aucun ancien président de la République n'y siège actuellement.
+                                </MudText>
+                                <div class="table-scroll">
+                                    <MudSimpleTable Dense="true">
+                                        <thead><tr><th>Membre</th><th>Nommé(e) par</th><th>Mandat</th></tr></thead>
+                                        <tbody>
+                                            @foreach (var m in members.OrderByDescending(m => m.Role == "Président").ThenByDescending(m => m.From))
+                                            {
+                                                <tr>
+                                                    <td>@m.Name @if (m.Role == "Président") { <MudChip T="string" Size="Size.Small" Color="Color.Primary" Variant="Variant.Outlined">Président</MudChip> }</td>
+                                                    <td>@m.AppointedBy</td>
+                                                    <td class="text-nowrap">@m.From – @m.Until</td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </MudSimpleTable>
+                                </div>
+                                <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-2">
+                                    Source : <MudLink Href="@InstitutionMemo.CouncilSourceUrl" Target="_blank" rel="noopener" Typo="Typo.caption">Conseil constitutionnel</MudLink>.
+                                    Prochain renouvellement d'un tiers : mars @(members.Min(m => m.Until)).
+                                </MudText>
+                            }
+                        </MudPaper>
+                    </MudItem>
+                    }
+
+                    <MudItem xs="12">
+                        <MudPaper Outlined="true" Class="pa-4">
+                            <MudText Typo="Typo.h6" Class="mb-2">Un peu d'histoire</MudText>
+                            <ol class="memo-timeline">
+                                @foreach (var h in inst.History)
+                                {
+                                    <li>
+                                        <span class="memo-year">@h.Year</span>
+                                        <MudText Typo="Typo.body2">@h.Text</MudText>
+                                    </li>
+                                }
+                            </ol>
+                        </MudPaper>
+                    </MudItem>
+                </MudGrid>
+        }
+        else
+        {
+            <MudTextField T="string" @bind-Value="_search" Immediate="true" Placeholder="Rechercher un terme"
+                          Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search"
+                          Variant="Variant.Outlined" Margin="Margin.Dense" Clearable="true" Class="mb-4 memo-search"
+                          aria-label="Rechercher un terme du lexique" />
+            var terms = FilteredTerms();
+            @if (terms.Count == 0)
+            {
+                <MudAlert Severity="Severity.Info" Dense="true">Aucun terme ne correspond à « @_search ».</MudAlert>
+            }
+            <dl class="memo-glossary">
+                @foreach (var t in terms)
+                {
+                    <div class="memo-term">
+                        <dt>@t.Term @if (t.Reference is not null) { <span class="mud-text-secondary memo-ref">@t.Reference</span> }</dt>
+                        <dd>@t.Definition</dd>
+                    </div>
+                }
+            </dl>
+        }
+    </section>
+}
+
+
+<MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-4">
+    Guide de vulgarisation : il résume les textes sans s'y substituer. Références : Constitution du 4 octobre 1958,
+    code électoral et règlements des assemblées.
+</MudText>
+
+@code {
+    private const string DoneKey = "politeia.guide.done";
+
+    private const string GrandQuizId = "grand-quiz";
+    private const int GrandQuizSize = 10;
+
+    /// <summary>Une fiche de l'accueil du guide (institution, frise, lexique, grand quiz).</summary>
+    private sealed record InfoCard(string Id, string Title, string Meta, string Teaser, string Accent, PlitoPose Pose, string Plito, string Icon,
+        string Group = "institutions");
+
+    /// <summary>Les familles de fiches, après les parcours.</summary>
+    private static readonly (string Group, string Name, string Teaser, string Icon)[] Groups =
+    [
+        ("institutions", "Les institutions en détail", "Qui siège où, ce que dit la Constitution, comment chaque institution fonctionne.", Icons.Material.Filled.Apartment),
+        ("outils", "Pour aller plus loin", "La frise de la Ve République, le lexique, et le grand quiz pour tester tout ce que vous avez appris.", Icons.Material.Filled.Explore),
+    ];
+
+    private static InfoCard Inst(Institution i, string meta, string accent, PlitoPose pose, string plito, string icon) =>
+        new(i.Id, i.Name, meta, i.Summary, accent, pose, plito, icon);
+
+    private static readonly InfoCard[] Cards =
+    [
+        Inst(MoreInstitutions.President, "Élu pour 5 ans · Élysée", "#c8102e", PlitoPose.GardeAVous,
+            "Chef de l'État, chef des armées, arbitre des institutions : un rôle taillé sur mesure par la Ve République.", Icons.Material.Filled.WorkspacePremium),
+        Inst(MoreInstitutions.Government, "Premier ministre et ministres · Matignon", "#b0406f", PlitoPose.Salut,
+            "Le Gouvernement gouverne… tant que l'Assemblée ne le renverse pas !", Icons.Material.Filled.Groups),
+        Inst(InstitutionMemo.Assembly, $"{InstitutionMemo.Assembly.Composition!.Total} députés · {InstitutionMemo.Assembly.Seat.Split(',')[0]}",
+            "#1f4e9c", PlitoPose.PoingsHanches, "577 députés, et le dernier mot en cas de désaccord avec le Sénat !", Icons.Material.Filled.Groups2),
+        Inst(InstitutionMemo.Senate, $"{InstitutionMemo.Senate.Composition!.Total} sénateurs · {InstitutionMemo.Senate.Seat.Split(',')[0]}",
+            "#2e8b7a", PlitoPose.BrasCroises, "Le Sénat représente les collectivités territoriales… et il ne peut pas être dissous !", Icons.Material.Filled.AccountBalance),
+        Inst(InstitutionMemo.Council, $"9 membres · {InstitutionMemo.Council.Seat.Split(',')[0]}",
+            "#7b4fc9", PlitoPose.Reflechit, "Neuf membres pour vérifier que les lois respectent la Constitution.", Icons.Material.Filled.Gavel),
+        Inst(MoreInstitutions.StateCouncil, "Conseil et juge · Palais-Royal", "#5a6b8c", PlitoPose.BrasCroises,
+            "Il conseille le Gouvernement le matin et peut annuler ses décrets l'après-midi !", Icons.Material.Filled.Balance),
+        Inst(MoreInstitutions.CourtOfAudit, "Argent public · Palais Cambon", "#c9a227", PlitoPose.Reflechit,
+            "Son rapport annuel fait trembler plus d'un ministère.", Icons.Material.Filled.Savings),
+        Inst(MoreInstitutions.Cese, "Société civile · Palais d'Iéna", "#4f7a28", PlitoPose.Rire,
+            "150 000 signatures, et le CESE doit se pencher sur votre pétition.", Icons.Material.Filled.Diversity3),
+        Inst(MoreInstitutions.RightsDefender, "Saisine gratuite · autorité indépendante", "#0f7fa8", PlitoPose.Pouce,
+            "Un souci avec une administration ? Une discrimination ? Le Défenseur des droits est là pour vous.", Icons.Material.Filled.SupportAgent),
+        Inst(MoreInstitutions.EuropeanParliament, "720 eurodéputés · Strasbourg", "#0f4c81", PlitoPose.Salut,
+            "Le seul Parlement au monde élu par les citoyens de plusieurs pays à la fois.", Icons.Material.Filled.Euro),
+        new("frise", "La Ve République en frise", "Présidents, Premiers ministres, événements",
+            "De Gaulle à aujourd'hui : présidents, Premiers ministres, cohabitations, dissolutions et référendums sur une même frise.",
+            "#1f4e9c", PlitoPose.Court, "Plus de 65 ans d'histoire en un coup d'œil : faites défiler !", Icons.Material.Filled.Timeline, "outils"),
+        new("lexique", "Lexique", $"{InstitutionMemo.Glossary.Count} termes", "Décret, amendement, navette… les mots de la fabrique de la loi.",
+            "#c9a227", PlitoPose.Pouce, "Un mot vous échappe pendant un débat ? Cherchez-le ici !", Icons.Material.Filled.MenuBook, "outils"),
+        new(GrandQuizId, "Le grand quiz", $"{GrandQuizSize} questions tirées au hasard",
+            "Des questions piochées dans tous les parcours : êtes-vous un citoyen incollable ?",
+            "#eb6834", PlitoPose.Saute, "Prêt pour le défi ? Les questions changent à chaque partie !", Icons.Material.Filled.EmojiEvents, "outils"),
+    ];
+
+    private IReadOnlyList<GameRound> _grandQuiz = [];
+    private int _quizRound;
+
+    /// <summary>Tire des questions au hasard dans tous les parcours, au plus une par parcours.</summary>
+    public static IReadOnlyList<GameRound> DrawGrandQuiz(Random random, int count = GrandQuizSize) =>
+        [.. CivicGuide.Journeys.OrderBy(_ => random.Next()).Take(count)
+            .Select(j => (Journey: j, Question: j.Quiz[random.Next(j.Quiz.Count)]))
+            .Select(x => new GameRound(
+                x.Question.Question,
+                [.. x.Question.Choices.Select((c, i) => new GameChoice(((char)('A' + i)).ToString(), c, x.Journey.TokenIcon))],
+                x.Question.Answer,
+                $"{x.Question.Explanation} (Parcours « {x.Journey.Title} »)"))];
+
+    private void NewGrandQuiz()
+    {
+        _grandQuiz = DrawGrandQuiz(Random.Shared);
+        _quizRound++;
+    }
+
+    /// <summary>Identifiants de fiche utilisés dans l'adresse (?onglet=…).</summary>
+    public static readonly string[] TabIds = [.. Cards.Select(c => c.Id)];
+
+    [SupplyParameterFromQuery(Name = "onglet")] public string? TabQuery { get; set; }
+    [SupplyParameterFromQuery(Name = "parcours")] public string? JourneyQuery { get; set; }
+
+    private string? _page;
+    private string? _search;
+    private GuideJourney? _journey;
+
+    /// <summary>Parcours terminés dans ce navigateur, avec le score du dernier quiz (« 3/4 »).</summary>
+    private Dictionary<string, string> _done = [];
+
+    protected override void OnParametersSet()
+    {
+        // Ancienne adresse de l'onglet « Cycle de vie d'une loi », devenu un parcours.
+        _journey = CivicGuide.Find(JourneyQuery) ?? (TabQuery == "loi" ? CivicGuide.Law : null);
+        _page = TabIds.Contains(TabQuery) ? TabQuery : null;
+        if (_page == GrandQuizId && _grandQuiz.Count == 0) NewGrandQuiz();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        try
+        {
+            _done = Parse(await JS.InvokeAsync<string?>("politeia.getPref", DoneKey));
+            if (_done.Count > 0) StateHasChanged();
+        }
+        catch (JSException) { }
+    }
+
+    private async Task MarkDone(string id, int score, int total)
+    {
+        _done[id] = $"{score}/{total}";
+        try { await JS.InvokeVoidAsync("politeia.setPref", DoneKey, string.Join(";", _done.Select(d => $"{d.Key}={d.Value}"))); }
+        catch (JSException) { }
+    }
+
+    public static Dictionary<string, string> Parse(string? stored) =>
+        (stored ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries)
+            .Select(p => p.Split('=', 2))
+            .Where(p => p.Length == 2 && CivicGuide.Find(p[0]) is not null)
+            .GroupBy(p => p[0]).ToDictionary(g => g.Key, g => g.Last()[1]);
+
+    private List<GlossaryTerm> FilteredTerms() => string.IsNullOrWhiteSpace(_search)
+        ? [.. InstitutionMemo.Glossary.OrderBy(t => t.Term, StringComparer.Create(new System.Globalization.CultureInfo("fr-FR"), true))]
+        : [.. InstitutionMemo.Glossary
+            .Where(t => Matches(t.Term) || Matches(t.Definition))
+            .OrderBy(t => Matches(t.Term) ? 0 : 1)
+            .ThenBy(t => t.Term, StringComparer.Create(new System.Globalization.CultureInfo("fr-FR"), true))];
+
+    private bool Matches(string text) => System.Globalization.CultureInfo.GetCultureInfo("fr-FR").CompareInfo
+        .IndexOf(text, _search!.Trim(), System.Globalization.CompareOptions.IgnoreCase | System.Globalization.CompareOptions.IgnoreNonSpace) >= 0;
+}

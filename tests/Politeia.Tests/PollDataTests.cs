@@ -34,10 +34,12 @@ public class PollDataTests : IDisposable
     [Fact]
     public void Percentages_are_valid_and_scenarios_add_up_to_about_100()
     {
+        // Jusqu'à 5 points peuvent aller à des personnalités testées mais non candidates (ex. Dominique de Villepin) ;
+        // au-delà, le scénario n'est pas retenu (tools/datasync).
         foreach (var p in Polls)
         {
             Assert.All(p.Results, r => Assert.InRange(r.Percent, 0, 100));
-            Assert.InRange(p.Results.Sum(r => r.Percent), 99, 101.5);
+            Assert.InRange(p.Results.Sum(r => r.Percent), 94.5, 101.5);
         }
     }
 

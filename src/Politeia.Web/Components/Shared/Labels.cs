@@ -14,6 +14,10 @@ public static class Labels
         _ => "Autre"
     };
 
-    public static string Of(CandidacyStatus s) =>
-        s == CandidacyStatus.Declared ? "Déclaré" : "Potentiel";
+    public static string Of(CandidacyStatus s) => s switch
+    {
+        CandidacyStatus.Declared => "Déclaré",
+        CandidacyStatus.Withdrawn => "Retiré",
+        _ => "Potentiel"
+    };
 }

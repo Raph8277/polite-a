@@ -11,6 +11,17 @@
     {
         <MudText Typo="Typo.body2">@Proposal.Description</MudText>
     }
+    @if (Proposal.AutoExtracted)
+    {
+        @if (Proposal.Quote is not null)
+        {
+            <blockquote class="proposal-quote">« @Proposal.Quote »</blockquote>
+        }
+        <MudTooltip Text="Repérée automatiquement sur la page officielle ; la citation y figure mot pour mot. Pas encore relue par la rédaction.">
+            <span class="auto-badge"><MudIcon Icon="@Icons.Material.Filled.AutoAwesome" Style="font-size:13px; vertical-align:-2px" /> Ajoutée automatiquement</span>
+        </MudTooltip>
+        <span class="auto-badge"> · </span>
+    }
     <MudLink Href="@Proposal.SourceUrl" Target="_blank" rel="noopener" Typo="Typo.caption"
              aria-label="@($"Source officielle : {Proposal.Title} (nouvel onglet)")">
         Source officielle <MudIcon Icon="@Icons.Material.Filled.OpenInNew" Style="font-size:14px; vertical-align:middle" />

@@ -1,0 +1,260 @@
+@implements IDisposable
+@using Politeia.Web.Services
+
+@* Un parcours du guide civique : carte animée, étape commentée par Plito, puis quiz. *@
+<section class="journey" style="--accent:@Journey.Accent" aria-labelledby="journey-title" @onkeydown="OnKey">
+    <div class="journey-head">
+        <MudButton Href="/memo" Variant="Variant.Text" StartIcon="@Icons.Material.Filled.ArrowBack" Size="Size.Small">Tous les parcours</MudButton>
+        <h2 id="journey-title" class="journey-title">@Journey.Title</h2>
+        <MudText Class="mud-text-secondary">@Journey.Teaser</MudText>
+    </div>
+
+    @* Carte : les stations du parcours, et un jeton qui avance avec les étapes. *@
+    <div class="journey-map" style="--n:@Journey.Stations.Count; --pos:@Step.Station" aria-hidden="true">
+        <div class="journey-track"><span class="journey-track-fill"></span></div>
+        <div class="journey-stations">
+            @for (var i = 0; i < Journey.Stations.Count; i++)
+            {
+                var s = Journey.Stations[i];
+                var state = i == Step.Station ? "current" : _visited.Contains(i) ? "reached" : "";
+                <div class="journey-station @state">
+                    <span class="journey-dot"><MudIcon Icon="@s.Icon" Size="Size.Small" /></span>
+                    <span class="journey-label">@s.Label</span>
+                </div>
+            }
+        </div>
+        <span class="journey-token"><MudIcon Icon="@Journey.TokenIcon" Size="Size.Small" /></span>
+    </div>
+
+    @if (!_quiz)
+    {
+        <div class="journey-progress">
+            <MudProgressLinear Value="@((_index + 1) * 100.0 / Journey.Steps.Count)" Rounded="true" Size="Size.Small"
+                               aria-label="@($"Étape {_index + 1} sur {Journey.Steps.Count}")" />
+            <span>Étape @(_index + 1) / @Journey.Steps.Count</span>
+        </div>
+
+        <article class="journey-step" @key="_index" aria-live="polite">
+            <div class="journey-plito">
+                <img src="@PlitoScript.ImageOf(Step.Pose)" alt="" class="journey-plito-img" />
+                <div class="journey-plito-bubble">@Step.Plito</div>
+            </div>
+            <div class="journey-body">
+                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2" Wrap="Wrap.Wrap" Class="mb-1">
+                    <h3 class="journey-step-title">@Step.Title</h3>
+                    @if (Step.Article is not null)
+                    {
+                        <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined" Class="ma-0">@Step.Article</MudChip>
+                    }
+                </MudStack>
+                <div class="journey-text mud-typography mud-typography-body1"><GlossaryText Text="@Step.Text" /></div>
+                @if (Step.Visual != GuideVisualKind.None)
+                {
+                    <GuideVisual Kind="Step.Visual" Caption="@Step.VisualCaption" />
+                }
+                else
+                {
+                    <GuideVisual Icon="@Journey.Stations[Step.Station].Icon" Caption="@Journey.Stations[Step.Station].Label" />
+                }
+            </div>
+        </article>
+
+        <div class="journey-controls">
+            <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.ChevronLeft" Disabled="_index == 0" OnClick="Previous">Précédent</MudButton>
+            <MudIconButton Icon="@(_playing ? Icons.Material.Filled.Pause : Icons.Material.Filled.PlayArrow)" OnClick="TogglePlay"
+                           Variant="Variant.Outlined" aria-label="@(_playing ? "Mettre en pause" : "Lecture automatique")"
+                           aria-pressed="@(_playing ? "true" : "false")" />
+            @if (_index < Journey.Steps.Count - 1)
+            {
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" EndIcon="@Icons.Material.Filled.ChevronRight" OnClick="Next">Suivant</MudButton>
+            }
+            else
+            {
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" EndIcon="@Icons.Material.Filled.Quiz" OnClick="StartQuiz">Au quiz !</MudButton>
+            }
+        </div>
+        <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-1 text-center">Astuce : une fois sur un bouton, les flèches ← → du clavier font aussi avancer le parcours.</MudText>
+    }
+    else
+    {
+        <div class="journey-quiz" @key="_round">
+            <div class="journey-plito">
+                <img src="@PlitoScript.ImageOf(QuizPose)" alt="" class="journey-plito-img" />
+                <div class="journey-plito-bubble">@QuizLine</div>
+            </div>
+            <ol class="quiz-list">
+                @for (var q = 0; q < Journey.Quiz.Count; q++)
+                {
+                    var qi = q;
+                    var question = Journey.Quiz[qi];
+                    var answered = _answers[qi] is not null;
+                    <li class="quiz-item" style="--delay:@(qi * 90)ms">
+                        <p class="quiz-question" id="@($"q-{Journey.Id}-{qi}")">@question.Question</p>
+                        <div class="quiz-choices" role="group" aria-labelledby="@($"q-{Journey.Id}-{qi}")">
+                            @for (var c = 0; c < question.Choices.Count; c++)
+                            {
+                                var ci = c;
+                                var css = !answered ? "" : ci == question.Answer ? "right" : ci == _answers[qi] ? "wrong" : "dim";
+                                <button type="button" class="quiz-choice @css" disabled="@answered" @onclick="() => Answer(qi, ci)">
+                                    @question.Choices[ci]
+                                    @if (answered && ci == question.Answer) { <MudIcon Icon="@Icons.Material.Filled.Check" Size="Size.Small" /> }
+                                </button>
+                            }
+                        </div>
+                        @if (answered)
+                        {
+                            <p class="quiz-explanation" role="status">
+                                <b>@(_answers[qi] == question.Answer ? "Bravo !" : "Pas tout à fait.")</b> @question.Explanation
+                            </p>
+                        }
+                    </li>
+                }
+            </ol>
+            <div class="journey-controls">
+                <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Replay" OnClick="Restart">Revoir le parcours</MudButton>
+                @if (QuizDone)
+                {
+                    <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Refresh" OnClick="RetryQuiz">Rejouer le quiz</MudButton>
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" EndIcon="@Icons.Material.Filled.ArrowForward"
+                               Href="@($"/memo?parcours={CivicGuide.Next(Journey).Id}")">@CivicGuide.Next(Journey).Title</MudButton>
+                }
+            </div>
+        </div>
+    }
+
+    @if (Journey.Facts is { Count: > 0 } facts)
+    {
+        <MudExpansionPanels Elevation="0" Class="mt-6 journey-facts">
+            <MudExpansionPanel Text="@(Journey.FactsTitle ?? "Bon à savoir")">
+                <ol class="memo-timeline">
+                    @foreach (var f in facts)
+                    {
+                        <li><span class="memo-year">@f.Year</span><MudText Typo="Typo.body2">@f.Text</MudText></li>
+                    }
+                </ol>
+            </MudExpansionPanel>
+        </MudExpansionPanels>
+    }
+</section>
+
+@code {
+    private const int AutoPlayMs = 7000;
+
+    [Parameter, EditorRequired] public GuideJourney Journey { get; set; } = default!;
+
+    /// <summary>Appelé quand toutes les questions du quiz ont reçu une réponse (score, total).</summary>
+    [Parameter] public EventCallback<(int Score, int Total)> OnCompleted { get; set; }
+
+    private int _index;
+    private bool _quiz;
+    private int _round;
+    private int?[] _answers = [];
+    private readonly HashSet<int> _visited = [];
+    private bool _playing;
+    private CancellationTokenSource? _play;
+    private string? _journeyId;
+
+    private GuideStep Step => Journey.Steps[_index];
+    private bool QuizDone => _answers.All(a => a is not null);
+    private int Score => _answers.Where((a, i) => a == Journey.Quiz[i].Answer).Count();
+
+    private PlitoPose QuizPose => !QuizDone ? PlitoPose.Reflechit
+        : Score == Journey.Quiz.Count ? PlitoPose.Saute
+        : Score * 2 >= Journey.Quiz.Count ? PlitoPose.Pouce : PlitoPose.Gene;
+
+    private string QuizLine => !QuizDone
+        ? $"À vous de jouer ! {Journey.Quiz.Count} questions pour vérifier que tout est clair."
+        : Score == Journey.Quiz.Count ? $"Sans faute, {Score} sur {Score} ! Vous êtes incollable."
+        : Score * 2 >= Journey.Quiz.Count ? $"{Score} sur {Journey.Quiz.Count}, bien joué ! Relisez les explications pour les autres."
+        : $"{Score} sur {Journey.Quiz.Count}… Pas grave : refaites le parcours, je vous accompagne.";
+
+    protected override void OnParametersSet()
+    {
+        if (_journeyId == Journey.Id) return;
+        _journeyId = Journey.Id;
+        Restart();
+    }
+
+    private void Restart()
+    {
+        StopPlay();
+        _index = 0;
+        _quiz = false;
+        _answers = new int?[Journey.Quiz.Count];
+        _visited.Clear();
+        _visited.Add(Step.Station);
+    }
+
+    private void Go(int index)
+    {
+        _index = Math.Clamp(index, 0, Journey.Steps.Count - 1);
+        _visited.Add(Step.Station);
+    }
+
+    private void Next() => Go(_index + 1);
+    private void Previous() => Go(_index - 1);
+
+    private void StartQuiz()
+    {
+        StopPlay();
+        _quiz = true;
+        _round++;
+    }
+
+    private void RetryQuiz()
+    {
+        _answers = new int?[Journey.Quiz.Count];
+        _round++;
+    }
+
+    private async Task Answer(int question, int choice)
+    {
+        if (_answers[question] is not null) return;
+        _answers[question] = choice;
+        if (QuizDone) await OnCompleted.InvokeAsync((Score, Journey.Quiz.Count));
+    }
+
+    private void OnKey(KeyboardEventArgs e)
+    {
+        if (_quiz) return;
+        if (e.Key == "ArrowRight") { if (_index < Journey.Steps.Count - 1) Next(); else StartQuiz(); }
+        else if (e.Key == "ArrowLeft") Previous();
+    }
+
+    private void TogglePlay()
+    {
+        if (_playing) { StopPlay(); return; }
+        _playing = true;
+        _play = new CancellationTokenSource();
+        _ = PlayAsync(_play.Token);
+    }
+
+    // Lecture automatique : une étape toutes les 7 secondes, puis le quiz.
+    private async Task PlayAsync(CancellationToken ct)
+    {
+        try
+        {
+            while (!ct.IsCancellationRequested)
+            {
+                await Task.Delay(AutoPlayMs, ct);
+                await InvokeAsync(() =>
+                {
+                    if (_index < Journey.Steps.Count - 1) Next();
+                    else StartQuiz();
+                    StateHasChanged();
+                });
+            }
+        }
+        catch (TaskCanceledException) { }
+    }
+
+    private void StopPlay()
+    {
+        _playing = false;
+        _play?.Cancel();
+        _play?.Dispose();
+        _play = null;
+    }
+
+    public void Dispose() => StopPlay();
+}

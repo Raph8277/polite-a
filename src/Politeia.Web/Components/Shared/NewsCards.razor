@@ -1,0 +1,108 @@
+@using Politeia.Web.Models
+@using Politeia.Web.Services
+
+@* Fil d'actualité en cartes : couleur par média, « À la une » pour l'article le plus récent, candidats cités en avatars. *@
+@if (Items.Count == 0)
+{
+    <div class="nc-empty">
+        <img src="@PlitoScript.ImageOf(PlitoPose.Reflechit)" alt="" />
+        <MudText Class="mud-text-secondary"><i>@EmptyText</i></MudText>
+    </div>
+}
+else
+{
+    var n = 0;
+    @foreach (var day in Items.GroupBy(i => ParisTime.ToParis(i.PublishedUtc).Date))
+    {
+        <h2 class="nc-day"><span>@ParisTime.DayLabel(day.Key)</span><small>@day.Count() article@(day.Count() > 1 ? "s" : "")</small></h2>
+        <div class="nc-grid">
+            @foreach (var item in day)
+            {
+                var featured = n == 0 && Featured;
+                var fresh = DateTime.UtcNow - item.PublishedUtc < TimeSpan.FromHours(3);
+                <article class="@($"nc{(featured ? " nc-featured" : "")}")" style="--src:@ColorOf(item.Source); --delay:@(Math.Min(n, 12) * 40)ms">
+                    <div class="nc-head">
+                        <span class="nc-badge" aria-hidden="true">@Initials(item.Source)</span>
+                        <span class="nc-source">@item.Source</span>
+                        <span class="nc-time" title="@ParisTime.ToParis(item.PublishedUtc).ToString("dd/MM HH:mm")">@ParisTime.Ago(item.PublishedUtc)</span>
+                        @if (featured)
+                        {
+                            <span class="nc-flag nc-flag-une"><MudIcon Icon="@Icons.Material.Filled.Bolt" Size="Size.Small" />À la une</span>
+                        }
+                        else if (fresh)
+                        {
+                            <span class="nc-flag">Nouveau</span>
+                        }
+                    </div>
+                    <a href="@item.Url" target="_blank" rel="noopener" class="nc-title"
+                       aria-label="@($"{item.Title} — {item.Source} (nouvel onglet)")">@item.Title</a>
+                    @if (item.Summary is not null)
+                    {
+                        <p class="nc-summary">@item.Summary</p>
+                    }
+                    @if (CivicGuide.Explain($"{item.Title} {item.Summary}") is { } journey)
+                    {
+                        <a class="nc-explain" href="@($"/memo?parcours={journey.Id}")" title="Le guide civique de Plito explique ce mécanisme">
+                            <img src="img/plito-tete.png" alt="" /> Comprendre : @journey.Title
+                        </a>
+                    }
+                    @if (Candidates is not null && item.CandidateIds.Any(Candidates.ContainsKey))
+                    {
+                        <div class="nc-cands">
+                            @foreach (var c in item.CandidateIds.Where(Candidates.ContainsKey).Select(id => Candidates[id]))
+                            {
+                                <a class="nc-cand" href="@($"/candidat/{c.Id}")">
+                                    <CandidateAvatar Candidate="c" Size="Size.Small" Style="width:22px;height:22px;font-size:.7rem" />
+                                    @c.Name
+                                </a>
+                            }
+                        </div>
+                    }
+                </article>
+                n++;
+            }
+        </div>
+    }
+}
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<NewsItem> Items { get; set; } = [];
+
+    /// <summary>Candidats par identifiant, pour afficher ceux que cite chaque article.</summary>
+    [Parameter] public IReadOnlyDictionary<string, Candidate>? Candidates { get; set; }
+
+    /// <summary>Met en avant le premier article (« À la une »).</summary>
+    [Parameter] public bool Featured { get; set; } = true;
+
+    [Parameter] public string EmptyText { get; set; } = "Aucun article pour le moment.";
+
+    private static readonly string[] Palette =
+        ["#1f4e9c", "#c8102e", "#2e8b7a", "#eb6834", "#7b4fc9", "#c9a227", "#0f7fa8", "#b0406f", "#4f7a28", "#5a6b8c"];
+
+    // Médias suivis : une couleur chacun, pour qu'ils ne se confondent pas. Les autres reçoivent une couleur calculée.
+    private static readonly Dictionary<string, string> Known = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Le Monde"] = "#0f7fa8", ["franceinfo"] = "#c8102e", ["Le Figaro"] = "#1f4e9c", ["Libération"] = "#b0406f",
+        ["20 Minutes"] = "#2e8b7a", ["LCP"] = "#eb6834", ["Public Sénat"] = "#4f7a28", ["Les Echos"] = "#c9a227",
+        ["Mediapart"] = "#7b4fc9", ["Ouest-France"] = "#5a6b8c",
+    };
+
+    /// <summary>Couleur stable d'un média (même média, même couleur, d'un démarrage à l'autre).</summary>
+    public static string ColorOf(string source)
+    {
+        if (Known.TryGetValue(source, out var known)) return known;
+        var h = 0;
+        foreach (var ch in source) h = unchecked(h * 31 + ch);
+        return Palette[(int)((uint)h % Palette.Length)];
+    }
+
+    /// <summary>« Le Monde » → « LM », « Libération » → « LI ».</summary>
+    public static string Initials(string source)
+    {
+        var words = source.Split([' ', '-', '\''], StringSplitOptions.RemoveEmptyEntries)
+            .Where(w => char.IsLetterOrDigit(w[0])).ToArray();
+        if (words.Length >= 2) return $"{char.ToUpperInvariant(words[0][0])}{char.ToUpperInvariant(words[1][0])}";
+        var w = words.FirstOrDefault() ?? "?";
+        return w.Length >= 2 ? w[..2].ToUpperInvariant() : w.ToUpperInvariant();
+    }
+}

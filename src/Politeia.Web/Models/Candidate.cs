@@ -3,7 +3,10 @@ namespace Politeia.Web.Models;
 public enum CandidacyStatus
 {
     Declared,
-    Potential
+    Potential,
+
+    /// <summary>Candidature retirée : la fiche reste consultable, mais sort des classements et des listes.</summary>
+    Withdrawn
 }
 
 public enum PoliticalOrientation
@@ -31,6 +34,12 @@ public sealed class Proposal
 
     /// <summary>Page officielle (site du candidat ou du parti) où figure la proposition.</summary>
     public required string SourceUrl { get; init; }
+
+    /// <summary>Extrait exact de la source qui justifie la proposition (renseigné pour les ajouts automatiques).</summary>
+    public string? Quote { get; init; }
+
+    /// <summary>Repérée et publiée automatiquement (IA + citation vérifiée), sans relecture humaine.</summary>
+    public bool AutoExtracted { get; init; }
 }
 
 public sealed class Candidate

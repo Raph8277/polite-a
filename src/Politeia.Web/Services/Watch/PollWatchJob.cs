@@ -18,7 +18,7 @@ public static class PollMatcher
     }
 
     public static bool IsKnown(ParsedPoll poll, ParsedScenario scenario, IEnumerable<Poll> known) =>
-        known.Any(k => k.FieldworkEnd == poll.End && SamePollster(k.Pollster, poll.Pollster) && SameResults(k.Results, scenario.Results));
+        known.Any(k => k.FieldworkEnd == poll.End && SamePollster(k.Pollster, poll.Pollster) && (SameResults(k.Results, scenario.Results) || SameScenario(k.Results, scenario.Results)));
 
     public static bool IsKnown(Poll poll, IEnumerable<Poll> known) =>
         known.Any(k => k.FieldworkEnd == poll.FieldworkEnd && SamePollster(k.Pollster, poll.Pollster)
@@ -33,6 +33,19 @@ public static class PollMatcher
     {
         var common = known.Where(r => results.ContainsKey(r.CandidateId)).ToList();
         return common.Count >= 3 && common.All(r => Math.Abs(r.Percent - results[r.CandidateId]) <= 0.5);
+    }
+
+    /// <summary>
+    /// Même scénario malgré une coquille : Wikipédia recopie parfois mal un chiffre (d'un point au plus), alors que le nôtre
+    /// a été corrigé d'après la notice. Mêmes candidats (hors scores de 1 % ou moins, souvent omis), deux écarts au plus.
+    /// </summary>
+    private static bool SameScenario(IEnumerable<PollResult> known, IReadOnlyDictionary<string, double> results)
+    {
+        var ours = known.ToDictionary(r => r.CandidateId, r => r.Percent);
+        if (!ours.Where(r => r.Value > 1).Select(r => r.Key).All(results.ContainsKey)
+            || !results.Where(r => r.Value > 1).Select(r => r.Key).All(ours.ContainsKey)) return false;
+        var gaps = ours.Keys.Where(results.ContainsKey).Select(id => Math.Abs(ours[id] - results[id])).Where(g => g > 0.5).ToList();
+        return gaps.Count <= 2 && gaps.All(g => g <= 1);
     }
 
     /// <summary>
@@ -151,8 +164,10 @@ public sealed class PollWatchJob(
 
     private static string Pct(double v) => v.ToString("0.#", Fr) + " %";
 
+    private Task<string?> DownloadAsync(string url, CancellationToken ct) => DownloadAsync(http, validators, url, ct);
+
     /// <summary>Télécharge la page ; null si elle n'a pas changé (requête conditionnelle).</summary>
-    private async Task<string?> DownloadAsync(string url, CancellationToken ct)
+    internal static async Task<string?> DownloadAsync(IHttpClientFactory http, FeedValidatorCache validators, string url, CancellationToken ct)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, url);
         if (validators.Entries.TryGetValue(url, out var v) && v.ETag is not null)

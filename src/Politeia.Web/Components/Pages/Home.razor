@@ -1,4 +1,4 @@
-﻿@page "/"
+﻿@page "/candidats"
 @using Politeia.Web.Components.Shared
 @using Politeia.Web.Models
 @using Politeia.Web.Services
@@ -58,7 +58,7 @@
     <MudItem xs="6" md="3">
         <MudSelect T="CandidacyStatus?" @bind-Value="_status" Label="Statut" Clearable="true"
                    Variant="Variant.Outlined" Margin="Margin.Dense">
-            @foreach (var s in Enum.GetValues<CandidacyStatus>())
+            @foreach (var s in Enum.GetValues<CandidacyStatus>().Where(s => s != CandidacyStatus.Withdrawn))
             {
                 <MudSelectItem T="CandidacyStatus?" Value="@s">@Labels.Of(s)</MudSelectItem>
             }

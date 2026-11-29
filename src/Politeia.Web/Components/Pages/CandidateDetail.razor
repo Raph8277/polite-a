@@ -9,7 +9,7 @@
 {
     <PageTitle>Candidat introuvable – Politeïa</PageTitle>
     <MudAlert Severity="Severity.Warning">Candidat introuvable.</MudAlert>
-    <MudButton Href="/" Class="mt-3">Retour à la liste</MudButton>
+    <MudButton Href="/candidats" Class="mt-3">Retour à la liste</MudButton>
 }
 else
 {
@@ -194,7 +194,7 @@ else
         _news = await NewsStore.GetLatestAsync(5, candidateId: Id);
         _crumbs =
         [
-            new("Candidats", href: "/"),
+            new("Candidats", href: "/candidats"),
             new(_candidate?.Name ?? Id, href: null, disabled: true)
         ];
     }

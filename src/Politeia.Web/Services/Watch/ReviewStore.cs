@@ -19,6 +19,12 @@ public interface IReviewStore
     /// <summary>Ajoute des indices à une personnalité repérée (fusionnés par URL, les plus récents gardés).</summary>
     Task<bool> AddCandidateSignalAsync(string name, IEnumerable<Evidence> evidence, CancellationToken ct = default);
 
+    /// <summary>
+    /// Enregistre une détection publiée d'office (statut « publié »). Sans effet si la clé est déjà connue,
+    /// notamment si un humain l'a écartée : un retrait n'est jamais annulé par la tâche. Renvoie true si ajoutée.
+    /// </summary>
+    Task<bool> AddAcceptedAsync(ReviewItem item, CancellationToken ct = default);
+
     Task<bool> ExistsAsync(string key, CancellationToken ct = default);
     Task<IReadOnlyList<ReviewItem>> GetAsync(ReviewStatus status, int take = 200, CancellationToken ct = default);
     Task<int> CountPendingAsync(CancellationToken ct = default);
@@ -58,6 +64,20 @@ public sealed class ReviewStore(IDbContextFactory<NewsDbContext> factory) : IRev
         await db.SaveChangesAsync(ct);
         Changed?.Invoke();
         return existing is null;
+    }
+
+    public async Task<bool> AddAcceptedAsync(ReviewItem item, CancellationToken ct = default)
+    {
+        await using var db = await factory.CreateDbContextAsync(ct);
+        if (await db.ReviewItems.AnyAsync(r => r.Key == item.Key, ct)) return false;
+        var now = DateTime.UtcNow;
+        item.Status = ReviewStatus.Accepted;
+        item.DetectedUtc = item.UpdatedUtc = now;
+        item.DecidedUtc = now;
+        db.ReviewItems.Add(item);
+        await db.SaveChangesAsync(ct);
+        Changed?.Invoke();
+        return true;
     }
 
     public static string CandidateKey(string name) => "candidate:" + TextKey.Normalize(name);

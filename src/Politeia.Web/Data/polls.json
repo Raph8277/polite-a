@@ -1,256 +1,4420 @@
 [
-    {
-        "pollster":  "OpinionWay",
-        "fieldworkStart":  "2026-10-13",
-        "fieldworkEnd":  "2026-10-14",
-        "sampleSize":  1043,
-        "scenario":  "Philippe, sans Attal",
-        "sourceUrl":  "https://f.dviz.factoviz.com/UserFiles/0/9/2/2027/OpinionWay%20pour%20Les%20Echos%20et%20Radio%20Classique%20-%20Barom%C3%A8tre%20Pr%C3%A9sitrack%202027%20Vague%203%20-%20Octobre%202026.pdf",
-        "results":  [
-                        {
-                            "candidateId":  "marine-le-pen",
-                            "percent":  35
-                        },
-                        {
-                            "candidateId":  "edouard-philippe",
-                            "percent":  15
-                        },
-                        {
-                            "candidateId":  "raphael-glucksmann",
-                            "percent":  15
-                        },
-                        {
-                            "candidateId":  "jean-luc-melenchon",
-                            "percent":  15
-                        },
-                        {
-                            "candidateId":  "bruno-retailleau",
-                            "percent":  8
-                        },
-                        {
-                            "candidateId":  "eric-zemmour",
-                            "percent":  4
-                        },
-                        {
-                            "candidateId":  "marine-tondelier",
-                            "percent":  3
-                        },
-                        {
-                            "candidateId":  "fabien-roussel",
-                            "percent":  2
-                        },
-                        {
-                            "candidateId":  "nicolas-dupont-aignan",
-                            "percent":  2
-                        },
-                        {
-                            "candidateId":  "nathalie-arthaud",
-                            "percent":  1
-                        }
-                    ]
-    },
-    {
-        "pollster":  "OpinionWay",
-        "fieldworkStart":  "2026-10-13",
-        "fieldworkEnd":  "2026-10-14",
-        "sampleSize":  1043,
-        "scenario":  "Attal, sans Philippe",
-        "sourceUrl":  "https://f.dviz.factoviz.com/UserFiles/0/9/2/2027/OpinionWay%20pour%20Les%20Echos%20et%20Radio%20Classique%20-%20Barom%C3%A8tre%20Pr%C3%A9sitrack%202027%20Vague%203%20-%20Octobre%202026.pdf",
-        "results":  [
-                        {
-                            "candidateId":  "marine-le-pen",
-                            "percent":  37
-                        },
-                        {
-                            "candidateId":  "raphael-glucksmann",
-                            "percent":  16
-                        },
-                        {
-                            "candidateId":  "jean-luc-melenchon",
-                            "percent":  15
-                        },
-                        {
-                            "candidateId":  "gabriel-attal",
-                            "percent":  11
-                        },
-                        {
-                            "candidateId":  "bruno-retailleau",
-                            "percent":  9
-                        },
-                        {
-                            "candidateId":  "eric-zemmour",
-                            "percent":  4
-                        },
-                        {
-                            "candidateId":  "marine-tondelier",
-                            "percent":  3
-                        },
-                        {
-                            "candidateId":  "fabien-roussel",
-                            "percent":  2
-                        },
-                        {
-                            "candidateId":  "nicolas-dupont-aignan",
-                            "percent":  2
-                        },
-                        {
-                            "candidateId":  "nathalie-arthaud",
-                            "percent":  1
-                        }
-                    ]
-    },
-    {
-        "pollster":  "OpinionWay",
-        "fieldworkStart":  "2026-10-13",
-        "fieldworkEnd":  "2026-10-14",
-        "sampleSize":  1043,
-        "scenario":  "Philippe et Attal",
-        "sourceUrl":  "https://f.dviz.factoviz.com/UserFiles/0/9/2/2027/OpinionWay%20pour%20Les%20Echos%20et%20Radio%20Classique%20-%20Barom%C3%A8tre%20Pr%C3%A9sitrack%202027%20Vague%203%20-%20Octobre%202026.pdf",
-        "results":  [
-                        {
-                            "candidateId":  "marine-le-pen",
-                            "percent":  35
-                        },
-                        {
-                            "candidateId":  "jean-luc-melenchon",
-                            "percent":  14
-                        },
-                        {
-                            "candidateId":  "raphael-glucksmann",
-                            "percent":  13
-                        },
-                        {
-                            "candidateId":  "edouard-philippe",
-                            "percent":  12
-                        },
-                        {
-                            "candidateId":  "gabriel-attal",
-                            "percent":  7
-                        },
-                        {
-                            "candidateId":  "bruno-retailleau",
-                            "percent":  7
-                        },
-                        {
-                            "candidateId":  "eric-zemmour",
-                            "percent":  4
-                        },
-                        {
-                            "candidateId":  "marine-tondelier",
-                            "percent":  3
-                        },
-                        {
-                            "candidateId":  "fabien-roussel",
-                            "percent":  3
-                        },
-                        {
-                            "candidateId":  "nicolas-dupont-aignan",
-                            "percent":  2
-                        },
-                        {
-                            "candidateId":  "nathalie-arthaud",
-                            "percent":  0.5
-                        }
-                    ]
-    },
-    {
-        "pollster":  "Ifop",
-        "fieldworkStart":  "2026-10-12",
-        "fieldworkEnd":  "2026-10-14",
-        "sampleSize":  1525,
-        "scenario":  "Attal, sans Philippe",
-        "sourceUrl":  "https://www.sudradio.fr/ifop/exclu-presidentielle-2027-glucksmann-grignote-le-pen-reste-intouchable",
-        "results":  [
-                        {
-                            "candidateId":  "marine-le-pen",
-                            "percent":  36
-                        },
-                        {
-                            "candidateId":  "jean-luc-melenchon",
-                            "percent":  17
-                        },
-                        {
-                            "candidateId":  "raphael-glucksmann",
-                            "percent":  16
-                        },
-                        {
-                            "candidateId":  "gabriel-attal",
-                            "percent":  13
-                        },
-                        {
-                            "candidateId":  "bruno-retailleau",
-                            "percent":  8
-                        },
-                        {
-                            "candidateId":  "eric-zemmour",
-                            "percent":  3
-                        },
-                        {
-                            "candidateId":  "nicolas-dupont-aignan",
-                            "percent":  2
-                        },
-                        {
-                            "candidateId":  "marine-tondelier",
-                            "percent":  2
-                        },
-                        {
-                            "candidateId":  "nathalie-arthaud",
-                            "percent":  0.5
-                        },
-                        {
-                            "candidateId":  "fabien-roussel",
-                            "percent":  2.5
-                        }
-                    ]
-    },
-    {
-        "pollster":  "Ifop",
-        "fieldworkStart":  "2026-10-12",
-        "fieldworkEnd":  "2026-10-14",
-        "sampleSize":  1525,
-        "scenario":  "Philippe, sans Attal",
-        "sourceUrl":  "https://www.sudradio.fr/ifop/exclu-presidentielle-2027-glucksmann-grignote-le-pen-reste-intouchable",
-        "results":  [
-                        {
-                            "candidateId":  "marine-le-pen",
-                            "percent":  35
-                        },
-                        {
-                            "candidateId":  "edouard-philippe",
-                            "percent":  18
-                        },
-                        {
-                            "candidateId":  "jean-luc-melenchon",
-                            "percent":  16
-                        },
-                        {
-                            "candidateId":  "raphael-glucksmann",
-                            "percent":  13.5
-                        },
-                        {
-                            "candidateId":  "bruno-retailleau",
-                            "percent":  6.5
-                        },
-                        {
-                            "candidateId":  "fabien-roussel",
-                            "percent":  3
-                        },
-                        {
-                            "candidateId":  "eric-zemmour",
-                            "percent":  3
-                        },
-                        {
-                            "candidateId":  "marine-tondelier",
-                            "percent":  2.5
-                        },
-                        {
-                            "candidateId":  "nicolas-dupont-aignan",
-                            "percent":  2
-                        },
-                        {
-                            "candidateId":  "nathalie-arthaud",
-                            "percent":  0.5
-                        }
-                    ]
-    }
+  {
+    "pollster": "OpinionWay",
+    "fieldworkStart": "2026-11-25",
+    "fieldworkEnd": "2026-11-26",
+    "sampleSize": 912,
+    "scenario": "Scénario unique",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10400-pres-iv-vague-5-opinionway-26-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 33
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 16
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 12
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 10
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 8
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 4
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 4
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "teddy-riner",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Harris Interactive",
+    "fieldworkStart": "2026-11-18",
+    "fieldworkEnd": "2026-11-19",
+    "sampleSize": 2088,
+    "scenario": "Avec Attal, Philippe",
+    "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-10-M6-RTL-LExpress-23-novembre-2026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 31
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 18
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 11
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 11
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 9
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 4
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 4
+      },
+      {
+        "candidateId": "teddy-riner",
+        "percent": 4
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 1
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Harris Interactive",
+    "fieldworkStart": "2026-11-18",
+    "fieldworkEnd": "2026-11-19",
+    "sampleSize": 2088,
+    "scenario": "Avec Philippe",
+    "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-10-M6-RTL-LExpress-23-novembre-2026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 31
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 19
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 11
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 11
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 10
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 4
+      },
+      {
+        "candidateId": "teddy-riner",
+        "percent": 4
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 1
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Harris Interactive",
+    "fieldworkStart": "2026-11-18",
+    "fieldworkEnd": "2026-11-19",
+    "sampleSize": 2088,
+    "scenario": "Avec Attal",
+    "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-10-M6-RTL-LExpress-23-novembre-2026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 30
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 19
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 12
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 11
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 7
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 5
+      },
+      {
+        "candidateId": "teddy-riner",
+        "percent": 5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "YouGov",
+    "fieldworkStart": "2026-11-12",
+    "fieldworkEnd": "2026-11-17",
+    "sampleSize": 952,
+    "scenario": "Avec Attal, Lisnard, Philippe, Retailleau, Tondelier",
+    "sourceUrl": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Novembre_2026_17.11.2026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 32
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 19
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 9
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 9
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 8
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 6
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 5
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 4
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "YouGov",
+    "fieldworkStart": "2026-11-12",
+    "fieldworkEnd": "2026-11-17",
+    "sampleSize": 952,
+    "scenario": "Avec Attal, Lisnard, Retailleau, Tondelier",
+    "sourceUrl": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Novembre_2026_17.11.2026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 34
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 19
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 10
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 10
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 8
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 7
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 6
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "YouGov",
+    "fieldworkStart": "2026-11-12",
+    "fieldworkEnd": "2026-11-17",
+    "sampleSize": 952,
+    "scenario": "Avec Lisnard, Philippe, Retailleau, Tondelier",
+    "sourceUrl": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Novembre_2026_17.11.2026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 33
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 19
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 10
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 10
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 9
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 7
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 4
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 3
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "YouGov",
+    "fieldworkStart": "2026-11-12",
+    "fieldworkEnd": "2026-11-17",
+    "sampleSize": 952,
+    "scenario": "Avec Philippe",
+    "sourceUrl": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Novembre_2026_17.11.2026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 40
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 22
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 16
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 12
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 3
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "YouGov",
+    "fieldworkStart": "2026-11-12",
+    "fieldworkEnd": "2026-11-17",
+    "sampleSize": 952,
+    "scenario": "Avec Attal, de Villepin, Lisnard, Philippe, Retailleau, Riner, Tondelier",
+    "sourceUrl": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Novembre_2026_17.11.2026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 32
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 9
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 9
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 7
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 6
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 5
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 4
+      },
+      {
+        "candidateId": "teddy-riner",
+        "percent": 3
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-11-13",
+    "fieldworkEnd": "2026-11-16",
+    "sampleSize": 1690,
+    "scenario": "Avec Attal, de Villepin, Lisnard, Philippe, Polony, Retailleau, Riner, Ruffin",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10384-pres-iv-ifop-18-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 32
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 10
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 8
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 8
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 4.5
+      },
+      {
+        "candidateId": "teddy-riner",
+        "percent": 4
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 4
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "francois-ruffin",
+        "percent": 2
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "natacha-polony",
+        "percent": 1
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-11-13",
+    "fieldworkEnd": "2026-11-16",
+    "sampleSize": 1690,
+    "scenario": "Avec Attal, Lisnard, Philippe, Retailleau",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10384-pres-iv-ifop-18-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 34
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 19
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 11
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 10
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 9
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 4
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 4
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-11-13",
+    "fieldworkEnd": "2026-11-16",
+    "sampleSize": 1690,
+    "scenario": "Avec Lisnard, Philippe, Retailleau",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10384-pres-iv-ifop-18-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 35
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 19.5
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 12
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 10
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 10
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 4
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-11-13",
+    "fieldworkEnd": "2026-11-16",
+    "sampleSize": 1690,
+    "scenario": "Avec Attal, Lisnard, Retailleau",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10384-pres-iv-ifop-18-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 35
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 19
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 11
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 11
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 9
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-11-13",
+    "fieldworkEnd": "2026-11-16",
+    "sampleSize": 1690,
+    "scenario": "Avec Lisnard, Philippe",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10384-pres-iv-ifop-18-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 34
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 19.5
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 14
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 12
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 11
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-11-13",
+    "fieldworkEnd": "2026-11-16",
+    "sampleSize": 1690,
+    "scenario": "Avec Philippe, Retailleau",
+    "sourceUrl": "https://www.tf1info.fr/politique/elections/presidentielle/en-direct-election-presidentielle-2027-en-panne-dans-les-sondages-edouard-philippe-presente-son-projet-a-date-conference-de-presse-2476527.html",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 36
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 19
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 15
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 11.5
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 7
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Elabe",
+    "fieldworkStart": "2026-11-12",
+    "fieldworkEnd": "2026-11-13",
+    "sampleSize": 1391,
+    "scenario": "Avec de Villepin, Philippe, Tondelier",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 33
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 15
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13.5
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 6
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4.5
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Elabe",
+    "fieldworkStart": "2026-11-12",
+    "fieldworkEnd": "2026-11-13",
+    "sampleSize": 1391,
+    "scenario": "Avec Attal, de Villepin, Tondelier",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 33
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17.5
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 14
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 10
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 9
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4.5
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Elabe",
+    "fieldworkStart": "2026-11-12",
+    "fieldworkEnd": "2026-11-13",
+    "sampleSize": 1391,
+    "scenario": "Avec Attal, Philippe, Tondelier",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 33
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17.5
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 12
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 6
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 5.5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Elabe",
+    "fieldworkStart": "2026-11-12",
+    "fieldworkEnd": "2026-11-13",
+    "sampleSize": 1391,
+    "scenario": "Avec Attal, Lisnard, Ruffin",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 32
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17.5
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 14
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 10.5
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 8.5
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 6
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "francois-ruffin",
+        "percent": 3
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Elabe",
+    "fieldworkStart": "2026-11-12",
+    "fieldworkEnd": "2026-11-13",
+    "sampleSize": 1391,
+    "scenario": "Avec Lisnard, Philippe",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 32.5
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 18.5
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13.5
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 13
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 9
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 4
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Elabe",
+    "fieldworkStart": "2026-11-12",
+    "fieldworkEnd": "2026-11-13",
+    "sampleSize": 1391,
+    "scenario": "Avec Attal, Lisnard, Philippe, Polony, Riner, Tondelier",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 31
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 10.5
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 9.5
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 8
+      },
+      {
+        "candidateId": "teddy-riner",
+        "percent": 4.5
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 4
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 4
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "natacha-polony",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "OpinionWay",
+    "fieldworkStart": "2026-11-10",
+    "fieldworkEnd": "2026-11-12",
+    "sampleSize": 964,
+    "scenario": "Avec Riner",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 31
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 16
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 12
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 10
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 9
+      },
+      {
+        "candidateId": "teddy-riner",
+        "percent": 4
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 4
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 3
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "OpinionWay",
+    "fieldworkStart": "2026-11-10",
+    "fieldworkEnd": "2026-11-12",
+    "sampleSize": 964,
+    "scenario": "Sans Riner",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 32
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 16
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 12
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 11
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 10
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 5
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 4
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      },
+      {
+        "candidateId": "karim-bouamrane",
+        "percent": 1
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "OpinionWay",
+    "fieldworkStart": "2026-11-09",
+    "fieldworkEnd": "2026-11-10",
+    "sampleSize": 982,
+    "scenario": "Avec Attal, Philippe",
+    "sourceUrl": "https://www.lesechos.fr/elections/sondages/sondage-exclusif-presidentielle-2027-le-pen-toujours-largement-en-tete-lisnard-talonne-philippe-2262404",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 34
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 11
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 11
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 10
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 4
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 4
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "OpinionWay",
+    "fieldworkStart": "2026-11-09",
+    "fieldworkEnd": "2026-11-10",
+    "sampleSize": 982,
+    "scenario": "Avec Philippe",
+    "sourceUrl": "https://www.lesechos.fr/elections/sondages/sondage-exclusif-presidentielle-2027-le-pen-toujours-largement-en-tete-lisnard-talonne-philippe-2262404",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 34
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 16
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 12
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 12
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 11
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 4
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "OpinionWay",
+    "fieldworkStart": "2026-11-09",
+    "fieldworkEnd": "2026-11-10",
+    "sampleSize": 982,
+    "scenario": "Avec Attal",
+    "sourceUrl": "https://www.lesechos.fr/elections/sondages/sondage-exclusif-presidentielle-2027-le-pen-toujours-largement-en-tete-lisnard-talonne-philippe-2262404",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 34
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 16
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 12
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 10
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 6
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Cluster17",
+    "fieldworkStart": "2026-11-09",
+    "fieldworkEnd": "2026-11-10",
+    "sampleSize": 1164,
+    "scenario": "Avec Philippe",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 30.5
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 20
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 13.5
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 11
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 10
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 3
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Cluster17",
+    "fieldworkStart": "2026-11-09",
+    "fieldworkEnd": "2026-11-10",
+    "sampleSize": 1164,
+    "scenario": "Avec Attal",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 31
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 20.5
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 11.5
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 11
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 10
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 6
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 3
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Harris Interactive",
+    "fieldworkStart": "2026-11-03",
+    "fieldworkEnd": "2026-11-05",
+    "sampleSize": 2101,
+    "scenario": "Avec de Villepin, Lisnard, Philippe",
+    "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-9-M6-RTL-9-novembre-2026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 34
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 19
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 12
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 11
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 9
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Harris Interactive",
+    "fieldworkStart": "2026-11-03",
+    "fieldworkEnd": "2026-11-05",
+    "sampleSize": 2101,
+    "scenario": "Avec Attal, de Villepin, Lisnard",
+    "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-9-M6-RTL-9-novembre-2026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 35
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 19
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 12
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 9
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 9
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 6
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Harris Interactive",
+    "fieldworkStart": "2026-11-03",
+    "fieldworkEnd": "2026-11-05",
+    "sampleSize": 2101,
+    "scenario": "Avec Attal, Philippe",
+    "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-9-M6-RTL-9-novembre-2026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 36
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 18
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 11
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 11
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 7
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 6
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Harris Interactive",
+    "fieldworkStart": "2026-11-03",
+    "fieldworkEnd": "2026-11-05",
+    "sampleSize": 2101,
+    "scenario": "Avec Philippe",
+    "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-9-M6-RTL-9-novembre-2026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 36
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 19
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 14
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 12
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 8
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Harris Interactive",
+    "fieldworkStart": "2026-11-03",
+    "fieldworkEnd": "2026-11-05",
+    "sampleSize": 2101,
+    "scenario": "Avec Attal",
+    "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/11/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-9-M6-RTL-9-novembre-2026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 36
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 19
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 10
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 10
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-11-02",
+    "fieldworkEnd": "2026-11-04",
+    "sampleSize": 1834,
+    "scenario": "Philippe, candidat unique de la droite et du centre",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 37
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 19
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 18
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 3
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-11-02",
+    "fieldworkEnd": "2026-11-04",
+    "sampleSize": 1834,
+    "scenario": "Retailleau, candidat unique de la droite et du centre",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 38
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 18
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 17
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 14
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 3
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-11-02",
+    "fieldworkEnd": "2026-11-04",
+    "sampleSize": 1834,
+    "scenario": "Lisnard, candidat unique de la droite et du centre",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 37
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 18
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 14
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-11-02",
+    "fieldworkEnd": "2026-11-04",
+    "sampleSize": 1834,
+    "scenario": "Attal, candidat unique de la droite et du centre",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 38
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 18
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 16
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 13
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 3
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 3
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-10-27",
+    "fieldworkEnd": "2026-10-29",
+    "sampleSize": 1501,
+    "scenario": "Avec Attal, Lisnard, Philippe, Retailleau",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10352-pres-iv-ifop-lci-3-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 35
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 18
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 10
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 9.5
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 7
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4.5
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 4
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-10-27",
+    "fieldworkEnd": "2026-10-29",
+    "sampleSize": 1501,
+    "scenario": "Avec Attal, Lisnard, Retailleau",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10352-pres-iv-ifop-lci-3-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 36
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17.5
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 9
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 7.5
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4.5
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-10-27",
+    "fieldworkEnd": "2026-10-29",
+    "sampleSize": 1501,
+    "scenario": "Avec Philippe, Retailleau",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10352-pres-iv-ifop-lci-3-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 37
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17.5
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 15
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 11.5
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 7
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-10-27",
+    "fieldworkEnd": "2026-10-29",
+    "sampleSize": 1501,
+    "scenario": "Avec Lisnard, Philippe",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/novembre/10352-pres-iv-ifop-lci-3-novembre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 36
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17.5
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 15
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 11
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 9
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Ipsos",
+    "fieldworkStart": "2026-10-21",
+    "fieldworkEnd": "2026-10-22",
+    "sampleSize": 1500,
+    "scenario": "Avec Attal, Philippe",
+    "sourceUrl": "https://www.ipsos.com/fr-fr/presidentielle-2027-melenchon-progresse-le-pen-reste-en-tete",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 33.5
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 13
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 7.5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4.5
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 4
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Ipsos",
+    "fieldworkStart": "2026-10-21",
+    "fieldworkEnd": "2026-10-22",
+    "sampleSize": 1500,
+    "scenario": "Avec Philippe",
+    "sourceUrl": "https://www.ipsos.com/fr-fr/presidentielle-2027-melenchon-progresse-le-pen-reste-en-tete",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 33.5
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 15
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 14
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 8
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4.5
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Ipsos",
+    "fieldworkStart": "2026-10-21",
+    "fieldworkEnd": "2026-10-22",
+    "sampleSize": 1500,
+    "scenario": "Avec Attal",
+    "sourceUrl": "https://www.ipsos.com/fr-fr/presidentielle-2027-melenchon-progresse-le-pen-reste-en-tete",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 33.5
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 15.5
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 11.5
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 9.5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4.5
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Ipsos",
+    "fieldworkStart": "2026-10-21",
+    "fieldworkEnd": "2026-10-22",
+    "sampleSize": 1500,
+    "scenario": "Avec Lisnard, Philippe",
+    "sourceUrl": "https://www.ipsos.com/fr-fr/presidentielle-2027-melenchon-progresse-le-pen-reste-en-tete",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 32
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 14
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 6.5
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 5.5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "OpinionWay",
+    "fieldworkStart": "2026-10-21",
+    "fieldworkEnd": "2026-10-22",
+    "sampleSize": 973,
+    "scenario": "Scénario unique",
+    "sourceUrl": "https://www.opinion-way.com/wp-content/uploads/2026/10/OpinionWay-pour-CNEWS-Les-intentions-de-vote-a-lelection-presidentielle-2027-22-octobre-2026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 36
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 16
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 12
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 6
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 6
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 4
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 1
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Cluster17",
+    "fieldworkStart": "2026-10-19",
+    "fieldworkEnd": "2026-10-22",
+    "sampleSize": 2817,
+    "scenario": "Avec Glucksmann, Philippe",
+    "sourceUrl": "https://cluster17.com/wp-content/uploads/2026/10/ITV-Politico-Octobre-C17.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 33
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 18.5
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 16
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 8
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Cluster17",
+    "fieldworkStart": "2026-10-19",
+    "fieldworkEnd": "2026-10-22",
+    "sampleSize": 2817,
+    "scenario": "Avec Attal, Glucksmann",
+    "sourceUrl": "https://cluster17.com/wp-content/uploads/2026/10/ITV-Politico-Octobre-C17.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 32.5
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 19.5
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 14
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 12
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 10
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Harris Interactive",
+    "fieldworkStart": "2026-10-19",
+    "fieldworkEnd": "2026-10-21",
+    "sampleSize": 2094,
+    "scenario": "Avec de Villepin, Lisnard, Philippe",
+    "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-8-M6-RTL-23-octobre-2026-1.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 33
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 15
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 12
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 7
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 5
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 4
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Harris Interactive",
+    "fieldworkStart": "2026-10-19",
+    "fieldworkEnd": "2026-10-21",
+    "sampleSize": 2094,
+    "scenario": "Avec Attal, de Villepin, Lisnard",
+    "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-8-M6-RTL-23-octobre-2026-1.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 33
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 14
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 10
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 8
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Harris Interactive",
+    "fieldworkStart": "2026-10-19",
+    "fieldworkEnd": "2026-10-21",
+    "sampleSize": 2094,
+    "scenario": "Avec Attal, Philippe",
+    "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-8-M6-RTL-23-octobre-2026-1.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 35
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 13
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 12
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 6
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 6
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 5
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Harris Interactive",
+    "fieldworkStart": "2026-10-19",
+    "fieldworkEnd": "2026-10-21",
+    "sampleSize": 2094,
+    "scenario": "Avec Philippe",
+    "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-8-M6-RTL-23-octobre-2026-1.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 35
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 16
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 7
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Harris Interactive",
+    "fieldworkStart": "2026-10-19",
+    "fieldworkEnd": "2026-10-21",
+    "sampleSize": 2094,
+    "scenario": "Avec Attal",
+    "sourceUrl": "https://tolunacorporate.com/wp-content/uploads/2026/10/Rapport-Toluna-Barometre-Presidentielle-2027-Vague-8-M6-RTL-23-octobre-2026-1.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 35
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 19
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 11
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 9
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 6
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-10-17",
+    "fieldworkEnd": "2026-10-19",
+    "sampleSize": 1928,
+    "scenario": "Avec Attal, Glucksmann, Philippe, Retailleau, Roussel, Tondelier",
+    "sourceUrl": "https://www.tf1info.fr/politique/elections/presidentielle/sondage-lci-presidentielle-2027-apres-les-violences-du-17-octobre-ce-que-revele-notre-derniere-enquete-2471007.html",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 36
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 16.5
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13.5
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 12
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 5
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 3
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-10-17",
+    "fieldworkEnd": "2026-10-19",
+    "sampleSize": 1928,
+    "scenario": "Avec Glucksmann, Philippe, Retailleau, Roussel, Tondelier",
+    "sourceUrl": "https://www.tf1info.fr/politique/elections/presidentielle/sondage-lci-presidentielle-2027-apres-les-violences-du-17-octobre-ce-que-revele-notre-derniere-enquete-2471007.html",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 36
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 16.5
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 15
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 14
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 7.5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-10-17",
+    "fieldworkEnd": "2026-10-19",
+    "sampleSize": 1928,
+    "scenario": "Avec Attal, Glucksmann, Retailleau, Roussel, Tondelier",
+    "sourceUrl": "https://www.tf1info.fr/politique/elections/presidentielle/sondage-lci-presidentielle-2027-apres-les-violences-du-17-octobre-ce-que-revele-notre-derniere-enquete-2471007.html",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 38
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 16
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 16
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 13
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 7
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-10-17",
+    "fieldworkEnd": "2026-10-19",
+    "sampleSize": 1928,
+    "scenario": "Avec Glucksmann, Philippe, Retailleau",
+    "sourceUrl": "https://www.tf1info.fr/politique/elections/presidentielle/sondage-lci-presidentielle-2027-apres-les-violences-du-17-octobre-ce-que-revele-notre-derniere-enquete-2471007.html",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 37
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 18
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 16
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 16
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 6.5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-10-17",
+    "fieldworkEnd": "2026-10-19",
+    "sampleSize": 1928,
+    "scenario": "Avec Attal, de Villepin, Glucksmann, Lisnard, Philippe, Retailleau, Roussel, Ruffin, Tondelier",
+    "sourceUrl": "https://www.tf1info.fr/politique/elections/presidentielle/sondage-lci-presidentielle-2027-apres-les-violences-du-17-octobre-ce-que-revele-notre-derniere-enquete-2471007.html",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 34
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 15
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 12
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 12
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 5.5
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 5.5
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 4
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "francois-ruffin",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-10-17",
+    "fieldworkEnd": "2026-10-19",
+    "sampleSize": 1928,
+    "scenario": "Avec Attal, Glucksmann, Lisnard, Philippe, Roussel, Tondelier",
+    "sourceUrl": "https://www.tf1info.fr/politique/elections/presidentielle/sondage-lci-presidentielle-2027-apres-les-violences-du-17-octobre-ce-que-revele-notre-derniere-enquete-2471007.html",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 36
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 15.5
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 13
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 7
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 5
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-10-17",
+    "fieldworkEnd": "2026-10-19",
+    "sampleSize": 1928,
+    "scenario": "Avec Attal, Glucksmann, Philippe, Polony, Retailleau, Roussel, Ruffin, Tondelier",
+    "sourceUrl": "https://www.tf1info.fr/politique/elections/presidentielle/sondage-lci-presidentielle-2027-apres-les-violences-du-17-octobre-ce-que-revele-notre-derniere-enquete-2471007.html",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 35
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 15
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 12
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 12
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 6
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 6
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "francois-ruffin",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "natacha-polony",
+        "percent": 1
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Elabe",
+    "fieldworkStart": "2026-10-14",
+    "fieldworkEnd": "2026-10-16",
+    "sampleSize": 1553,
+    "scenario": "Avec de Villepin, Philippe, Tondelier",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 32.5
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 16.5
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 15.5
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 15
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 7
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Elabe",
+    "fieldworkStart": "2026-10-14",
+    "fieldworkEnd": "2026-10-16",
+    "sampleSize": 1553,
+    "scenario": "Avec Attal, de Villepin, Tondelier",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 33.5
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 16.5
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 16
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 10.5
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 9.5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Elabe",
+    "fieldworkStart": "2026-10-14",
+    "fieldworkEnd": "2026-10-16",
+    "sampleSize": 1553,
+    "scenario": "Avec Lisnard, Philippe, Tondelier",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 31.5
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 15.5
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 15.5
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 15
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 6.5
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 5.5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 3
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Elabe",
+    "fieldworkStart": "2026-10-14",
+    "fieldworkEnd": "2026-10-16",
+    "sampleSize": 1553,
+    "scenario": "Avec Attal, Lisnard, Ruffin",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 31
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 16.5
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 16
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 9.5
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 9
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 6.5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "francois-ruffin",
+        "percent": 3
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Elabe",
+    "fieldworkStart": "2026-10-14",
+    "fieldworkEnd": "2026-10-16",
+    "sampleSize": 1553,
+    "scenario": "Avec Attal, Philippe, Tondelier",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 32.5
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 15.5
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 15.5
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 13.5
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 7.5
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 4.5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 3
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Elabe",
+    "fieldworkStart": "2026-10-14",
+    "fieldworkEnd": "2026-10-16",
+    "sampleSize": 1553,
+    "scenario": "Avec Philippe, Polony, Tondelier",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 33.5
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 16.5
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 16
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 15
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 7.5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "natacha-polony",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Cluster17",
+    "fieldworkStart": "2026-10-14",
+    "fieldworkEnd": "2026-10-15",
+    "sampleSize": 1187,
+    "scenario": "Avec Lisnard, Philippe, Retailleau",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10325-pres-focus-droite-et-centre-cluster17-le-point-18-octobre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 31
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 18
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 17
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 11
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 7
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 7
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1.5
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Cluster17",
+    "fieldworkStart": "2026-10-14",
+    "fieldworkEnd": "2026-10-15",
+    "sampleSize": 1187,
+    "scenario": "Avec Philippe",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10325-pres-focus-droite-et-centre-cluster17-le-point-18-octobre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 35.5
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 20
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 20
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 12
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Cluster17",
+    "fieldworkStart": "2026-10-14",
+    "fieldworkEnd": "2026-10-15",
+    "sampleSize": 1187,
+    "scenario": "Avec Retailleau",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10325-pres-focus-droite-et-centre-cluster17-le-point-18-octobre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 34.5
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 20
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 17.5
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 16
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Cluster17",
+    "fieldworkStart": "2026-10-14",
+    "fieldworkEnd": "2026-10-15",
+    "sampleSize": 1187,
+    "scenario": "Avec Lisnard",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10325-pres-focus-droite-et-centre-cluster17-le-point-18-octobre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 35.5
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 20.5
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 17
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 16
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "Cluster17",
+    "fieldworkStart": "2026-10-14",
+    "fieldworkEnd": "2026-10-15",
+    "sampleSize": 1187,
+    "scenario": "Avec Attal",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10325-pres-focus-droite-et-centre-cluster17-le-point-18-octobre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 35.5
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 20
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 17
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13.5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 5.5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 3.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "YouGov",
+    "fieldworkStart": "2026-10-12",
+    "fieldworkEnd": "2026-10-15",
+    "sampleSize": 1094,
+    "scenario": "Avec Attal, Glucksmann, Philippe",
+    "sourceUrl": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Octobre_2026_as_sent_16.10.2026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 36
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 15
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 12
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 10
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 6
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 6
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 6
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 3
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 3
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0
+      }
+    ]
+  },
+  {
+    "pollster": "YouGov",
+    "fieldworkStart": "2026-10-12",
+    "fieldworkEnd": "2026-10-15",
+    "sampleSize": 1094,
+    "scenario": "Avec Attal, Glucksmann",
+    "sourceUrl": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Octobre_2026_as_sent_16.10.2026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 37
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 15
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 14
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 10
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 9
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 6
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 3
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 3
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0
+      }
+    ]
+  },
+  {
+    "pollster": "YouGov",
+    "fieldworkStart": "2026-10-12",
+    "fieldworkEnd": "2026-10-15",
+    "sampleSize": 1094,
+    "scenario": "Avec Glucksmann, Philippe",
+    "sourceUrl": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Octobre_2026_as_sent_16.10.2026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 36
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 15
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 13
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 7
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 6
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 3
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 3
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0
+      }
+    ]
+  },
+  {
+    "pollster": "YouGov",
+    "fieldworkStart": "2026-10-12",
+    "fieldworkEnd": "2026-10-15",
+    "sampleSize": 1094,
+    "scenario": "Avec Attal, de Villepin, Glucksmann, Lisnard, Philippe, Ruffin",
+    "sourceUrl": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/R%C3%A9sultats_YouGov_pour_le_HuffPost_Intentions_de_vote_Octobre_2026_as_sent_16.10.2026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 35
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 13
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 12
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 8
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 6
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 5
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 5
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 4
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "francois-ruffin",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0
+      }
+    ]
+  },
+  {
+    "pollster": "OpinionWay",
+    "fieldworkStart": "2026-10-13",
+    "fieldworkEnd": "2026-10-14",
+    "sampleSize": 978,
+    "scenario": "Philippe, sans Attal",
+    "sourceUrl": "https://f.dviz.factoviz.com/UserFiles/0/9/2/2027/OpinionWay%20pour%20Les%20Echos%20et%20Radio%20Classique%20-%20Barom%C3%A8tre%20Pr%C3%A9sitrack%202027%20Vague%203%20-%20Octobre%202026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 35
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 15
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 15
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 15
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 8
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "OpinionWay",
+    "fieldworkStart": "2026-10-13",
+    "fieldworkEnd": "2026-10-14",
+    "sampleSize": 978,
+    "scenario": "Attal, sans Philippe",
+    "sourceUrl": "https://f.dviz.factoviz.com/UserFiles/0/9/2/2027/OpinionWay%20pour%20Les%20Echos%20et%20Radio%20Classique%20-%20Barom%C3%A8tre%20Pr%C3%A9sitrack%202027%20Vague%203%20-%20Octobre%202026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 37
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 16
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 15
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 11
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 9
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      }
+    ]
+  },
+  {
+    "pollster": "OpinionWay",
+    "fieldworkStart": "2026-10-13",
+    "fieldworkEnd": "2026-10-14",
+    "sampleSize": 978,
+    "scenario": "Philippe et Attal",
+    "sourceUrl": "https://f.dviz.factoviz.com/UserFiles/0/9/2/2027/OpinionWay%20pour%20Les%20Echos%20et%20Radio%20Classique%20-%20Barom%C3%A8tre%20Pr%C3%A9sitrack%202027%20Vague%203%20-%20Octobre%202026.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 35
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 14
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 12
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 7
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 7
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 4
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 3
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-10-12",
+    "fieldworkEnd": "2026-10-14",
+    "sampleSize": 1390,
+    "scenario": "Attal, sans Philippe",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10314-pres-climat-politique-post-primaire-ps-pp-ifop-lci-14-octobre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 36
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 17
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 16
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 13
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 8
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2.5
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-10-12",
+    "fieldworkEnd": "2026-10-14",
+    "sampleSize": 1390,
+    "scenario": "Philippe, sans Attal",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10314-pres-climat-politique-post-primaire-ps-pp-ifop-lci-14-octobre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 35
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 18
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 16
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13.5
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 6.5
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 3
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0.5
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-10-12",
+    "fieldworkEnd": "2026-10-14",
+    "sampleSize": 1390,
+    "scenario": "Philippe et Attal",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10314-pres-climat-politique-post-primaire-ps-pp-ifop-lci-14-octobre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 34
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 16
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 14
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 14
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 6.5
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 6
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2.5
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0
+      }
+    ]
+  },
+  {
+    "pollster": "Ifop",
+    "fieldworkStart": "2026-10-12",
+    "fieldworkEnd": "2026-10-14",
+    "sampleSize": 1390,
+    "scenario": "Avec Attal, de Villepin, Lisnard, Philippe, Ruffin",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10314-pres-climat-politique-post-primaire-ps-pp-ifop-lci-14-octobre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 32
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 16
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 13
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 11.5
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 6
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 5
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 3
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 2
+      },
+      {
+        "candidateId": "francois-ruffin",
+        "percent": 2
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 0
+      }
+    ]
+  },
+  {
+    "pollster": "OpinionWay",
+    "fieldworkStart": "2026-10-13",
+    "fieldworkEnd": "2026-10-14",
+    "sampleSize": 978,
+    "scenario": "Avec Lisnard",
+    "sourceUrl": "https://www.commission-des-sondages.fr/notices/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf",
+    "results": [
+      {
+        "candidateId": "marine-le-pen",
+        "percent": 35
+      },
+      {
+        "candidateId": "jean-luc-melenchon",
+        "percent": 15
+      },
+      {
+        "candidateId": "raphael-glucksmann",
+        "percent": 13
+      },
+      {
+        "candidateId": "edouard-philippe",
+        "percent": 12
+      },
+      {
+        "candidateId": "bruno-retailleau",
+        "percent": 6
+      },
+      {
+        "candidateId": "gabriel-attal",
+        "percent": 5
+      },
+      {
+        "candidateId": "eric-zemmour",
+        "percent": 5
+      },
+      {
+        "candidateId": "david-lisnard",
+        "percent": 4
+      },
+      {
+        "candidateId": "marine-tondelier",
+        "percent": 2
+      },
+      {
+        "candidateId": "nathalie-arthaud",
+        "percent": 1
+      },
+      {
+        "candidateId": "fabien-roussel",
+        "percent": 1
+      },
+      {
+        "candidateId": "nicolas-dupont-aignan",
+        "percent": 1
+      }
+    ]
+  }
 ]

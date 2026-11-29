@@ -76,6 +76,7 @@ public static partial class WikipediaPollParser
         var others = new Dictionary<string, string>();
         for (var i = 0; i < Math.Min(columns.Count, values.Count); i++)
         {
+            if (columns[i].Length == 0 || columns[i].StartsWith("Abs", StringComparison.OrdinalIgnoreCase)) continue; // colonne « Abstention »
             if (Percent(values[i].Value) is not { } p) continue;
             var id = names.ByFullName(columns[i]);
             if (id is not null && !p.Below) results[id] = p.Value;

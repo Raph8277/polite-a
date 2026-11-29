@@ -53,7 +53,11 @@ builder.Services.AddScoped<ReferencePublisher>();
 builder.Services.AddScoped<DailyBriefService>();
 builder.Services.AddScoped<IWatchJob, RadarJob>();
 builder.Services.AddScoped<IWatchJob, PollWatchJob>();
+builder.Services.AddScoped<IWatchJob, CandidacyWatchJob>();
+builder.Services.AddScoped<IWatchJob, CardCheckJob>();
+builder.Services.AddScoped<ProposalIntake>();
 builder.Services.AddScoped<IWatchJob, ProgramWatchJob>();
+builder.Services.AddScoped<IWatchJob, IssueFillJob>();
 builder.Services.AddScoped<IWatchJob, BriefJob>();
 builder.Services.AddHostedService<WatchScheduler>();
 
@@ -76,7 +80,7 @@ await using (var scope = app.Services.CreateAsyncScope())
     await using var pollsJson = File.OpenRead(Path.Combine(app.Environment.ContentRootPath, "Data", "polls.json"));
     await using var runoffsJson = File.OpenRead(Path.Combine(app.Environment.ContentRootPath, "Data", "runoffs.json"));
     await CandidateSeeder.SeedAsync(db, CandidateSeeder.Parse(json), CandidateSeeder.ParsePolls(pollsJson), CandidateSeeder.ParseRunoffs(runoffsJson));
-    // Puis les sondages et propositions validés dans /veille (absents des JSON).
+    // Puis les candidats, sondages et propositions validés dans /veille (absents des JSON).
     await ReferencePublisher.ApplyAcceptedAsync(db, scope.ServiceProvider.GetRequiredService<IDbContextFactory<NewsDbContext>>());
 }
 

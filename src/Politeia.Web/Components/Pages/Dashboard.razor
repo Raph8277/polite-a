@@ -1,3 +1,4 @@
+@page "/"
 @page "/tableau-de-bord"
 @using Politeia.Web.Components.Shared
 @using Politeia.Web.Models
@@ -6,12 +7,24 @@
 @inject IIssueCatalog Catalog
 @inject Politeia.Web.Services.News.INewsStore NewsStore
 
-<PageTitle>Tableau de bord – Politeïa</PageTitle>
+<PageTitle>Politeïa – Présidentielle 2027</PageTitle>
 
-<MudText Typo="Typo.h4" Class="mb-1">Tableau de bord</MudText>
-<MudText Class="mud-text-secondary mb-4">
-    L'essentiel de la présidentielle 2027 : rapports de force, seconds tours testés, attentes des électeurs et état des programmes.
-</MudText>
+<header class="home-hero">
+    <h1>La présidentielle 2027 en un coup d'œil</h1>
+    <MudText Class="mud-text-secondary">
+        Rapports de force, seconds tours testés, attentes des électeurs et propositions des candidats, toutes sourcées.
+    </MudText>
+</header>
+
+<nav class="entry-grid" aria-label="Par où commencer ?">
+    @foreach (var e in _entries)
+    {
+        <a class="entry-card" href="@e.Href">
+            <img src="@PlitoScript.ImageOf(e.Pose)" alt="" />
+            <div><b>@e.Title</b><span>@e.Hint</span></div>
+        </a>
+    }
+</nav>
 
 @if (_loaded)
 {
@@ -58,7 +71,7 @@
             <MudPaper Outlined="true" Class="pa-4 h-100 viz-card">
                 <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center">
                     <MudText Typo="Typo.h6">Intentions de vote au 1er tour</MudText>
-                    <MudLink Href="/" Typo="Typo.body2">Détail</MudLink>
+                    <MudLink Href="/candidats" Typo="Typo.body2">Détail</MudLink>
                 </MudStack>
                 <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-3">Moyenne des scénarios des sondages récents.</MudText>
                 @foreach (var r in _ranked.Where(r => r.Intention is not null))
@@ -149,6 +162,19 @@
 }
 
 @code {
+    private sealed record Entry(string Href, string Title, string Hint, PlitoPose Pose);
+
+    // Les questions que se pose un électeur, chacune menant à la page qui y répond.
+    private static readonly Entry[] _entries =
+    [
+        new("/candidats", "Qui sont les candidats ?", "Fiches, partis et sondages", PlitoPose.Debout),
+        new("/enjeux", "Que proposent-ils ?", "Les propositions, enjeu par enjeu", PlitoPose.Reflechit),
+        new("/comparer", "Comparer les programmes", "Côte à côte, sur un même sujet", PlitoPose.Pouce),
+        new("/second-tour", "Et au second tour ?", "Les duels testés par les instituts", PlitoPose.BrasCroises),
+        new("/actualites", "Quoi de neuf ?", "Le fil de la presse, en continu", PlitoPose.Court),
+        new("/memo", "Comprendre les institutions", "Qui vote les lois, qui fait quoi", PlitoPose.GardeAVous)
+    ];
+
     private bool _loaded;
     private IReadOnlyList<RankedCandidate> _ranked = [];
     private IReadOnlyList<RunoffDuel> _duels = [];

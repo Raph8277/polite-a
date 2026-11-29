@@ -27,6 +27,7 @@ public static class CandidateRanking
     {
         var results = RecentPolls(polls).SelectMany(p => p.Results).ToLookup(r => r.CandidateId);
         return candidates
+            .Where(c => c.Status != CandidacyStatus.Withdrawn)
             .Select(c =>
             {
                 var values = results[c.Id].Select(r => r.Percent).ToList();

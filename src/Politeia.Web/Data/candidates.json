@@ -6,7 +6,7 @@
         "status":  "Declared",
         "orientation":  "Center",
         "summary":  "Ancien Premier ministre, président d\u0027Horizons. Candidat déclaré depuis septembre 2024.",
-        "programUrl":  "https://www.edouardphilippe.fr/",
+        "programUrl":  "https://www.edouardphilippe.fr/programme",
         "electorate":  "Majorité présidentielle",
         "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Edouard_Philippe_3x4_crop.jpg/330px-Edouard_Philippe_3x4_crop.jpg",
         "photoCreditUrl":  "https://fr.wikipedia.org/wiki/%C3%89douard_Philippe",
@@ -130,6 +130,27 @@
                               "title":  "250 000 réservistes",
                               "description":  "Passer de 45 000 à 250 000 réservistes et de 3 000 à 50 000 places annuelles de service militaire volontaire.",
                               "sourceUrl":  "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-sure"
+                          },
+                          {
+                              "theme":  "L\u0027intelligence artificielle",
+                              "topic":  "Calcul",
+                              "title":  "Des « zones d\u0027accélération de l\u0027IA »",
+                              "description":  "Faire de la France le leader européen de la puissance de calcul et des centres de données.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/programme/intelligence-artificielle"
+                          },
+                          {
+                              "theme":  "L\u0027intelligence artificielle",
+                              "topic":  "Services publics",
+                              "title":  "Un grand plan IA pour les services publics",
+                              "description":  "Transformer les services publics grâce à l\u0027intelligence artificielle.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/programme/intelligence-artificielle"
+                          },
+                          {
+                              "theme":  "La construction européenne",
+                              "topic":  "Numérique",
+                              "title":  "Un pacte européen de puissance numérique",
+                              "description":  "Avec une priorité européenne dans l\u0027achat technologique.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/programme/intelligence-artificielle"
                           }
                       ]
     },
@@ -229,6 +250,97 @@
                               "title":  "Maîtriser toute la chaîne de l\u0027IA",
                               "description":  "Énergie, centres de données et soutien aux acteurs européens comme Mistral.",
                               "sourceUrl":  "https://attalpresident.fr/programme/intelligence-artificielle"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Justice",
+                              "title":  "Recruter 3 000 magistrats et greffiers",
+                              "description":  "Pour raccourcir les délais de jugement.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/trois-mille-magistrats-greffiers"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Violences sexuelles",
+                              "title":  "Perpétuité réelle pour les prédateurs sexuels en série",
+                              "description":  "Sans aménagement possible, pour les auteurs de viols en série et les prédateurs sexuels les plus dangereux.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/perpetuite-reelle-predateurs"
+                          },
+                          {
+                              "theme":  "Le système de santé",
+                              "topic":  "Accès aux soins",
+                              "title":  "Un assistant médical IA pour chaque Français",
+                              "description":  "En appui des médecins, sans les remplacer, pour obtenir un premier conseil et être mieux orienté.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/assistant-medical-ia"
+                          },
+                          {
+                              "theme":  "La dette et les déficits",
+                              "topic":  "Sécurité sociale",
+                              "title":  "Sécurité sociale à l\u0027équilibre en 2032",
+                              "description":  "Avant la fin du quinquennat ; l\u0027équilibre de l\u0027ensemble des comptes publics est visé en 2037.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/equilibre-securite-sociale"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  "Épargne",
+                              "title":  "La moitié de l\u0027intéressement fléchée vers l\u0027épargne retraite",
+                              "description":  "Fléchage obligatoire de 50 % de l\u0027intéressement et de la participation vers des plans d\u0027épargne retraite.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/interessement-vers-epargne-retraite"
+                          },
+                          {
+                              "theme":  "La fiscalité",
+                              "topic":  null,
+                              "title":  "Aucune hausse d\u0027impôts pendant cinq ans",
+                              "description":  "Le redressement des comptes passe par 150 milliards d\u0027euros d\u0027économies, pas par les impôts.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/aucune-hausse-impots"
+                          },
+                          {
+                              "theme":  "La fiscalité",
+                              "topic":  "Entreprises",
+                              "title":  "Une loi fixant les règles fiscales pour dix ans",
+                              "description":  "Loi de programmation économique, fiscale et énergétique votée dès 2027 ; pérennité du crédit d\u0027impôt recherche et du pacte Dutreil.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/loi-de-stabilite-fiscale"
+                          },
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "Familles",
+                              "title":  "Défiscaliser les pensions alimentaires",
+                              "description":  "Les pensions reçues pour les enfants sortent du revenu imposable du parent qui en a la charge.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/defiscaliser-pensions-alimentaires"
+                          },
+                          {
+                              "theme":  "Les inégalités sociales",
+                              "topic":  "Familles monoparentales",
+                              "title":  "Une carte « famille monoparentale »",
+                              "description":  "Sur le modèle de la carte famille nombreuse : avantages sur les transports, les loisirs, la culture, les vacances et la garde d\u0027enfants.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/carte-famille-monoparentale"
+                          },
+                          {
+                              "theme":  "Le rôle de la France dans le monde",
+                              "topic":  "Défense",
+                              "title":  "Un dôme de fer européen contre les missiles et les drones",
+                              "description":  "Construit avec une coalition de pays volontaires (Italie, Espagne, Pologne, Royaume-Uni…).",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/dome-de-fer-europeen"
+                          },
+                          {
+                              "theme":  "Le rôle de la France dans le monde",
+                              "topic":  "Défense",
+                              "title":  "Diviser par deux la dépendance militaire hors d\u0027Europe",
+                              "description":  "Par des coopérations industrielles européennes sur les équipements militaires.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/diviser-par-deux-dependance-militaire"
+                          },
+                          {
+                              "theme":  "La construction européenne",
+                              "topic":  "Défense",
+                              "title":  "Préférence européenne dans les achats de défense",
+                              "description":  "Dès le premier budget, et défendue au Conseil européen comme condition des financements communs.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/preference-europeenne-defense"
+                          },
+                          {
+                              "theme":  "La construction européenne",
+                              "topic":  "Commerce",
+                              "title":  "Refuser le traité Mercosur en l\u0027état",
+                              "description":  "Et exiger des clauses miroir systématiques dans les accords commerciaux.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/refuser-mercosur"
                           }
                       ]
     },
@@ -388,7 +500,7 @@
         "party":  "Rassemblement national",
         "status":  "Declared",
         "orientation":  "FarRight",
-        "summary":  "Candidate déclarée depuis le 7 juillet 2026. Programme 2027 non publié : positions ci-dessous issues du programme 2022 et de propositions de loi du RN.",
+        "summary":  "Députée du Pas-de-Calais, ancienne présidente du Rassemblement national. Candidate déclarée depuis le 7 juillet 2026. Elle a présenté un contre-budget en octobre 2026 (140 Md€ d\u0027économies d\u0027ici 2032, selon le RN) et une réforme des retraites le 17 novembre 2026. Les propositions ci-dessous restent celles du programme 2022, seul document officiel que nous avons pu consulter.",
         "programUrl":  "https://rassemblementnational.fr",
         "electorate":  "Rassemblement national",
         "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Marine_Le_Pen_2025_%28cropped%29.jpg/330px-Marine_Le_Pen_2025_%28cropped%29.jpg",
@@ -400,56 +512,56 @@
                               "topic":  "Énergie",
                               "title":  "TVA à 5,5 % sur l\u0027énergie",
                               "description":  "Programme 2022 : baisser la TVA de 20 % à 5,5 % sur les carburants, le fioul, le gaz et l\u0027électricité.",
-                              "sourceUrl":  "https://rassemblementnational.fr/22-mesures"
+                              "sourceUrl":  "https://mlafrance.fr/programme"
                           },
                           {
                               "theme":  "Le système de santé",
                               "topic":  null,
                               "title":  "Plan d\u0027urgence de 20 Md€ pour la santé",
                               "description":  "Programme 2022.",
-                              "sourceUrl":  "https://rassemblementnational.fr/22-mesures"
+                              "sourceUrl":  "https://mlafrance.fr/programme"
                           },
                           {
                               "theme":  "La sécurité",
                               "topic":  "Justice",
                               "title":  "Rétablir les peines planchers",
                               "description":  "Programme 2022.",
-                              "sourceUrl":  "https://rassemblementnational.fr/22-mesures"
+                              "sourceUrl":  "https://mlafrance.fr/programme"
                           },
                           {
                               "theme":  "La sécurité",
                               "topic":  "Prisons",
                               "title":  "85 000 places de prison",
                               "description":  "Programme 2022 : objectif fixé pour 2027.",
-                              "sourceUrl":  "https://rassemblementnational.fr/22-mesures"
+                              "sourceUrl":  "https://mlafrance.fr/programme"
                           },
                           {
                               "theme":  "Les retraites",
                               "topic":  null,
                               "title":  "Retraite à 60 ans pour les carrières longues",
-                              "description":  "Programme 2022 / proposition de loi de mai 2023 : 60 ans pour ceux ayant commencé avant 20 ans, puis progressivement jusqu\u0027à 62 ans ; 40 à 42 annuités.",
-                              "sourceUrl":  "https://rassemblementnational.fr/communiques/le-groupe-rassemblement-national-depose-une-proposition-de-loi-pour-empecher-la-retraite-a-64-ans"
+                              "description":  "Programme 2022 : départ à 60 ans pour ceux ayant commencé à travailler avant 20 ans, avec 40 annuités. Position actualisée le 17 novembre 2026 : de 60 à 62 ans selon l\u0027âge d\u0027entrée dans la vie active.",
+                              "sourceUrl":  "https://mlafrance.fr/programme"
                           },
                           {
                               "theme":  "Les retraites",
                               "topic":  null,
                               "title":  "Réindexer les retraites sur l\u0027inflation",
                               "description":  "Programme 2022.",
-                              "sourceUrl":  "https://rassemblementnational.fr/22-mesures"
+                              "sourceUrl":  "https://mlafrance.fr/programme"
                           },
                           {
                               "theme":  "L\u0027immigration",
                               "topic":  null,
                               "title":  "Référendum sur l\u0027immigration",
                               "description":  "Programme 2022 : arrêter l\u0027immigration incontrôlée par référendum.",
-                              "sourceUrl":  "https://rassemblementnational.fr/22-mesures"
+                              "sourceUrl":  "https://mlafrance.fr/programme"
                           },
                           {
                               "theme":  "Le rôle de la France dans le monde",
                               "topic":  "Défense",
                               "title":  "Budget de la défense à 55 Md€",
                               "description":  "Programme 2022 : objectif fixé pour 2027.",
-                              "sourceUrl":  "https://rassemblementnational.fr/22-mesures"
+                              "sourceUrl":  "https://mlafrance.fr/programme"
                           }
                       ]
     },
@@ -459,14 +571,83 @@
         "party":  "Reconquête",
         "status":  "Declared",
         "orientation":  "FarRight",
-        "summary":  "Fondateur de Reconquête. Candidat déclaré depuis le 17 septembre 2026. Programme officiel 2027 non trouvé.",
-        "programUrl":  null,
+        "summary":  "Président de Reconquête, candidat en 2022 (7,07 %). Candidat déclaré depuis le 17 septembre 2026 sur BFMTV, candidature confirmée sur TF1 le 10 novembre. Son site de campagne présente cinq priorités ; il n\u0027y figure pas encore de programme détaillé.",
+        "programUrl":  "https://www.ericzemmour.fr/priorites",
         "electorate":  null,
         "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg/330px-Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg",
         "photoCreditUrl":  "https://fr.wikipedia.org/wiki/%C3%89ric_Zemmour",
-        "verified":  false,
+        "verified":  true,
         "proposals":  [
-
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "Salaires",
+                              "title":  "10 % de hausse de revenus par la suppression de la CSG",
+                              "description":  "Pour tous les actifs.",
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          },
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "Carburants",
+                              "title":  "40 centimes de baisse de taxes sur les carburants",
+                              "description":  null,
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          },
+                          {
+                              "theme":  "Le système de santé",
+                              "topic":  "Accès aux soins",
+                              "title":  "Agir contre les déserts médicaux",
+                              "description":  "Et « rendre le pouvoir aux soignants à l\u0027hôpital ».",
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Justice",
+                              "title":  "Peines planchers et fin de l\u0027excuse de minorité",
+                              "description":  "Avec la fin des aménagements de peine et une loi anti-casseurs.",
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Prisons",
+                              "title":  "100 000 places de prison en 24 mois",
+                              "description":  "Amendes prélevées sur les salaires et les aides sociales.",
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  null,
+                              "title":  "« Immigration négative »",
+                              "description":  "Arrêter l\u0027immigration légale et illégale ; « remigrer les étrangers en situation irrégulière, délinquants et chômeurs de longue durée ».",
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  "Préférence nationale",
+                              "title":  "Réserver des aides sociales aux Français",
+                              "description":  "Aides sociales non contributives, allocations familiales et logement social.",
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  "AME",
+                              "title":  "Supprimer l\u0027Aide médicale d\u0027État",
+                              "description":  null,
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          },
+                          {
+                              "theme":  "L\u0027éducation et la formation",
+                              "topic":  "École",
+                              "title":  "Fin du collège unique",
+                              "description":  "Avec des examens exigeants à chaque cycle et un recentrage sur les savoirs fondamentaux.",
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          },
+                          {
+                              "theme":  "La fiscalité",
+                              "topic":  "Patrimoine",
+                              "title":  "Supprimer les droits de succession et l\u0027impôt sur la fortune",
+                              "description":  null,
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          }
                       ]
     },
     {
@@ -729,7 +910,7 @@
         "party":  "Parti communiste français",
         "status":  "Declared",
         "orientation":  "Left",
-        "summary":  "Secrétaire national du PCF. Candidat déclaré depuis le 6 septembre 2026. Son site de campagne ne détaille pas encore de mesures : propositions issues du programme publié sur pcf.fr (non daté, vraisemblablement celui de 2022).",
+        "summary":  "Secrétaire national du PCF, maire de Saint-Amand-les-Eaux. Candidat désigné par son parti le 6 septembre 2026, sous le slogan « Vivre ! ». Son site de campagne ne détaille pas encore de mesures : propositions issues du programme de 2022 publié sur pcf.fr, qui peuvent avoir évolué.",
         "programUrl":  "https://www.fabienroussel2027.fr/",
         "electorate":  null,
         "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Roussel_Fabien_1.jpg/330px-Roussel_Fabien_1.jpg",
@@ -740,7 +921,7 @@
                               "theme":  "Le pouvoir d\u0027achat",
                               "topic":  "SMIC",
                               "title":  "SMIC à 1 600 € net",
-                              "description":  "Soit 2 021 € bruts par mois ; égalité salariale femmes-hommes en un an.",
+                              "description":  "Programme 2022 : soit 2 021 € bruts par mois. Le candidat a avancé 1 700 € net en août 2026.",
                               "sourceUrl":  "https://www.pcf.fr/objectif_1"
                           },
                           {
@@ -768,7 +949,7 @@
                               "theme":  "La sécurité",
                               "topic":  "Police",
                               "title":  "Récépissé contre les contrôles au faciès",
-                              "description":  "Et poursuites contre les violences policières racistes.",
+                              "description":  "Document attestant qu\u0027une personne a déjà été contrôlée.",
                               "sourceUrl":  "https://www.pcf.fr/objectif_6"
                           },
                           {
@@ -802,7 +983,7 @@
                           {
                               "theme":  "La fiscalité",
                               "topic":  null,
-                              "title":  "Rétablir l\u0027ISF et tripler son rendement",
+                              "title":  "Rétablir l\u0027ISF et tripler son montant",
                               "description":  "Impôt sur les sociétés modulé selon l\u0027emploi et l\u0027environnement ; droits de succession plus progressifs.",
                               "sourceUrl":  "https://www.pcf.fr/moyen_1"
                           },
@@ -817,7 +998,7 @@
                               "theme":  "L\u0027emploi",
                               "topic":  "Services publics",
                               "title":  "500 000 recrutements dans la fonction publique",
-                              "description":  "Santé, éducation, justice, infrastructures.",
+                              "description":  "Dont hôpitaux, Ehpad, éducation, énergie, justice et police de proximité.",
                               "sourceUrl":  "https://www.pcf.fr/objectif_2"
                           },
                           {
@@ -852,7 +1033,7 @@
                               "theme":  "La construction européenne",
                               "topic":  null,
                               "title":  "Sortir de la règle des 3 % de déficit",
-                              "description":  "Renégocier les traités européens.",
+                              "description":  "Et du « carcan austéritaire » du pacte de stabilité européen.",
                               "sourceUrl":  "https://www.pcf.fr/moyen_3"
                           }
                       ]
@@ -1326,6 +1507,318 @@
         "electorate":  null,
         "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Natacha_Polony_Cannes_2015.jpg/330px-Natacha_Polony_Cannes_2015.jpg",
         "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Natacha_Polony",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "david-lisnard",
+        "name":  "David Lisnard",
+        "party":  "Nouvelle Énergie",
+        "status":  "Declared",
+        "orientation":  "Right",
+        "summary":  "Maire de Cannes, président de l\u0027Association des maires de France (réélu le 25 novembre 2026), fondateur de Nouvelle Énergie. Candidat déclaré depuis le 31 mars 2026, date de son départ des Républicains ; il reste favorable à une primaire de la droite.",
+        "programUrl":  "https://www.unenouvelleenergie.fr/notre-programme/",
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/David_Lisnard_en_2026.jpg/330px-David_Lisnard_en_2026.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/David_Lisnard",
+        "verified":  true,
+        "proposals":  [
+                          {
+                              "theme":  "L\u0027éducation et la formation",
+                              "topic":  "École",
+                              "title":  "Supprimer la carte scolaire et créer un chèque-éducation",
+                              "description":  "Libre choix de l\u0027école, garanti par la transparence des résultats et l\u0027instauration progressive d\u0027un chèque-éducation.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/education/"
+                          },
+                          {
+                              "theme":  "L\u0027éducation et la formation",
+                              "topic":  "Enseignants",
+                              "title":  "+20 % de rémunération des enseignants en cinq ans",
+                              "description":  "Conditionnée à une réorganisation : autonomie accrue, présence renforcée dans l\u0027établissement, formation continue obligatoire.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/education/"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  null,
+                              "title":  "Diviser par huit la délivrance de titres de séjour",
+                              "description":  "Avec des quotas de main-d\u0027œuvre qualifiée et un regroupement familial conditionné à des ressources et à des tests d\u0027intégration.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  "AME",
+                              "title":  "Remplacer l\u0027Aide médicale d\u0027État par une aide d\u0027urgence",
+                              "description":  "Économie annoncée de 700 millions d\u0027euros.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+                          },
+                          {
+                              "theme":  "Le système de santé",
+                              "topic":  "Formation",
+                              "title":  "Doubler le nombre d\u0027étudiants en médecine d\u0027ici 2030",
+                              "description":  "Et supprimer Parcoursup, simplifier la LAS/PASS, autoriser l\u0027exercice sous supervision dès la 5e année.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/sante/"
+                          },
+                          {
+                              "theme":  "Le système de santé",
+                              "topic":  "Organisation",
+                              "title":  "Supprimer les agences régionales de santé",
+                              "description":  "Transférer leurs responsabilités aux préfets et aux élus ; les maires retrouvent la présidence des conseils d\u0027administration des hôpitaux.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/sante/"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Justice",
+                              "title":  "Peines planchers pour les récidivistes, fin des réductions de peine automatiques",
+                              "description":  "Et une sanction systématique, même courte, dès la première infraction.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Mineurs",
+                              "title":  "Majorité pénale abaissée à 16 ans",
+                              "description":  "Inversion de l\u0027excuse de minorité dès 13 ans et internats disciplinaires fermés.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  null,
+                              "title":  "Âge légal de la retraite à 65 ans",
+                              "description":  "Préalable à une réforme combinant répartition et capitalisation.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  "Capitalisation",
+                              "title":  "Socle par répartition et minimum vieillesse à 1 000 € par mois",
+                              "description":  "Les autres régimes évoluent vers la capitalisation, à partir des cotisations obligatoires.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Contrat de travail",
+                              "title":  "Contrat de travail unique pour les nouveaux emplois",
+                              "description":  "Fusion du CDI et du CDD, avec des indemnités de licenciement progressives.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Insertion",
+                              "title":  "Charges patronales négatives pour embaucher des allocataires du RSA",
+                              "description":  "Pour les personnes au RSA depuis plus de deux ans.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+                          },
+                          {
+                              "theme":  "La fiscalité",
+                              "topic":  "Entreprises",
+                              "title":  "Supprimer la C3S et la CVAE",
+                              "description":  "Poursuivre la baisse des impôts de production et réformer les droits de succession sur les entreprises.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+                          },
+                          {
+                              "theme":  "La dette et les déficits",
+                              "topic":  null,
+                              "title":  "Une « règle d\u0027or » de limitation des déficits publics",
+                              "description":  "Inscrite dans les institutions, avec un plan de lutte contre les gaspillages et doublons pendant cinq ans.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/"
+                          },
+                          {
+                              "theme":  "La construction européenne",
+                              "topic":  null,
+                              "title":  "Négocier un traité de démocratisation de l\u0027Europe",
+                              "description":  "Et permettre un référendum quand des règles supranationales bloquent l\u0027exercice de la souveraineté.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/"
+                          }
+                      ]
+    },
+    {
+        "id":  "bernard-cazeneuve",
+        "name":  "Bernard Cazeneuve",
+        "party":  "La Convention",
+        "status":  "Declared",
+        "orientation":  "Left",
+        "summary":  "Ancien Premier ministre (2016-2017). Candidat déclaré depuis le 16 juillet 2026, sans passer par la primaire socialiste, sous le slogan « Tenir la promesse de la France ».",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg/330px-Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Bernard_Cazeneuve",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "karim-bouamrane",
+        "name":  "Karim Bouamrane",
+        "party":  "Parti socialiste",
+        "status":  "Declared",
+        "orientation":  "Left",
+        "summary":  "Maire de Saint-Ouen-sur-Seine, vice-président du conseil départemental de la Seine-Saint-Denis. Candidat déclaré depuis le 9 juin 2026, sous le slogan « La France humaine et forte ».",
+        "programUrl":  null,
+        "electorate":  "Parti socialiste",
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Karim_Bouamrane_en_2026_%28cropped%29.jpg/330px-Karim_Bouamrane_en_2026_%28cropped%29.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Karim_Bouamrane",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "delphine-batho",
+        "name":  "Delphine Batho",
+        "party":  "Génération écologie",
+        "status":  "Declared",
+        "orientation":  "Left",
+        "summary":  "Présidente de Génération écologie, députée des Deux-Sèvres, ancienne ministre de l\u0027Écologie. Candidate déclarée depuis le 25 novembre 2025, sous le slogan « L\u0027espérance ».",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Delphine_Batho_%28cropped-2%29.png/330px-Delphine_Batho_%28cropped-2%29.png",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Delphine_Batho",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "selma-labib",
+        "name":  "Selma Labib",
+        "party":  "NPA – Révolutionnaires",
+        "status":  "Declared",
+        "orientation":  "FarLeft",
+        "summary":  "Porte-parole du NPA – Révolutionnaires. Candidature annoncée par son parti le 17 juin 2026.",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  null,
+        "photoCreditUrl":  null,
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "florian-philippot",
+        "name":  "Florian Philippot",
+        "party":  "Les Patriotes",
+        "status":  "Declared",
+        "orientation":  "FarRight",
+        "summary":  "Président des Patriotes, ancien vice-président du Front national. Candidat déclaré depuis le 9 mai 2026 ; il se dit prêt à se retirer au profit d\u0027une candidature souverainiste « plus rassembleuse ».",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/2022-04-16_16-49-26_MAM-Paris_02.jpg/330px-2022-04-16_16-49-26_MAM-Paris_02.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Florian_Philippot",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "teddy-riner",
+        "name":  "Teddy Riner",
+        "party":  "Sans étiquette",
+        "status":  "Declared",
+        "orientation":  "Other",
+        "summary":  "Judoka, champion olympique et du monde. Candidat déclaré depuis le 9 novembre 2026, « ni à droite, ni à gauche », sous le slogan « La France qu\u0027on veut ». Programme non publié au 29 novembre 2026 : seules des orientations ont été données dans la presse.",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Teddy_Riner_Cannes_2016.jpg/330px-Teddy_Riner_Cannes_2016.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Teddy_Riner",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "francois-ruffin",
+        "name":  "François Ruffin",
+        "party":  "Debout !",
+        "status":  "Withdrawn",
+        "orientation":  "Left",
+        "summary":  "Député de la Somme, président de Debout !. Candidat déclaré le 1er avril 2025, il a retiré sa candidature le 21 novembre 2026, faute de « grande primaire » de toute la gauche.",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Fran%C3%A7ois_Ruffin_%28cropped%29.jpg/330px-Fran%C3%A7ois_Ruffin_%28cropped%29.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Ruffin",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "francois-asselineau",
+        "name":  "François Asselineau",
+        "party":  "Union populaire républicaine",
+        "status":  "Declared",
+        "orientation":  "Other",
+        "summary":  "Président de l\u0027Union populaire républicaine, candidat en 2017 (0,92 %). Candidat déclaré depuis le 31 août 2023, sous le slogan « La France retrouvée ».",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Fran%C3%A7ois_ASSELINEAU.jpg/330px-Fran%C3%A7ois_ASSELINEAU.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Asselineau",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "olivier-becht",
+        "name":  "Olivier Becht",
+        "party":  "Renaissance / Agir",
+        "status":  "Declared",
+        "orientation":  "Center",
+        "summary":  "Député du Haut-Rhin, ancien ministre délégué au Commerce extérieur. Candidat déclaré depuis le 24 septembre 2026, sous le slogan « Le projet France ».",
+        "programUrl":  null,
+        "electorate":  "Majorité présidentielle",
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Olivier_Becht_2023_%28cropped%29.jpg/330px-Olivier_Becht_2023_%28cropped%29.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Olivier_Becht",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "gilles-platret",
+        "name":  "Gilles Platret",
+        "party":  "Divers droite",
+        "status":  "Declared",
+        "orientation":  "Right",
+        "summary":  "Maire de Chalon-sur-Saône, ancien vice-président des Républicains. Candidat déclaré depuis le 8 octobre 2026, sous le slogan « Parlons de la France ! ».",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  null,
+        "photoCreditUrl":  null,
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "anasse-kazib",
+        "name":  "Anasse Kazib",
+        "party":  "Révolution permanente",
+        "status":  "Declared",
+        "orientation":  "FarLeft",
+        "summary":  "Cheminot, porte-parole de Révolution permanente. Candidat déclaré depuis le 1er juin 2026, sous le slogan « Faire entendre la voix de notre classe ».",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Anasse_Kazib%2C_d%C3%A9cembre_2021.jpg/330px-Anasse_Kazib%2C_d%C3%A9cembre_2021.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Anasse_Kazib",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "mira-markovic",
+        "name":  "Mira Markovic",
+        "party":  "Parti animaliste",
+        "status":  "Declared",
+        "orientation":  "Other",
+        "summary":  "Cofondatrice du Parti animaliste. Candidate déclarée depuis le 2 octobre 2026, sous le slogan « Les animaux ont leur candidate ».",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  null,
+        "photoCreditUrl":  null,
         "verified":  false,
         "proposals":  [
 
