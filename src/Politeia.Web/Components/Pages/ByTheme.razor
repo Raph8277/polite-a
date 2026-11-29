@@ -1,0 +1,237 @@
+﻿@page "/enjeux"
+@page "/par-theme"
+@using Politeia.Web.Components.Shared
+@using Politeia.Web.Models
+@using Politeia.Web.Services
+@inject ICandidateRepository Repo
+@inject IIssueCatalog Catalog
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+<PageTitle>@(_issue.Name) – Enjeux – Politeïa</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-1">Les enjeux de la présidentielle</MudText>
+<MudText Class="mud-text-secondary mb-1">
+    Enjeux classés selon ce qui comptera le plus pour les électeurs au premier tour, et ce que chaque candidat propose.
+</MudText>
+<MudText Typo="Typo.caption" Class="mud-text-secondary mb-4 d-block">
+    @Survey.Pollster, @Survey.FieldworkStart.ToString("dd")–@Survey.FieldworkEnd.ToString("dd/MM/yyyy"),
+    @Survey.SampleSize.ToString("N0") inscrits, plusieurs réponses possibles ·
+    <MudLink Href="@Survey.SourceUrl" Target="_blank" rel="noopener" Typo="Typo.caption" aria-label="Source de l'enquête (nouvel onglet)">
+        Source <MudIcon Icon="@Icons.Material.Filled.OpenInNew" Style="font-size:14px; vertical-align:middle" />
+    </MudLink>
+</MudText>
+
+<MudText Typo="Typo.h6" Class="mb-1">Couverture des programmes</MudText>
+<MudText Typo="Typo.caption" Class="mud-text-secondary mb-1 d-block">
+    Nombre de propositions sourcées par enjeu. Enjeux du plus au moins cité par les électeurs ; cliquez sur un enjeu pour voir le détail.
+</MudText>
+<RankingNote />
+<div class="coverage-scroll mb-6">
+    <table class="coverage">
+        <caption class="visually-hidden">
+            Nombre de propositions de chaque candidat par enjeu, enjeux triés par importance pour les électeurs,
+            candidats par intention de vote.
+        </caption>
+        <thead>
+            <tr>
+                <th scope="col" class="coverage-issue">Enjeu <span class="coverage-pct">(% des électeurs)</span></th>
+                @foreach (var r in _ranked)
+                {
+                    var c = r.Candidate;
+                    <th scope="col" class="coverage-candidate">
+                        <a href="@($"/candidat/{c.Id}")" class="coverage-candidate-link" title="@c.Name">
+                            <CandidateAvatar Candidate="c" Size="Size.Small" />
+                            <span class="coverage-lastname">@LastName(c)@(c.Verified ? "" : "*")</span>
+                            <span class="coverage-pct">@IntentionBadge.Format(r.Intention)</span>
+                        </a>
+                    </th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var issue in Survey.Issues)
+            {
+                var selected = issue.Name == _issue.Name;
+                <tr class="@(selected ? "selected-row" : "")">
+                    <th scope="row" class="coverage-issue">
+                        <button type="button" class="coverage-btn" aria-pressed="@(selected ? "true" : "false")"
+                                @onclick="() => SelectAsync(issue.Name)">
+                            <span>@issue.Name</span>
+                            <span class="coverage-pct">@issue.Total %</span>
+                        </button>
+                    </th>
+                    @foreach (var r in _ranked)
+                    {
+                        var n = r.Candidate.Proposals.Count(p => p.Theme == issue.Name);
+                        <td class="@(n > 0 ? "covered" : "")" title="@($"{r.Candidate.Name} · {issue.Name} : {n} proposition(s)")">
+                            @if (n > 0)
+                            {
+                                @n
+                            }
+                            else
+                            {
+                                <span aria-hidden="true">·</span><span class="visually-hidden">aucune proposition</span>
+                            }
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<MudPaper Outlined="true" Class="pa-3 mb-6 coverage-legend">
+    <MudText Typo="Typo.subtitle2" Class="mb-1">Comment lire ce tableau</MudText>
+    <ul>
+        <li><b>Chiffre dans une case</b> : nombre de propositions sourcées du candidat sur cet enjeu (case colorée dès qu'il y en a au moins une).</li>
+        <li><b>« · »</b> : aucune proposition recensée pour l'instant. Cela ne veut pas dire que le candidat n'a pas de position, seulement qu'elle n'a pas encore été trouvée dans une source officielle.</li>
+        <li><b>% à côté d'un enjeu</b> : part des électeurs qui le citent parmi les enjeux qui compteront le plus pour leur vote (@Survey.Pollster, @Survey.FieldworkEnd.ToString("MMMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("fr-FR"))). Plusieurs réponses étant possibles, le total dépasse 100 %.</li>
+        <li><b>% sous un candidat</b> : intention de vote moyenne au premier tour dans les sondages récents ; « non testé » si aucun sondage récent ne l'a inclus.</li>
+        <li><b>*</b> après un nom : fiche non vérifiée (sources partielles, anciennes ou non officielles ; voir la fiche du candidat).</li>
+        <li><b>Ligne encadrée</b> : enjeu sélectionné, détaillé plus bas.</li>
+    </ul>
+    <MudText Typo="Typo.caption" Class="mud-text-secondary d-block">
+        Le nombre de propositions mesure l'avancement de notre recensement, pas la qualité ni l'ambition d'un programme.
+    </MudText>
+</MudPaper>
+
+<div id="enjeu-detail" class="scroll-target">
+    <MudSelect T="string" Value="@_issue.Name" ValueChanged="SelectAsync" Label="Enjeu"
+               Variant="Variant.Outlined" Margin="Margin.Dense" Class="mb-4" Style="max-width:520px">
+        @foreach (var issue in Survey.Issues)
+        {
+            <MudSelectItem T="string" Value="@issue.Name">@issue.Name · @issue.Total %</MudSelectItem>
+        }
+    </MudSelect>
+
+    <MudPaper Outlined="true" Class="pa-4 mb-4">
+        <MudText Typo="Typo.h5">@_issue.Name</MudText>
+        <MudText Class="mud-text-secondary mb-3">
+            Compte parmi les enjeux décisifs pour <b>@_issue.Total %</b> des électeurs (rang @(Survey.Issues.IndexOf(_issue) + 1) sur @Survey.Issues.Count).
+        </MudText>
+        @foreach (var (group, pct) in GroupsByPercent)
+        {
+            <div class="group-bar">
+                <span class="group-label">
+                    Proches de : @group
+                    @if (Survey.LowSampleGroups.Contains(group))
+                    {
+                        <span title="Effectif faible : résultat à interpréter avec précaution">*</span>
+                    }
+                </span>
+                <MudProgressLinear Value="pct" Color="@(pct > _issue.Total ? Color.Primary : Color.Default)" Size="Size.Large"
+                                   Class="group-progress" aria-label="@($"{group} : {pct} %")" />
+                <span class="group-pct">@pct %</span>
+            </div>
+        }
+        <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-2">
+            Barre en couleur : au-dessus de l'ensemble des électeurs (@_issue.Total %).
+            @if (Survey.LowSampleGroups.Count > 0)
+            {
+                @(" * Effectif faible : résultat à interpréter avec précaution.")
+            }
+        </MudText>
+    </MudPaper>
+
+    <MudStack Row="true" AlignItems="AlignItems.Center" Wrap="Wrap.Wrap" Spacing="2" Class="mb-2">
+        <MudText Typo="Typo.body2">Trier les candidats par :</MudText>
+        <MudToggleGroup T="CardSort" @bind-Value="_sort" Size="Size.Small" Outlined="true" Delimiters="true" CheckMark="false">
+            <MudToggleItem Value="CardSort.Electorate" Text="Importance pour leur électorat" />
+            <MudToggleItem Value="CardSort.Intention" Text="Intentions de vote" />
+        </MudToggleGroup>
+    </MudStack>
+    <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-3">
+        @(_sort == CardSort.Electorate
+            ? "Part des proches du parti du candidat citant cet enjeu, du plus au moins élevé ; candidats sans électorat mesuré dans l'enquête en fin de liste. À égalité : intentions de vote."
+            : "Intentions de vote moyennes dans les sondages récents, puis candidats non testés par ordre alphabétique.")
+    </MudText>
+
+    <MudGrid>
+        @foreach (var (r, items, electoratePct) in Rows)
+        {
+            var c = r.Candidate;
+            <MudItem xs="12" md="6" lg="4">
+                <MudPaper Outlined="true" Class="pa-3 h-100">
+                    <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2" Class="mb-2">
+                        <CandidateAvatar Candidate="c" />
+                        <div class="flex-grow-1">
+                            <MudLink Href="@($"/candidat/{c.Id}")" Typo="Typo.subtitle1">@c.Name</MudLink>
+                            <MudText Typo="Typo.caption" Class="mud-text-secondary">@c.Party</MudText>
+                        </div>
+                        <IntentionBadge Ranked="r" />
+                    </MudStack>
+                    <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-1">
+                        @if (electoratePct is { } ep)
+                        {
+                            <span>Enjeu cité par <b>@ep %</b> des proches de « @c.Electorate »</span>
+                        }
+                        else
+                        {
+                            <span>Électorat non mesuré dans l'enquête</span>
+                        }
+                    </MudText>
+                    <UnverifiedChip Candidate="c" />
+                    @if (items.Count == 0)
+                    {
+                        <MudText Typo="Typo.body2" Class="mud-text-secondary"><i>Pas de position sourcée sur cet enjeu.</i></MudText>
+                    }
+                    @foreach (var p in items)
+                    {
+                        <div class="mb-2"><ProposalItem Proposal="p" /></div>
+                    }
+                </MudPaper>
+            </MudItem>
+        }
+    </MudGrid>
+</div>
+
+@code {
+    /// <summary>Enjeu choisi, conservé dans l'URL pour le partage et le bouton Retour.</summary>
+    [SupplyParameterFromQuery(Name = "enjeu")] public string? EnjeuQuery { get; set; }
+
+    private IReadOnlyList<RankedCandidate> _ranked = [];
+    private Issue _issue = default!;
+
+    private IssueSurvey Survey => Catalog.Survey;
+
+    protected override async Task OnInitializedAsync() => _ranked = await Repo.GetRankedAsync();
+
+    protected override void OnParametersSet() =>
+        _issue = Survey.Issues.FirstOrDefault(i => i.Name == EnjeuQuery) ?? Survey.Issues[0];
+
+    private async Task SelectAsync(string? name)
+    {
+        if (name is null || name == _issue.Name) return;
+        Nav.NavigateTo(Nav.GetUriWithQueryParameter("enjeu", name), replace: true);
+        await JS.InvokeVoidAsync("politeia.scrollToId", "enjeu-detail");
+    }
+
+    // Électorats du plus au moins concerné par l'enjeu choisi (ordre de l'enquête en cas d'égalité).
+    private IEnumerable<(string Group, int Percent)> GroupsByPercent => Survey.Groups.Skip(1)
+        .Select(g => (g, Survey.PercentFor(_issue, g) ?? 0))
+        .OrderByDescending(x => x.Item2);
+
+    // « Marine Le Pen » → « Le Pen » : les noms sont saisis sous la forme « Prénom Nom ».
+    private static string LastName(Candidate c)
+    {
+        var i = c.Name.IndexOf(' ');
+        return i < 0 ? c.Name : c.Name[(i + 1)..];
+    }
+
+    private enum CardSort { Electorate, Intention }
+
+    private CardSort _sort = CardSort.Electorate;
+
+    // _ranked est déjà trié par intention de vote : le tri stable le conserve pour départager.
+    private IEnumerable<(RankedCandidate Ranked, List<Proposal> Items, int? ElectoratePercent)> Rows
+    {
+        get
+        {
+            var rows = _ranked.Select(r => (
+                r,
+                r.Candidate.Proposals.Where(p => p.Theme == _issue.Name).ToList(),
+                r.Candidate.Electorate is { } g ? Survey.PercentFor(_issue, g) : null));
+            return _sort == CardSort.Electorate ? rows.OrderByDescending(x => x.Item3 ?? -1) : rows;
+        }
+    }
+}

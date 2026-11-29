@@ -1,0 +1,217 @@
+@page "/actualites"
+@implements IDisposable
+@using Politeia.Web.Components.Shared
+@using Politeia.Web.Models
+@using Politeia.Web.Services
+@using Politeia.Web.Services.News
+@inject INewsStore Store
+@inject NewsStatus Status
+@inject ICandidateRepository Repo
+@inject NavigationManager Nav
+@inject Microsoft.Extensions.Options.IOptions<NewsOptions> Options
+
+
+<PageTitle>Actualités – Politeïa</PageTitle>
+
+<section class="news-hero">
+    <span class="news-hero-icon" aria-hidden="true"><MudIcon Icon="@Icons.Material.Filled.Newspaper" /></span>
+    <div class="news-hero-text">
+        <span class="news-live @(Status.IsRunning ? "busy" : "")"><span class="news-live-dot"></span>@(Status.IsRunning ? "Mise à jour…" : "En direct")</span>
+        <h1>Fil d'actualité de la campagne</h1>
+        <p>Les derniers articles de presse sur la présidentielle et les candidats, mis à jour automatiquement.</p>
+        <MudStack Row="true" AlignItems="AlignItems.Center" Wrap="Wrap.Wrap" Spacing="2">
+            <MudButton Size="Size.Small" Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Refresh"
+                       Disabled="Status.IsRunning" OnClick="Refresh">Actualiser</MudButton>
+            <span class="news-hero-status">
+                @if (Status.IsRunning)
+                {
+                    <span>Mise à jour en cours…</span>
+                }
+                else if (Status.LastRunUtc is { } last)
+                {
+                    <span>Mis à jour @ParisTime.Ago(last)</span>
+                    @if (Status.NextRunUtc is { } next)
+                    {
+                        <span> · prochaine vers @ParisTime.ToParis(next).ToString("HH:mm")</span>
+                    }
+                }
+                else
+                {
+                    <span>Première mise à jour en attente…</span>
+                }
+                @if (FailingFeeds.Count > 0)
+                {
+                    <span title="@string.Join("\n", FailingFeeds.Select(f => $"{f.Name} : {f.LastError}"))"> · @FailingFeeds.Count source(s) indisponible(s)</span>
+                }
+            </span>
+        </MudStack>
+    </div>
+    <div class="news-stats">
+        <div class="news-stat" style="--delay:0ms"><b>@TodayCount</b><span>article@(TodayCount > 1 ? "s" : "") aujourd'hui</span></div>
+        <div class="news-stat" style="--delay:80ms"><b>@_sources.Count</b><span>média@(_sources.Count > 1 ? "s" : "") suivi@(_sources.Count > 1 ? "s" : "")</span></div>
+        <div class="news-stat" style="--delay:160ms"><b>@_cited</b><span>candidat@(_cited > 1 ? "s" : "") dans l'actu</span></div>
+    </div>
+</section>
+
+@if (_pendingNew > 0)
+{
+    <MudAlert Severity="Severity.Info" Dense="true" Class="mb-3 news-pending" ContentAlignment="HorizontalAlignment.Left">
+        @($"{_pendingNew} nouvel(s) article(s).")
+        <MudButton Size="Size.Small" Variant="Variant.Text" Color="Color.Primary" OnClick="ShowNew">Afficher</MudButton>
+    </MudAlert>
+}
+
+<DailyBriefCard Class="mb-4" />
+
+@if (Buzz.Count > 0)
+{
+    <section class="news-buzz" aria-labelledby="buzz-title">
+        <h2 id="buzz-title" class="news-section-title"><MudIcon Icon="@Icons.Material.Filled.LocalFireDepartment" Size="Size.Small" /> Ils font l'actu</h2>
+        <div class="news-buzz-row">
+            @foreach (var (c, count) in Buzz)
+            {
+                var selected = c.Id == _candidateId;
+                <button type="button" class="@($"news-buzz-item{(selected ? " selected" : "")}")" aria-pressed="@(selected ? "true" : "false")"
+                        title="@(selected ? "Retirer le filtre" : $"Voir les articles citant {c.Name}")"
+                        @onclick="() => OnCandidateChanged(selected ? null : c.Id)">
+                    <CandidateAvatar Candidate="c" Size="Size.Large" />
+                    <span class="news-buzz-name">@c.Name</span>
+                    <span class="news-buzz-count">@count</span>
+                </button>
+            }
+        </div>
+    </section>
+}
+
+<div class="news-filters">
+    <div class="news-media-chips" role="group" aria-label="Filtrer par média">
+        <button type="button" class="@($"news-media{(_source is null ? " selected" : "")}")" aria-pressed="@(_source is null ? "true" : "false")"
+                @onclick="() => OnSourceChanged(null)">Tous les médias</button>
+        @foreach (var s in _sources)
+        {
+            var src = s;
+            <button type="button" class="@($"news-media{(_source == src ? " selected" : "")}")" style="--src:@NewsCards.ColorOf(src)"
+                    aria-pressed="@(_source == src ? "true" : "false")" @onclick="() => OnSourceChanged(_source == src ? null : src)">
+                <span class="news-media-dot"></span>@src
+            </button>
+        }
+    </div>
+    <MudGrid Spacing="2">
+        <MudItem xs="12" md="5">
+            <MudSelect T="string" Value="_candidateId" ValueChanged="OnCandidateChanged" Label="Candidat" Clearable="true"
+                       Variant="Variant.Outlined" Margin="Margin.Dense">
+                @foreach (var r in _ranked)
+                {
+                    <MudSelectItem T="string" Value="@r.Candidate.Id">@r.Candidate.Name</MudSelectItem>
+                }
+            </MudSelect>
+        </MudItem>
+        <MudItem xs="12" md="7">
+            <MudTextField T="string" Value="_search" ValueChanged="OnSearchChanged" DebounceInterval="400" Immediate="true"
+                          Placeholder="Rechercher dans les titres" Clearable="true"
+                          Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search"
+                          Variant="Variant.Outlined" Margin="Margin.Dense" />
+        </MudItem>
+    </MudGrid>
+</div>
+
+<NewsCards Items="_items" Candidates="_byId" Featured="@(_source is null && _candidateId is null && string.IsNullOrEmpty(_search))"
+           EmptyText="@(Status.LastRunUtc is null ? "Le fil se remplit à la première mise à jour…" : "Aucun article ne correspond à ces critères.")" />
+@if (_items.Count >= _take)
+{
+    <div class="d-flex justify-center mt-4">
+        <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.ExpandMore" OnClick="LoadMore">Voir plus d'articles</MudButton>
+    </div>
+}
+
+
+<MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-3">
+    Titres et extraits issus des flux RSS publics des médias ; chaque lien mène à l'article original chez son éditeur.
+    Articles rattachés automatiquement aux candidats cités (le rattachement peut être imparfait).
+    Mise à jour toutes les @Options.Value.IntervalMinutes minutes, conservation @Options.Value.RetentionDays jours.
+</MudText>
+
+@code {
+    [SupplyParameterFromQuery(Name = "candidat")] public string? CandidateQuery { get; set; }
+
+    private IReadOnlyList<NewsItem> _items = [];
+    private IReadOnlyList<RankedCandidate> _ranked = [];
+    private IReadOnlyDictionary<string, Candidate> _byId = new Dictionary<string, Candidate>();
+    private IReadOnlyList<NewsItem> _recent = [];
+    private IReadOnlyList<string> _sources = [];
+    private string? _candidateId, _source, _search;
+    private int _take = 50;
+    private int _pendingNew, _cited;
+
+    private const int RecentWindow = 200;
+
+    private int TodayCount => _recent.Count(i => ParisTime.ToParis(i.PublishedUtc).Date == ParisTime.Now.Date);
+
+    /// <summary>Les candidats les plus cités dans le fil récent (six au plus).</summary>
+    private List<(Candidate Candidate, int Count)> Buzz = [];
+
+    private List<(Candidate Candidate, int Count)> ComputeBuzz() => _recent.SelectMany(i => i.CandidateIds).Where(_byId.ContainsKey)
+        .GroupBy(id => id).OrderByDescending(g => g.Count()).ThenBy(g => _byId[g.Key].Name).Take(6)
+        .Select(g => (_byId[g.Key], g.Count())).ToList();
+
+    private List<FeedRunStatus> FailingFeeds => Status.Feeds.Values.Where(f => f.LastError is not null).OrderBy(f => f.Name).ToList();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _ranked = await Repo.GetRankedAsync();
+        _byId = _ranked.ToDictionary(r => r.Candidate.Id, r => r.Candidate);
+        Status.Updated += OnUpdated;
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _candidateId = CandidateQuery is not null && _byId.ContainsKey(CandidateQuery) ? CandidateQuery : null;
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        _items = await Store.GetLatestAsync(_take, _candidateId, _source, _search);
+        _sources = await Store.GetSourcesAsync();
+        // Fil récent sans filtre : pour les compteurs et « Ils font l'actu », qui ne doivent pas bouger quand on filtre.
+        _recent = await Store.GetLatestAsync(RecentWindow);
+        Buzz = ComputeBuzz();
+        _cited = _recent.SelectMany(i => i.CandidateIds).Where(_byId.ContainsKey).Distinct().Count();
+        _pendingNew = 0;
+    }
+
+    // Appelé depuis le service d'arrière-plan : on repasse sur le contexte de rendu de ce circuit.
+    // On n'insère pas les articles d'office (la liste ne « saute » pas) : on propose de les afficher.
+    private void OnUpdated(int newCount) => _ = InvokeAsync(() =>
+    {
+        _pendingNew += newCount;
+        StateHasChanged();
+    });
+
+    private async Task ShowNew() => await LoadAsync();
+
+    private void Refresh() => Status.RequestRefresh();
+
+    private void OnCandidateChanged(string? id) =>
+        Nav.NavigateTo(Nav.GetUriWithQueryParameter("candidat", id), replace: true);
+
+    private async Task OnSourceChanged(string? source)
+    {
+        _source = source;
+        await LoadAsync();
+    }
+
+    private async Task OnSearchChanged(string? search)
+    {
+        _search = search;
+        await LoadAsync();
+    }
+
+    private async Task LoadMore()
+    {
+        _take += 50;
+        await LoadAsync();
+    }
+
+    public void Dispose() => Status.Updated -= OnUpdated;
+}

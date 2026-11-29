@@ -1,0 +1,171 @@
+@using System.Globalization
+@using Politeia.Web.Services
+
+@* La Ve République en frise : présidents, Premiers ministres, cohabitations et événements, à faire défiler et à explorer. *@
+<section class="vet" aria-labelledby="vet-title">
+    <div class="ddhc-head">
+        <div>
+            <h2 id="vet-title" class="guide-section-title ma-0">De 1959 à aujourd'hui</h2>
+            <MudText Typo="Typo.body2" Class="mud-text-secondary">Faites défiler la frise et cliquez sur un nom ou un événement pour en savoir plus.</MudText>
+        </div>
+        <div class="vet-filters" role="group" aria-label="Événements affichés">
+            @foreach (var (kind, icon, color) in FifthRepublic.Kinds)
+            {
+                var k = kind;
+                var on = !_hidden.Contains(k);
+                <button type="button" class="@($"vet-filter{(on ? " on" : "")}")" style="--kind:@color" aria-pressed="@(on ? "true" : "false")" @onclick="() => Toggle(k)">
+                    <MudIcon Icon="@icon" Size="Size.Small" /> @k
+                </button>
+            }
+        </div>
+    </div>
+
+    <div class="vet-scroll" tabindex="0" aria-label="Frise chronologique, à faire défiler horizontalement">
+        <div class="vet-canvas">
+            <div class="vet-overlay" aria-hidden="true">
+                @foreach (var c in FifthRepublic.Cohabitations)
+                {
+                    <span class="vet-cohab" style="@Span(c)" title="@($"Cohabitation {c.Name}")"></span>
+                }
+            </div>
+
+            <div class="vet-axis" aria-hidden="true">
+                @for (var y = 1960; y <= 2025; y += 5)
+                {
+                    <span style="left:@Pct(FifthRepublic.Position(new DateOnly(y, 1, 1)))%">@y</span>
+                }
+            </div>
+
+            <div class="vet-row-label">Présidents</div>
+            <div class="vet-row vet-presidents">
+                @for (var i = 0; i < FifthRepublic.Presidents.Count; i++)
+                {
+                    var t = FifthRepublic.Presidents[i];
+                    var key = $"p{i}";
+                    <button type="button" class="@($"vet-block{(_selected == key ? " selected" : "")}{(t.Note?.StartsWith("Intérim") == true || t.Note == "Second intérim" ? " interim" : "")}")"
+                            style="@($"{Span(t)}; --hue:{PresidentHue(i)}; --delay:{i * 60}ms")" title="@($"{t.Name} ({FifthRepublic.Period(t)})")"
+                            @onclick="() => Select(key)">
+                        <span>@Short(t)</span>
+                    </button>
+                }
+            </div>
+
+            <div class="vet-row-label">Premiers ministres</div>
+            <div class="vet-row vet-pms">
+                @for (var i = 0; i < FifthRepublic.PrimeMinisters.Count; i++)
+                {
+                    var t = FifthRepublic.PrimeMinisters[i];
+                    var key = $"m{i}";
+                    <button type="button" class="@($"vet-block{(_selected == key ? " selected" : "")}")"
+                            style="@($"{Span(t)}; --hue:{(i % 2 == 0 ? 205 : 190)}; --delay:{300 + i * 25}ms")" title="@($"{t.Name} ({FifthRepublic.Period(t)})")"
+                            @onclick="() => Select(key)">
+                        <span>@Short(t)</span>
+                    </button>
+                }
+            </div>
+
+            <div class="vet-row-label">Événements</div>
+            <div class="vet-row vet-events">
+                @for (var i = 0; i < FifthRepublic.Events.Count; i++)
+                {
+                    var e = FifthRepublic.Events[i];
+                    if (_hidden.Contains(e.Kind)) continue;
+                    var key = $"e{i}";
+                    var kind = FifthRepublic.Kinds.First(k => k.Kind == e.Kind);
+                    <button type="button" class="@($"vet-event{(_selected == key ? " selected" : "")}")"
+                            style="@($"left:{Pct(FifthRepublic.Position(e.Date))}%; --kind:{kind.Color}; --lane:{Lane(i)}; --delay:{600 + i * 30}ms")"
+                            title="@($"{e.Title} ({e.Date.Year})")" aria-label="@($"{e.Kind} : {e.Title}, {e.Date.Year}")" @onclick="() => Select(key)">
+                        <MudIcon Icon="@kind.Icon" Size="Size.Small" />
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="vet-legend" aria-hidden="true"><span class="vet-legend-cohab"></span> Période de cohabitation</div>
+
+    @if (Detail() is { } d)
+    {
+        <div class="vet-detail" @key="_selected" role="status" style="--kind:@d.Color">
+            <span class="vet-detail-icon"><MudIcon Icon="@d.Icon" /></span>
+            <div>
+                <span class="vet-detail-tag">@d.Tag</span>
+                <h3>@d.Title</h3>
+                <p>@d.Text</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="vet-detail vet-detail-hint">
+            <img src="@PlitoScript.ImageOf(PlitoPose.Pouce)" alt="" />
+            <p>Les zones hachurées sont les cohabitations. Cliquez sur un président, un Premier ministre ou un événement !</p>
+        </div>
+    }
+
+    <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-2">
+        Liste des Premiers ministres à jour en @FifthRepublic.AsOf ; à revérifier en cas de changement de gouvernement plus récent.
+    </MudText>
+</section>
+
+@code {
+    private static readonly CultureInfo Fr = CultureInfo.GetCultureInfo("fr-FR");
+    private readonly HashSet<string> _hidden = [];
+    private string? _selected;
+
+    private sealed record DetailView(string Tag, string Title, string Text, string Icon, string Color);
+
+    private static string Pct(double v) => v.ToString("0.###", CultureInfo.InvariantCulture);
+
+    private static string Span(Tenure t)
+    {
+        var from = FifthRepublic.Position(t.From);
+        var to = FifthRepublic.Position(FifthRepublic.EndOf(t));
+        return $"left:{Pct(from)}%; width:{Pct(Math.Max(to - from, .25))}%";
+    }
+
+    // Nom affiché dans un bloc : sans le prénom, le nom complet étant dans l'infobulle et le détail.
+    private static string Short(Tenure t)
+    {
+        return t.Name[(t.Name.IndexOf(' ') + 1)..];
+    }
+
+    private static int PresidentHue(int i) => new[] { 220, 0, 25, 0, 45, 330, 200, 265, 150, 35 }[i % 10];
+
+    // Trois couloirs pour que les événements proches ne se chevauchent pas.
+    private static int Lane(int i) => i % 3;
+
+    private void Toggle(string kind)
+    {
+        if (!_hidden.Remove(kind)) _hidden.Add(kind);
+        if (_selected?.StartsWith('e') == true) _selected = null;
+    }
+
+    private void Select(string key) => _selected = _selected == key ? null : key;
+
+    private DetailView? Detail()
+    {
+        if (_selected is null) return null;
+        var i = int.Parse(_selected[1..]);
+        switch (_selected[0])
+        {
+            case 'p':
+                var p = FifthRepublic.Presidents[i];
+                return new("Président de la République", p.Name, Describe(p), Icons.Material.Filled.WorkspacePremium, "#1f4e9c");
+            case 'm':
+                var m = FifthRepublic.PrimeMinisters[i];
+                return new("Premier ministre", m.Name, Describe(m), Icons.Material.Filled.Groups, "#0f7fa8");
+            default:
+                var e = FifthRepublic.Events[i];
+                var k = FifthRepublic.Kinds.First(x => x.Kind == e.Kind);
+                return new($"{e.Kind} · {e.Date.ToString("d MMMM yyyy", Fr)}", e.Title, e.Text, k.Icon, k.Color);
+        }
+    }
+
+    private static string Describe(Tenure t)
+    {
+        var from = t.From.ToString("d MMMM yyyy", Fr);
+        var text = t.To is { } to ? $"Du {from} au {to.ToString("d MMMM yyyy", Fr)}." : $"En fonctions depuis le {from}.";
+        return t.Note is null ? text : $"{text} {t.Note}.";
+    }
+}

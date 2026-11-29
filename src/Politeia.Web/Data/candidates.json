@@ -1,0 +1,1827 @@
+[
+    {
+        "id":  "edouard-philippe",
+        "name":  "Édouard Philippe",
+        "party":  "Horizons",
+        "status":  "Declared",
+        "orientation":  "Center",
+        "summary":  "Ancien Premier ministre, président d\u0027Horizons. Candidat déclaré depuis septembre 2024.",
+        "programUrl":  "https://www.edouardphilippe.fr/programme",
+        "electorate":  "Majorité présidentielle",
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Edouard_Philippe_3x4_crop.jpg/330px-Edouard_Philippe_3x4_crop.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/%C3%89douard_Philippe",
+        "verified":  true,
+        "proposals":  [
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "SMIC",
+                              "title":  "Environ 1 000 € de plus par an au SMIC",
+                              "description":  "Pour deux heures travaillées de plus par semaine, et hausse du salaire net par un rééquilibrage du financement de la protection sociale.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-prospere"
+                          },
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "Famille",
+                              "title":  "Allocation familiale unique de 350 € dès le premier enfant",
+                              "description":  "Fusion des dispositifs existants, dégressive avec le revenu.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-attentive-a-ses-enfants"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Justice",
+                              "title":  "Peines planchers et courtes peines",
+                              "description":  "Peines planchers pour les infractions graves et courtes peines dès la première infraction.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-sure"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Narcotrafic",
+                              "title":  "État d\u0027urgence narco",
+                              "description":  "Perquisitions administratives et reconnaissance faciale ; régime pénal des grands trafiquants aligné sur celui des terroristes.",
+                              "sourceUrl":  "https://horizonsleparti.fr/le-plan-dedouard-philippe-contre-le-narcotrafic/"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Narcotrafic",
+                              "title":  "Pouvoirs de fermeture pour les maires",
+                              "description":  "Les maires peuvent fermer des établissements ; les polices municipales peuvent sanctionner l\u0027usage de stupéfiants.",
+                              "sourceUrl":  "https://horizonsleparti.fr/le-plan-dedouard-philippe-contre-le-narcotrafic/"
+                          },
+                          {
+                              "theme":  "La dette et les déficits",
+                              "topic":  null,
+                              "title":  "Déficit ramené à 2 % du PIB",
+                              "description":  "Ramener le déficit de plus de 5 % à 2 % du PIB à la fin du quinquennat : effort à 50 % sur les dépenses sociales, 25 % sur l\u0027État et les collectivités, 25 % par la croissance.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-prospere"
+                          },
+                          {
+                              "theme":  "La dette et les déficits",
+                              "topic":  null,
+                              "title":  "Plus de 250 000 postes de fonctionnaires en moins",
+                              "description":  "Réduction des effectifs de la fonction publique sur le quinquennat.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-prospere"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  null,
+                              "title":  "Retraite à 65 ans et 45 ans de cotisation",
+                              "description":  "Porter progressivement l\u0027âge de départ à 65 ans et la durée de cotisation à 45 ans en moins de dix ans ; un Français sur trois pourrait partir avant 65 ans.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-prospere"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  null,
+                              "title":  "Diviser par deux l\u0027immigration",
+                              "description":  "Quotas migratoires et suspension du regroupement familial pendant le quinquennat ; aligner les allocations versées aux étrangers sur la moyenne européenne.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-sure"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  "Outre-mer",
+                              "title":  "Supprimer le droit du sol à Mayotte",
+                              "description":  "Et suspendre l\u0027enregistrement des demandes d\u0027asile à Mayotte, en Guyane et en Guadeloupe.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-sure"
+                          },
+                          {
+                              "theme":  "L\u0027éducation et la formation",
+                              "topic":  null,
+                              "title":  "+20 % pour la rémunération des enseignants",
+                              "description":  "Sur le quinquennat, pour la porter au moins au niveau de la moyenne européenne.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-attentive-a-ses-enfants"
+                          },
+                          {
+                              "theme":  "L\u0027éducation et la formation",
+                              "topic":  null,
+                              "title":  "Téléphones interdits à l\u0027école et au collège",
+                              "description":  "Interdiction stricte, confiscation immédiate et restitution aux parents.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-attentive-a-ses-enfants"
+                          },
+                          {
+                              "theme":  "La fiscalité",
+                              "topic":  "Entreprises",
+                              "title":  "50 Md€ de baisses d\u0027impôts de production",
+                              "description":  "Financées par 50 Md€ d\u0027aides publiques improductives en moins ; pas de nouvel impôt ni de nouvelle norme sur le quinquennat.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-prospere"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Temps de travail",
+                              "title":  "Sortir des 35 heures",
+                              "description":  "Fixer librement le temps de travail ; zéro cotisation patronale et exonération d\u0027impôt sur le revenu au-delà de la 37e heure.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-prospere"
+                          },
+                          {
+                              "theme":  "L\u0027environnement",
+                              "topic":  "Énergie",
+                              "title":  "8 EPR supplémentaires",
+                              "description":  "Lancer 8 EPR en plus des 6 déjà prévus et électrifier massivement l\u0027économie.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-conquerante"
+                          },
+                          {
+                              "theme":  "Le logement",
+                              "topic":  "Famille",
+                              "title":  "Prêt à taux zéro pour chaque naissance",
+                              "description":  "Pour faciliter le déménagement des familles qui s\u0027agrandissent.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-attentive-a-ses-enfants"
+                          },
+                          {
+                              "theme":  "Le rôle de la France dans le monde",
+                              "topic":  "Défense",
+                              "title":  "250 000 réservistes",
+                              "description":  "Passer de 45 000 à 250 000 réservistes et de 3 000 à 50 000 places annuelles de service militaire volontaire.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/priorites/pour-une-france-plus-sure"
+                          },
+                          {
+                              "theme":  "L\u0027intelligence artificielle",
+                              "topic":  "Calcul",
+                              "title":  "Des « zones d\u0027accélération de l\u0027IA »",
+                              "description":  "Faire de la France le leader européen de la puissance de calcul et des centres de données.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/programme/intelligence-artificielle"
+                          },
+                          {
+                              "theme":  "L\u0027intelligence artificielle",
+                              "topic":  "Services publics",
+                              "title":  "Un grand plan IA pour les services publics",
+                              "description":  "Transformer les services publics grâce à l\u0027intelligence artificielle.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/programme/intelligence-artificielle"
+                          },
+                          {
+                              "theme":  "La construction européenne",
+                              "topic":  "Numérique",
+                              "title":  "Un pacte européen de puissance numérique",
+                              "description":  "Avec une priorité européenne dans l\u0027achat technologique.",
+                              "sourceUrl":  "https://www.edouardphilippe.fr/programme/intelligence-artificielle"
+                          }
+                      ]
+    },
+    {
+        "id":  "gabriel-attal",
+        "name":  "Gabriel Attal",
+        "party":  "Renaissance",
+        "status":  "Declared",
+        "orientation":  "Center",
+        "summary":  "Secrétaire général de Renaissance, ancien Premier ministre. Candidat déclaré depuis le 22 mai 2026.",
+        "programUrl":  "https://attalpresident.fr/programme",
+        "electorate":  "Majorité présidentielle",
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Gabriel_Attal_2025_%28close_crop%29.jpg/330px-Gabriel_Attal_2025_%28close_crop%29.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Gabriel_Attal",
+        "verified":  true,
+        "proposals":  [
+                          {
+                              "theme":  "La dette et les déficits",
+                              "topic":  null,
+                              "title":  "Zéro déficit en 10 ans maximum",
+                              "description":  "Maîtriser d\u0027abord les dépenses sociales (retraites, santé), « sans tabou de dépense », tout en finançant trois priorités : éducation, écologie, défense.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/dette-de-letat"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  null,
+                              "title":  "Immigration à points",
+                              "description":  "Modèle inspiré du Canada : offre d\u0027emploi stable, logement, maîtrise du français, respect de nos valeurs ; privilégier l\u0027immigration de travail au regroupement familial.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/frontieres"
+                          },
+                          {
+                              "theme":  "L\u0027éducation et la formation",
+                              "topic":  null,
+                              "title":  "Moins de 20 élèves par classe en primaire",
+                              "description":  "Comme dans les meilleurs systèmes éducatifs européens.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/education"
+                          },
+                          {
+                              "theme":  "L\u0027éducation et la formation",
+                              "topic":  "Numérique",
+                              "title":  "Réseaux sociaux interdits aux moins de 15 ans",
+                              "description":  "Pour protéger les enfants de l\u0027addiction numérique.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/education"
+                          },
+                          {
+                              "theme":  "L\u0027éducation et la formation",
+                              "topic":  null,
+                              "title":  "Rétablir le « Choc des savoirs »",
+                              "description":  "Une des premières décisions du quinquennat.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/education"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Temps de travail",
+                              "title":  "Supprimer le plafond de 220 heures supplémentaires",
+                              "description":  "Suppression du plafond annuel d\u0027heures supplémentaires par salarié.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/travail-salaires"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Temps de travail",
+                              "title":  "Semaine de quatre jours",
+                              "description":  "Promouvoir la semaine en quatre jours à volume d\u0027heures mensuel constant.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/travail-salaires"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Droit du travail",
+                              "title":  "Une « Constitution du travail »",
+                              "description":  "Réécrire le Code du travail (11 000 articles) autour de quelques principes essentiels.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/travail-salaires"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Industrie",
+                              "title":  "Taxes ciblées sur les produits chinois vendus à perte",
+                              "description":  "Taxes à l\u0027importation sur l\u0027acier, les voitures électriques et les panneaux solaires ; investissements chinois interdits dans les infrastructures sensibles.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/frontieres"
+                          },
+                          {
+                              "theme":  "L\u0027environnement",
+                              "topic":  "Climat",
+                              "title":  "Tripler le rythme de baisse des émissions",
+                              "description":  "Passer de 1,8 % à 5 % de réduction des émissions par an d\u0027ici 2030.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/dette-ecologique"
+                          },
+                          {
+                              "theme":  "L\u0027intelligence artificielle",
+                              "topic":  "Formation",
+                              "title":  "Formation universelle à l\u0027IA",
+                              "description":  "Formation obligatoire et exigeante à l\u0027IA, du primaire à la reconversion professionnelle.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/intelligence-artificielle"
+                          },
+                          {
+                              "theme":  "L\u0027intelligence artificielle",
+                              "topic":  "Souveraineté",
+                              "title":  "Maîtriser toute la chaîne de l\u0027IA",
+                              "description":  "Énergie, centres de données et soutien aux acteurs européens comme Mistral.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/intelligence-artificielle"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Justice",
+                              "title":  "Recruter 3 000 magistrats et greffiers",
+                              "description":  "Pour raccourcir les délais de jugement.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/trois-mille-magistrats-greffiers"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Violences sexuelles",
+                              "title":  "Perpétuité réelle pour les prédateurs sexuels en série",
+                              "description":  "Sans aménagement possible, pour les auteurs de viols en série et les prédateurs sexuels les plus dangereux.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/perpetuite-reelle-predateurs"
+                          },
+                          {
+                              "theme":  "Le système de santé",
+                              "topic":  "Accès aux soins",
+                              "title":  "Un assistant médical IA pour chaque Français",
+                              "description":  "En appui des médecins, sans les remplacer, pour obtenir un premier conseil et être mieux orienté.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/assistant-medical-ia"
+                          },
+                          {
+                              "theme":  "La dette et les déficits",
+                              "topic":  "Sécurité sociale",
+                              "title":  "Sécurité sociale à l\u0027équilibre en 2032",
+                              "description":  "Avant la fin du quinquennat ; l\u0027équilibre de l\u0027ensemble des comptes publics est visé en 2037.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/equilibre-securite-sociale"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  "Épargne",
+                              "title":  "La moitié de l\u0027intéressement fléchée vers l\u0027épargne retraite",
+                              "description":  "Fléchage obligatoire de 50 % de l\u0027intéressement et de la participation vers des plans d\u0027épargne retraite.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/interessement-vers-epargne-retraite"
+                          },
+                          {
+                              "theme":  "La fiscalité",
+                              "topic":  null,
+                              "title":  "Aucune hausse d\u0027impôts pendant cinq ans",
+                              "description":  "Le redressement des comptes passe par 150 milliards d\u0027euros d\u0027économies, pas par les impôts.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/aucune-hausse-impots"
+                          },
+                          {
+                              "theme":  "La fiscalité",
+                              "topic":  "Entreprises",
+                              "title":  "Une loi fixant les règles fiscales pour dix ans",
+                              "description":  "Loi de programmation économique, fiscale et énergétique votée dès 2027 ; pérennité du crédit d\u0027impôt recherche et du pacte Dutreil.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/loi-de-stabilite-fiscale"
+                          },
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "Familles",
+                              "title":  "Défiscaliser les pensions alimentaires",
+                              "description":  "Les pensions reçues pour les enfants sortent du revenu imposable du parent qui en a la charge.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/defiscaliser-pensions-alimentaires"
+                          },
+                          {
+                              "theme":  "Les inégalités sociales",
+                              "topic":  "Familles monoparentales",
+                              "title":  "Une carte « famille monoparentale »",
+                              "description":  "Sur le modèle de la carte famille nombreuse : avantages sur les transports, les loisirs, la culture, les vacances et la garde d\u0027enfants.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/carte-famille-monoparentale"
+                          },
+                          {
+                              "theme":  "Le rôle de la France dans le monde",
+                              "topic":  "Défense",
+                              "title":  "Un dôme de fer européen contre les missiles et les drones",
+                              "description":  "Construit avec une coalition de pays volontaires (Italie, Espagne, Pologne, Royaume-Uni…).",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/dome-de-fer-europeen"
+                          },
+                          {
+                              "theme":  "Le rôle de la France dans le monde",
+                              "topic":  "Défense",
+                              "title":  "Diviser par deux la dépendance militaire hors d\u0027Europe",
+                              "description":  "Par des coopérations industrielles européennes sur les équipements militaires.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/diviser-par-deux-dependance-militaire"
+                          },
+                          {
+                              "theme":  "La construction européenne",
+                              "topic":  "Défense",
+                              "title":  "Préférence européenne dans les achats de défense",
+                              "description":  "Dès le premier budget, et défendue au Conseil européen comme condition des financements communs.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/preference-europeenne-defense"
+                          },
+                          {
+                              "theme":  "La construction européenne",
+                              "topic":  "Commerce",
+                              "title":  "Refuser le traité Mercosur en l\u0027état",
+                              "description":  "Et exiger des clauses miroir systématiques dans les accords commerciaux.",
+                              "sourceUrl":  "https://attalpresident.fr/programme/mesures/refuser-mercosur"
+                          }
+                      ]
+    },
+    {
+        "id":  "bruno-retailleau",
+        "name":  "Bruno Retailleau",
+        "party":  "Les Républicains",
+        "status":  "Declared",
+        "orientation":  "Right",
+        "summary":  "Président des Républicains, désigné candidat du parti. Projet en 120 mesures (justice, sécurité et santé « à venir »).",
+        "programUrl":  "https://www.avecretailleau.fr/projet",
+        "electorate":  "Les Républicains",
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%28cropped%29.jpg/330px-Bruno_Retailleau_-_Ministre_de_l%27Int%C3%A9rieur_fran%C3%A7ais_%28cropped%29.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Bruno_Retailleau",
+        "verified":  true,
+        "proposals":  [
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "Salaires",
+                              "title":  "500 € de pouvoir d\u0027achat par an pour les salariés",
+                              "description":  "Financé par un ensemble de mesures sur le travail évalué à au moins 30 Md€ par an.",
+                              "sourceUrl":  "https://www.avecretailleau.fr/projet/theme/travail"
+                          },
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "Énergie",
+                              "title":  "Factures d\u0027électricité en baisse de 5 à 10 %",
+                              "description":  "À partir de 2030, grâce à un contrat pour différence stabilisant le prix.",
+                              "sourceUrl":  "https://www.avecretailleau.fr/projet/theme/electricite"
+                          },
+                          {
+                              "theme":  "La dette et les déficits",
+                              "topic":  null,
+                              "title":  "Règle d\u0027or budgétaire",
+                              "description":  "Inscrire une contrainte d\u0027équilibre budgétaire.",
+                              "sourceUrl":  "https://www.avecretailleau.fr/projet/theme/comptes-publics"
+                          },
+                          {
+                              "theme":  "La dette et les déficits",
+                              "topic":  null,
+                              "title":  "197 Md€ d\u0027effort, dont 146 Md€ pour le déficit",
+                              "description":  "Dont 56 Md€ par un meilleur fonctionnement de l\u0027État et 32 Md€ par la réduction de son périmètre.",
+                              "sourceUrl":  "https://www.avecretailleau.fr/projet/theme/comptes-publics"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  null,
+                              "title":  "Départ possible à 63 ans, taux plein à 65 ans",
+                              "description":  "Départ anticipé possible dès 63 ans, taux plein garanti à 65 ans.",
+                              "sourceUrl":  "https://www.avecretailleau.fr/projet/theme/retraites"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  null,
+                              "title":  "Supprimer la borne des 67 ans",
+                              "description":  "Mesure présentée comme bénéficiant notamment aux femmes.",
+                              "sourceUrl":  "https://www.avecretailleau.fr/projet/theme/retraites"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  "Capitalisation",
+                              "title":  "Un capital retraite pour chaque salarié",
+                              "description":  "Doter chaque salarié d\u0027une épargne retraite, en complément de la répartition.",
+                              "sourceUrl":  "https://www.avecretailleau.fr/projet/theme/retraites"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  null,
+                              "title":  "Fin du droit du sol et quotas migratoires",
+                              "description":  "Quotas fixés par la loi ; immigration soumise à référendum.",
+                              "sourceUrl":  "https://www.avecretailleau.fr/projet/theme/institutions"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  "Prestations",
+                              "title":  "Prestations sociales après 5 ans de résidence",
+                              "description":  "Réserver les aides sociales aux étrangers résidant et travaillant en France depuis au moins cinq ans.",
+                              "sourceUrl":  "https://www.avecretailleau.fr/projet/theme/institutions"
+                          },
+                          {
+                              "theme":  "L\u0027éducation et la formation",
+                              "topic":  null,
+                              "title":  "1 000 écoles autonomes dans le public",
+                              "description":  "Et rendre aux familles la liberté de choisir l\u0027école de leurs enfants.",
+                              "sourceUrl":  "https://www.avecretailleau.fr/projet/theme/education"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Temps de travail",
+                              "title":  "Heures supplémentaires sans cotisations",
+                              "description":  "Exonération totale de cotisations sociales sur les heures supplémentaires.",
+                              "sourceUrl":  "https://www.avecretailleau.fr/projet/theme/travail"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Chômage",
+                              "title":  "Durée d\u0027indemnisation chômage réduite",
+                              "description":  "Et allocations plafonnées.",
+                              "sourceUrl":  "https://www.avecretailleau.fr/projet/theme/travail"
+                          },
+                          {
+                              "theme":  "Les inégalités sociales",
+                              "topic":  "Prestations",
+                              "title":  "Aides sociales plafonnées à 70 % du SMIC",
+                              "description":  "Via un compte social unique.",
+                              "sourceUrl":  "https://www.avecretailleau.fr/projet/theme/travail"
+                          },
+                          {
+                              "theme":  "L\u0027environnement",
+                              "topic":  "Énergie",
+                              "title":  "Centrales nucléaires prolongées jusqu\u0027à 80 ans",
+                              "description":  "Construire les EPR2 dans les coûts et délais ; fin des subventions aux nouvelles éoliennes.",
+                              "sourceUrl":  "https://www.avecretailleau.fr/projet/theme/electricite"
+                          },
+                          {
+                              "theme":  "Le logement",
+                              "topic":  null,
+                              "title":  "450 000 logements mis en chantier par an",
+                              "description":  "Procédures ramenées de 7 à 3 ans, 9 000 € par logement construit versés aux communes, normes de construction gelées pendant 10 ans.",
+                              "sourceUrl":  "https://www.avecretailleau.fr/projet/theme/logement"
+                          },
+                          {
+                              "theme":  "Le logement",
+                              "topic":  "Location",
+                              "title":  "Fin de l\u0027encadrement des loyers",
+                              "description":  "Et levée des restrictions de location liées au DPE pour remettre environ 150 000 logements sur le marché.",
+                              "sourceUrl":  "https://www.avecretailleau.fr/projet/theme/logement"
+                          },
+                          {
+                              "theme":  "La construction européenne",
+                              "topic":  "Souveraineté",
+                              "title":  "Clause de sauvegarde nationale face au droit européen",
+                              "description":  "Permettre à la France de déroger aux règles européennes contraires à ses choix, notamment migratoires.",
+                              "sourceUrl":  "https://www.avecretailleau.fr/projet/theme/institutions"
+                          }
+                      ]
+    },
+    {
+        "id":  "xavier-bertrand",
+        "name":  "Xavier Bertrand",
+        "party":  "Nous France",
+        "status":  "Declared",
+        "orientation":  "Right",
+        "summary":  "Président de la région Hauts-de-France. Propositions détaillées non lisibles sur le site de son mouvement.",
+        "programUrl":  "https://www.nousfrance.fr/programme/",
+        "electorate":  "Les Républicains",
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Xavier_Bertrand_-_2025_%28cropped%29.jpg/330px-Xavier_Bertrand_-_2025_%28cropped%29.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Xavier_Bertrand",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "marine-le-pen",
+        "name":  "Marine Le Pen",
+        "party":  "Rassemblement national",
+        "status":  "Declared",
+        "orientation":  "FarRight",
+        "summary":  "Députée du Pas-de-Calais, ancienne présidente du Rassemblement national. Candidate déclarée depuis le 7 juillet 2026. Elle a présenté un contre-budget en octobre 2026 (140 Md€ d\u0027économies d\u0027ici 2032, selon le RN) et une réforme des retraites le 17 novembre 2026. Les propositions ci-dessous restent celles du programme 2022, seul document officiel que nous avons pu consulter.",
+        "programUrl":  "https://rassemblementnational.fr",
+        "electorate":  "Rassemblement national",
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Marine_Le_Pen_2025_%28cropped%29.jpg/330px-Marine_Le_Pen_2025_%28cropped%29.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Marine_Le_Pen",
+        "verified":  false,
+        "proposals":  [
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "Énergie",
+                              "title":  "TVA à 5,5 % sur l\u0027énergie",
+                              "description":  "Programme 2022 : baisser la TVA de 20 % à 5,5 % sur les carburants, le fioul, le gaz et l\u0027électricité.",
+                              "sourceUrl":  "https://mlafrance.fr/programme"
+                          },
+                          {
+                              "theme":  "Le système de santé",
+                              "topic":  null,
+                              "title":  "Plan d\u0027urgence de 20 Md€ pour la santé",
+                              "description":  "Programme 2022.",
+                              "sourceUrl":  "https://mlafrance.fr/programme"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Justice",
+                              "title":  "Rétablir les peines planchers",
+                              "description":  "Programme 2022.",
+                              "sourceUrl":  "https://mlafrance.fr/programme"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Prisons",
+                              "title":  "85 000 places de prison",
+                              "description":  "Programme 2022 : objectif fixé pour 2027.",
+                              "sourceUrl":  "https://mlafrance.fr/programme"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  null,
+                              "title":  "Retraite à 60 ans pour les carrières longues",
+                              "description":  "Programme 2022 : départ à 60 ans pour ceux ayant commencé à travailler avant 20 ans, avec 40 annuités. Position actualisée le 17 novembre 2026 : de 60 à 62 ans selon l\u0027âge d\u0027entrée dans la vie active.",
+                              "sourceUrl":  "https://mlafrance.fr/programme"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  null,
+                              "title":  "Réindexer les retraites sur l\u0027inflation",
+                              "description":  "Programme 2022.",
+                              "sourceUrl":  "https://mlafrance.fr/programme"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  null,
+                              "title":  "Référendum sur l\u0027immigration",
+                              "description":  "Programme 2022 : arrêter l\u0027immigration incontrôlée par référendum.",
+                              "sourceUrl":  "https://mlafrance.fr/programme"
+                          },
+                          {
+                              "theme":  "Le rôle de la France dans le monde",
+                              "topic":  "Défense",
+                              "title":  "Budget de la défense à 55 Md€",
+                              "description":  "Programme 2022 : objectif fixé pour 2027.",
+                              "sourceUrl":  "https://mlafrance.fr/programme"
+                          }
+                      ]
+    },
+    {
+        "id":  "eric-zemmour",
+        "name":  "Éric Zemmour",
+        "party":  "Reconquête",
+        "status":  "Declared",
+        "orientation":  "FarRight",
+        "summary":  "Président de Reconquête, candidat en 2022 (7,07 %). Candidat déclaré depuis le 17 septembre 2026 sur BFMTV, candidature confirmée sur TF1 le 10 novembre. Son site de campagne présente cinq priorités ; il n\u0027y figure pas encore de programme détaillé.",
+        "programUrl":  "https://www.ericzemmour.fr/priorites",
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg/330px-Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/%C3%89ric_Zemmour",
+        "verified":  true,
+        "proposals":  [
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "Salaires",
+                              "title":  "10 % de hausse de revenus par la suppression de la CSG",
+                              "description":  "Pour tous les actifs.",
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          },
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "Carburants",
+                              "title":  "40 centimes de baisse de taxes sur les carburants",
+                              "description":  null,
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          },
+                          {
+                              "theme":  "Le système de santé",
+                              "topic":  "Accès aux soins",
+                              "title":  "Agir contre les déserts médicaux",
+                              "description":  "Et « rendre le pouvoir aux soignants à l\u0027hôpital ».",
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Justice",
+                              "title":  "Peines planchers et fin de l\u0027excuse de minorité",
+                              "description":  "Avec la fin des aménagements de peine et une loi anti-casseurs.",
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Prisons",
+                              "title":  "100 000 places de prison en 24 mois",
+                              "description":  "Amendes prélevées sur les salaires et les aides sociales.",
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  null,
+                              "title":  "« Immigration négative »",
+                              "description":  "Arrêter l\u0027immigration légale et illégale ; « remigrer les étrangers en situation irrégulière, délinquants et chômeurs de longue durée ».",
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  "Préférence nationale",
+                              "title":  "Réserver des aides sociales aux Français",
+                              "description":  "Aides sociales non contributives, allocations familiales et logement social.",
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  "AME",
+                              "title":  "Supprimer l\u0027Aide médicale d\u0027État",
+                              "description":  null,
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          },
+                          {
+                              "theme":  "L\u0027éducation et la formation",
+                              "topic":  "École",
+                              "title":  "Fin du collège unique",
+                              "description":  "Avec des examens exigeants à chaque cycle et un recentrage sur les savoirs fondamentaux.",
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          },
+                          {
+                              "theme":  "La fiscalité",
+                              "topic":  "Patrimoine",
+                              "title":  "Supprimer les droits de succession et l\u0027impôt sur la fortune",
+                              "description":  null,
+                              "sourceUrl":  "https://www.ericzemmour.fr/priorites"
+                          }
+                      ]
+    },
+    {
+        "id":  "jean-luc-melenchon",
+        "name":  "Jean-Luc Mélenchon",
+        "party":  "La France insoumise",
+        "status":  "Declared",
+        "orientation":  "FarLeft",
+        "summary":  "Candidat pour la quatrième fois. Programme : L\u0027Avenir en commun (en réactualisation) et le programme du Nouveau Front populaire (2024), publiés sur son site de campagne.",
+        "programUrl":  "https://melenchon2027.fr/programme/decouvrir/",
+        "electorate":  "La France insoumise",
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_%28cropped%29.jpg/330px-Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_%28cropped%29.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Jean-Luc_M%C3%A9lenchon",
+        "verified":  true,
+        "proposals":  [
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "SMIC",
+                              "title":  "SMIC à 1 600 € net",
+                              "description":  "Et hausse de 10 % du point d\u0027indice des fonctionnaires ; salaires indexés sur l\u0027inflation.",
+                              "sourceUrl":  "https://melenchon2027.fr/wp-content/uploads/2026/04/PROGRAMME-FRONT-POPULAIRE.pdf"
+                          },
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "Prix",
+                              "title":  "Blocage des prix de première nécessité",
+                              "description":  "Bloquer par décret les prix de l\u0027alimentation, de l\u0027énergie et des carburants ; gratuité des premiers kWh.",
+                              "sourceUrl":  "https://melenchon2027.fr/wp-content/uploads/2026/04/PROGRAMME-FRONT-POPULAIRE.pdf"
+                          },
+                          {
+                              "theme":  "Le système de santé",
+                              "topic":  "Déserts médicaux",
+                              "title":  "Réguler l\u0027installation des médecins",
+                              "description":  "Dans les déserts médicaux, avec un plan pluriannuel de recrutement des soignants.",
+                              "sourceUrl":  "https://melenchon2027.fr/wp-content/uploads/2026/04/PROGRAMME-FRONT-POPULAIRE.pdf"
+                          },
+                          {
+                              "theme":  "Le système de santé",
+                              "topic":  "Accès aux soins",
+                              "title":  "Urgences à moins de 30 minutes",
+                              "description":  "Garantir l\u0027accès aux urgences à moins de trente minutes de chaque Français.",
+                              "sourceUrl":  "https://melenchon2027.fr/programme/plans-thematiques/ruralite/"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Police",
+                              "title":  "Rétablir la police de proximité",
+                              "description":  "Et renforcer la police judiciaire et les unités chargées du narcotrafic.",
+                              "sourceUrl":  "https://melenchon2027.fr/wp-content/uploads/2026/04/PROGRAMME-FRONT-POPULAIRE.pdf"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  null,
+                              "title":  "Retraite à 60 ans",
+                              "description":  "Réaffirmer le droit à la retraite à 60 ans et abroger immédiatement la réforme portant l\u0027âge de départ à 64 ans.",
+                              "sourceUrl":  "https://melenchon2027.fr/wp-content/uploads/2026/04/PROGRAMME-FRONT-POPULAIRE.pdf"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  null,
+                              "title":  "Retraites indexées sur les salaires",
+                              "description":  "Et minimum contributif porté au niveau du SMIC.",
+                              "sourceUrl":  "https://melenchon2027.fr/wp-content/uploads/2026/04/PROGRAMME-FRONT-POPULAIRE.pdf"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  null,
+                              "title":  "Abroger les lois asile et immigration",
+                              "description":  "Régulariser travailleurs, étudiants et parents d\u0027enfants scolarisés ; carte de séjour de dix ans comme titre de référence.",
+                              "sourceUrl":  "https://melenchon2027.fr/wp-content/uploads/2026/04/PROGRAMME-FRONT-POPULAIRE.pdf"
+                          },
+                          {
+                              "theme":  "L\u0027éducation et la formation",
+                              "topic":  null,
+                              "title":  "15 minutes maximum de transport scolaire",
+                              "description":  "Limiter les temps de transport scolaire en zone rurale.",
+                              "sourceUrl":  "https://melenchon2027.fr/programme/plans-thematiques/ruralite/"
+                          },
+                          {
+                              "theme":  "La fiscalité",
+                              "topic":  null,
+                              "title":  "ISF renforcé et impôt sur le revenu à 14 tranches",
+                              "description":  "Rétablir un ISF avec volet climatique, supprimer la flat tax, rendre la CSG progressive.",
+                              "sourceUrl":  "https://melenchon2027.fr/wp-content/uploads/2026/04/PROGRAMME-FRONT-POPULAIRE.pdf"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Temps de travail",
+                              "title":  "35 heures effectives, 32 heures dans les métiers pénibles",
+                              "description":  "Rétablir la durée effective de 35 heures et passer immédiatement aux 32 heures dans les métiers pénibles ou de nuit.",
+                              "sourceUrl":  "https://melenchon2027.fr/wp-content/uploads/2026/04/PROGRAMME-FRONT-POPULAIRE.pdf"
+                          },
+                          {
+                              "theme":  "Les inégalités sociales",
+                              "topic":  "Pauvreté",
+                              "title":  "Garantie d\u0027autonomie",
+                              "description":  "Compléter les revenus des ménages sous le seuil de pauvreté, dès 18 ans.",
+                              "sourceUrl":  "https://melenchon2027.fr/wp-content/uploads/2026/04/PROGRAMME-FRONT-POPULAIRE.pdf"
+                          },
+                          {
+                              "theme":  "L\u0027environnement",
+                              "topic":  "Rénovation",
+                              "title":  "Isoler au moins 700 000 logements par an",
+                              "description":  "Objectif du plan thématique « ruralités ».",
+                              "sourceUrl":  "https://melenchon2027.fr/programme/plans-thematiques/ruralite/"
+                          },
+                          {
+                              "theme":  "Le logement",
+                              "topic":  null,
+                              "title":  "200 000 logements publics par an",
+                              "description":  "Pendant cinq ans, et encadrement obligatoire des loyers dans les zones tendues.",
+                              "sourceUrl":  "https://melenchon2027.fr/wp-content/uploads/2026/04/PROGRAMME-FRONT-POPULAIRE.pdf"
+                          },
+                          {
+                              "theme":  "La construction européenne",
+                              "topic":  null,
+                              "title":  "Refuser le pacte de stabilité budgétaire",
+                              "description":  "Et instaurer un protectionnisme écologique et social aux frontières de l\u0027Europe.",
+                              "sourceUrl":  "https://melenchon2027.fr/wp-content/uploads/2026/04/PROGRAMME-FRONT-POPULAIRE.pdf"
+                          }
+                      ]
+    },
+    {
+        "id":  "raphael-glucksmann",
+        "name":  "Raphaël Glucksmann",
+        "party":  "Place publique",
+        "status":  "Declared",
+        "orientation":  "Left",
+        "summary":  "Vainqueur de la primaire sociale-démocrate (11 octobre 2026). Programme : « Acte I » de Place publique (42 chantiers).",
+        "programUrl":  "https://place-publique.eu/pages/69jA2SKIG5udlNX7wI3dmc/le-projet",
+        "electorate":  "Parti socialiste",
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg/330px-1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Rapha%C3%ABl_Glucksmann",
+        "verified":  true,
+        "proposals":  [
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "SMIC",
+                              "title":  "SMIC à 1 600 € net en deux ans",
+                              "description":  "Et conférences salariales dans les métiers précaires et pénibles.",
+                              "sourceUrl":  "https://place-publique.eu/document/3Ari5O0s5O1L4iK1uyUhI0/pp-acte-un.pdf"
+                          },
+                          {
+                              "theme":  "Le système de santé",
+                              "topic":  "Sécurité sociale",
+                              "title":  "Vers une Sécurité sociale unique",
+                              "description":  "Fusionner les régimes pour une couverture universelle et plus simple.",
+                              "sourceUrl":  "https://place-publique.eu/document/3Ari5O0s5O1L4iK1uyUhI0/pp-acte-un.pdf"
+                          },
+                          {
+                              "theme":  "Le système de santé",
+                              "topic":  "Prévention",
+                              "title":  "Un plan de prévention hors ONDAM",
+                              "description":  "Sortir la prévention du cadre budgétaire annuel pour la financer sur le long terme ; projets territoriaux de santé.",
+                              "sourceUrl":  "https://place-publique.eu/document/3Ari5O0s5O1L4iK1uyUhI0/pp-acte-un.pdf"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Justice",
+                              "title":  "Choc de justice de proximité",
+                              "description":  "Traiter localement les délits mineurs par la médiation, les travaux d\u0027intérêt général et des sanctions pédagogiques.",
+                              "sourceUrl":  "https://place-publique.eu/document/3Ari5O0s5O1L4iK1uyUhI0/pp-acte-un.pdf"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Prévention",
+                              "title":  "Équipes mobiles contre la délinquance",
+                              "description":  "Programme d\u0027intervention rapide en lien avec la médiation sociale.",
+                              "sourceUrl":  "https://place-publique.eu/document/3Ari5O0s5O1L4iK1uyUhI0/pp-acte-un.pdf"
+                          },
+                          {
+                              "theme":  "La dette et les déficits",
+                              "topic":  null,
+                              "title":  "Trajectoire crédible de désendettement",
+                              "description":  "Assainir durablement les finances publiques tout en assumant un réinvestissement stratégique.",
+                              "sourceUrl":  "https://place-publique.eu/document/3Ari5O0s5O1L4iK1uyUhI0/pp-acte-un.pdf"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  null,
+                              "title":  "Abroger la réforme de 2023",
+                              "description":  "Certains doivent pouvoir partir à 60 ans, d\u0027autres devront travailler davantage ; création d\u0027un Haut Conseil du pilotage des retraites.",
+                              "sourceUrl":  "https://place-publique.eu/document/3Ari5O0s5O1L4iK1uyUhI0/pp-acte-un.pdf"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  null,
+                              "title":  "Abroger la loi immigration de 2024",
+                              "description":  "Créer des voies légales d\u0027immigration de travail et faciliter la régularisation des travailleurs sans papiers.",
+                              "sourceUrl":  "https://place-publique.eu/document/3Ari5O0s5O1L4iK1uyUhI0/pp-acte-un.pdf"
+                          },
+                          {
+                              "theme":  "L\u0027éducation et la formation",
+                              "topic":  null,
+                              "title":  "Moins d\u0027élèves par enseignant en primaire",
+                              "description":  "Et tutorat à grande échelle sur le temps scolaire.",
+                              "sourceUrl":  "https://place-publique.eu/document/3Ari5O0s5O1L4iK1uyUhI0/pp-acte-un.pdf"
+                          },
+                          {
+                              "theme":  "La fiscalité",
+                              "topic":  null,
+                              "title":  "Grand chantier fiscal",
+                              "description":  "Rééquilibrer la taxation entre le travail, le capital, l\u0027héritage et les retraites.",
+                              "sourceUrl":  "https://place-publique.eu/document/3Ari5O0s5O1L4iK1uyUhI0/pp-acte-un.pdf"
+                          },
+                          {
+                              "theme":  "Les inégalités sociales",
+                              "topic":  "Accès aux droits",
+                              "title":  "Un référent social unique",
+                              "description":  "Garant de la continuité des droits tout au long de la vie.",
+                              "sourceUrl":  "https://place-publique.eu/document/3Ari5O0s5O1L4iK1uyUhI0/pp-acte-un.pdf"
+                          },
+                          {
+                              "theme":  "L\u0027environnement",
+                              "topic":  "Énergie",
+                              "title":  "Conforter le rôle du nucléaire",
+                              "description":  "Construire à temps de nouvelles unités et indexer une partie de la facture sur le coût de production plutôt que sur le prix de marché.",
+                              "sourceUrl":  "https://place-publique.eu/document/3Ari5O0s5O1L4iK1uyUhI0/pp-acte-un.pdf"
+                          },
+                          {
+                              "theme":  "Le logement",
+                              "topic":  null,
+                              "title":  "Fonds national pour le foncier",
+                              "description":  "Aider les collectivités à acquérir du foncier pour du logement abordable.",
+                              "sourceUrl":  "https://place-publique.eu/document/3Ari5O0s5O1L4iK1uyUhI0/pp-acte-un.pdf"
+                          },
+                          {
+                              "theme":  "Le rôle de la France dans le monde",
+                              "topic":  "Défense",
+                              "title":  "Étendre la dissuasion nucléaire à l\u0027UE",
+                              "description":  "Proposer aux partenaires européens d\u0027en bénéficier, la France gardant la décision d\u0027emploi.",
+                              "sourceUrl":  "https://place-publique.eu/document/3Ari5O0s5O1L4iK1uyUhI0/pp-acte-un.pdf"
+                          },
+                          {
+                              "theme":  "Le rôle de la France dans le monde",
+                              "topic":  "Solidarité",
+                              "title":  "Aide au développement à 0,7 % du RNB",
+                              "description":  "Programmation budgétaire annuelle pour y parvenir progressivement.",
+                              "sourceUrl":  "https://place-publique.eu/document/3Ari5O0s5O1L4iK1uyUhI0/pp-acte-un.pdf"
+                          },
+                          {
+                              "theme":  "L\u0027intelligence artificielle",
+                              "topic":  "Souveraineté",
+                              "title":  "Agence industrielle du numérique et de l\u0027IA",
+                              "description":  "Financée par France 2030, la BPI et une hausse ciblée de la taxe GAFAM ; IA souveraine et données ouvertes.",
+                              "sourceUrl":  "https://place-publique.eu/document/3Ari5O0s5O1L4iK1uyUhI0/pp-acte-un.pdf"
+                          },
+                          {
+                              "theme":  "La construction européenne",
+                              "topic":  "Défense",
+                              "title":  "Fonds européen de défense de 500 Md€",
+                              "description":  "Financé par un emprunt commun, réservé aux productions européennes.",
+                              "sourceUrl":  "https://place-publique.eu/document/3Ari5O0s5O1L4iK1uyUhI0/pp-acte-un.pdf"
+                          }
+                      ]
+    },
+    {
+        "id":  "fabien-roussel",
+        "name":  "Fabien Roussel",
+        "party":  "Parti communiste français",
+        "status":  "Declared",
+        "orientation":  "Left",
+        "summary":  "Secrétaire national du PCF, maire de Saint-Amand-les-Eaux. Candidat désigné par son parti le 6 septembre 2026, sous le slogan « Vivre ! ». Son site de campagne ne détaille pas encore de mesures : propositions issues du programme de 2022 publié sur pcf.fr, qui peuvent avoir évolué.",
+        "programUrl":  "https://www.fabienroussel2027.fr/",
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Roussel_Fabien_1.jpg/330px-Roussel_Fabien_1.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Fabien_Roussel",
+        "verified":  false,
+        "proposals":  [
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "SMIC",
+                              "title":  "SMIC à 1 600 € net",
+                              "description":  "Programme 2022 : soit 2 021 € bruts par mois. Le candidat a avancé 1 700 € net en août 2026.",
+                              "sourceUrl":  "https://www.pcf.fr/objectif_1"
+                          },
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "Salaires",
+                              "title":  "+30 % pour les salaires de la fonction publique",
+                              "description":  "Revalorisation des agents publics.",
+                              "sourceUrl":  "https://www.pcf.fr/objectif_1"
+                          },
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "Énergie",
+                              "title":  "Chèque énergie de 700 € minimum",
+                              "description":  "Et TVA ramenée à 5,5 % sur l\u0027énergie.",
+                              "sourceUrl":  "https://www.pcf.fr/objectif_4"
+                          },
+                          {
+                              "theme":  "Le système de santé",
+                              "topic":  "Hôpital",
+                              "title":  "100 000 emplois à l\u0027hôpital",
+                              "description":  "Et suppression des franchises et participations forfaitaires.",
+                              "sourceUrl":  "https://www.pcf.fr/objectif_2"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Police",
+                              "title":  "Récépissé contre les contrôles au faciès",
+                              "description":  "Document attestant qu\u0027une personne a déjà été contrôlée.",
+                              "sourceUrl":  "https://www.pcf.fr/objectif_6"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  null,
+                              "title":  "Retraite à 60 ans à taux plein",
+                              "description":  "Pension de 75 % du salaire.",
+                              "sourceUrl":  "https://www.pcf.fr/objectif_1"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  null,
+                              "title":  "Pension minimale de 1 200 € net",
+                              "description":  "Garantie pour tous les retraités.",
+                              "sourceUrl":  "https://www.pcf.fr/objectif_1"
+                          },
+                          {
+                              "theme":  "L\u0027éducation et la formation",
+                              "topic":  null,
+                              "title":  "Classes de 15, 20 et 25 élèves maximum",
+                              "description":  "En maternelle, primaire et secondaire.",
+                              "sourceUrl":  "https://www.pcf.fr/objectif_2"
+                          },
+                          {
+                              "theme":  "L\u0027éducation et la formation",
+                              "topic":  "Jeunesse",
+                              "title":  "850 € par mois pour les étudiants",
+                              "description":  "Allocation garantie pour tous les étudiants.",
+                              "sourceUrl":  "https://www.pcf.fr/objectif_3"
+                          },
+                          {
+                              "theme":  "La fiscalité",
+                              "topic":  null,
+                              "title":  "Rétablir l\u0027ISF et tripler son montant",
+                              "description":  "Impôt sur les sociétés modulé selon l\u0027emploi et l\u0027environnement ; droits de succession plus progressifs.",
+                              "sourceUrl":  "https://www.pcf.fr/moyen_1"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Temps de travail",
+                              "title":  "Semaine de 32 heures",
+                              "description":  "Sans perte de salaire.",
+                              "sourceUrl":  "https://www.pcf.fr/objectif_1"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Services publics",
+                              "title":  "500 000 recrutements dans la fonction publique",
+                              "description":  "Dont hôpitaux, Ehpad, éducation, énergie, justice et police de proximité.",
+                              "sourceUrl":  "https://www.pcf.fr/objectif_2"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Banques",
+                              "title":  "Nationaliser BNP-Paribas, Société Générale et Axa",
+                              "description":  "Pôle financier public orientant le crédit vers l\u0027emploi ; fonds de développement de 250 Md€.",
+                              "sourceUrl":  "https://www.pcf.fr/moyen_1"
+                          },
+                          {
+                              "theme":  "Les inégalités sociales",
+                              "topic":  "Égalité femmes-hommes",
+                              "title":  "1 Md€ contre les violences sexistes et sexuelles",
+                              "description":  "Et égalité salariale en six mois dans le public, un an dans le privé.",
+                              "sourceUrl":  "https://www.pcf.fr/objectif_5"
+                          },
+                          {
+                              "theme":  "L\u0027environnement",
+                              "topic":  "Énergie",
+                              "title":  "Au moins six EPR supplémentaires",
+                              "description":  "Avec 140 Md€ par an pour le climat et 700 000 logements rénovés par an.",
+                              "sourceUrl":  "https://www.pcf.fr/objectif_4"
+                          },
+                          {
+                              "theme":  "Le logement",
+                              "topic":  null,
+                              "title":  "200 000 logements sociaux par an",
+                              "description":  "Et 10 Md€ par an pour rénover 700 000 logements.",
+                              "sourceUrl":  "https://www.pcf.fr/objectif_6"
+                          },
+                          {
+                              "theme":  "La construction européenne",
+                              "topic":  null,
+                              "title":  "Sortir de la règle des 3 % de déficit",
+                              "description":  "Et du « carcan austéritaire » du pacte de stabilité européen.",
+                              "sourceUrl":  "https://www.pcf.fr/moyen_3"
+                          }
+                      ]
+    },
+    {
+        "id":  "marine-tondelier",
+        "name":  "Marine Tondelier",
+        "party":  "Les Écologistes",
+        "status":  "Declared",
+        "orientation":  "Left",
+        "summary":  "Secrétaire nationale des Écologistes. Candidate déclarée depuis le 21 septembre 2026. Programme « Pour une prospérité écologique » adopté en juillet 2026 (550 mesures numérotées).",
+        "programUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf",
+        "electorate":  "Les Écologistes",
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Huma2023MarineTondelier_%28cropped%29.jpg/330px-Huma2023MarineTondelier_%28cropped%29.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Marine_Tondelier",
+        "verified":  true,
+        "proposals":  [
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "SMIC",
+                              "title":  "SMIC à 2 000 € brut par mois dès 2027",
+                              "description":  "Avec un soutien ciblé aux TPE, PME et associations (baisse du taux réduit d\u0027impôt sur les sociétés et de la taxe sur les salaires).",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=55"
+                          },
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "Énergie",
+                              "title":  "Découpler le prix de l\u0027électricité de celui des énergies fossiles",
+                              "description":  "Baisse de la fiscalité sur l\u0027électricité et de la TVA sur l\u0027abonnement, tarification progressive, « contrats pour différence ».",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=16"
+                          },
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "Fonctionnaires",
+                              "title":  "Indexer le point d\u0027indice sur l\u0027inflation",
+                              "description":  "Pour améliorer les traitements des fonctionnaires.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=55"
+                          },
+                          {
+                              "theme":  "Le système de santé",
+                              "topic":  "Accès aux soins",
+                              "title":  "2 000 nouveaux centres de santé d\u0027ici 2030",
+                              "description":  "Notamment en zones rurales et quartiers prioritaires, avec généralistes, infirmiers, psychologues, kinésithérapeutes et dentistes.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=114"
+                          },
+                          {
+                              "theme":  "Le système de santé",
+                              "topic":  "Dépassements d\u0027honoraires",
+                              "title":  "Plafonner les dépassements d\u0027honoraires",
+                              "description":  "Limités à 50 % du tarif de la Sécurité sociale et interdits pour la moitié des ménages les moins aisés.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=111"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Police",
+                              "title":  "Créer une police nationale de proximité",
+                              "description":  "Rétablir un lien quotidien avec la population et sortir de la « politique du chiffre ».",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=164"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Contrôle de la police",
+                              "title":  "Remplacer l\u0027IGPN et l\u0027IGGN par un organisme indépendant",
+                              "description":  "Contrôle des forces de l\u0027ordre confié à un nouvel organisme indépendant.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=165"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Narcotrafic",
+                              "title":  "Plus de moyens financiers et cyber contre le narcotrafic",
+                              "description":  "Pour la police et la justice, afin de remonter les circuits financiers.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=183"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Drogues",
+                              "title":  "Légaliser et encadrer le cannabis",
+                              "description":  "Production, vente et consommation encadrées ; distribution par des structures à but non lucratif ; publicité interdite.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=184"
+                          },
+                          {
+                              "theme":  "La dette et les déficits",
+                              "topic":  "Dette",
+                              "title":  "Stabiliser le niveau de la dette publique",
+                              "description":  "Trajectoire stable par la justice fiscale ; moins de dette indexée sur l\u0027inflation ; davantage de créanciers nationaux et européens.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=68"
+                          },
+                          {
+                              "theme":  "La dette et les déficits",
+                              "topic":  "Finances publiques",
+                              "title":  "Un « pacte fiscal vert » 2027-2032",
+                              "description":  "Loi de programmation des finances publiques conciliant transition écologique et engagements européens.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=66"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  "Âge de départ",
+                              "title":  "Abroger la retraite à 64 ans",
+                              "description":  "Retour immédiat à un âge minimum de 62 ans ; viser 60 ans, d\u0027abord pour les carrières longues et pénibles.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=116"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  "Financement",
+                              "title":  "Financer les retraites par de nouvelles cotisations",
+                              "description":  "Sur l\u0027épargne salariale, l\u0027intéressement, la participation et les actions gratuites ; +0,2 point de cotisation vieillesse par an.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=117"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  "Petites pensions",
+                              "title":  "Porter les petites retraites au seuil de pauvreté",
+                              "description":  "Hausse progressive du minimum contributif et de l\u0027ASPA ; réforme des retraites agricoles.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=117"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  "Nationalité",
+                              "title":  "Droit du sol pour tous les enfants nés en France",
+                              "description":  "Quelle que soit la situation des parents, y compris à Mayotte ; accès facilité à la nationalité.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=178"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  "Europe",
+                              "title":  "Créer des voies légales et sécurisées d\u0027immigration",
+                              "description":  "Révision du Pacte européen sur la migration et l\u0027asile ; répartition des migrants au prorata de la population et de la richesse des pays.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=179"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  "Droits",
+                              "title":  "Garantir les droits fondamentaux des personnes exilées",
+                              "description":  "Scolarisation de tous les enfants, accès à l\u0027AME, suppression des délais de carence.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=178"
+                          },
+                          {
+                              "theme":  "L\u0027éducation et la formation",
+                              "topic":  "Primaire",
+                              "title":  "19 élèves par classe en primaire en 2032",
+                              "description":  "Et 12 élèves en éducation prioritaire (REP et REP+).",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=90"
+                          },
+                          {
+                              "theme":  "L\u0027éducation et la formation",
+                              "topic":  "Enseignants",
+                              "title":  "Salaires des enseignants +15 % en 5 ans",
+                              "description":  "Ainsi que des personnels administratifs, éducatifs, médico-sociaux et des AESH.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=90"
+                          },
+                          {
+                              "theme":  "L\u0027éducation et la formation",
+                              "topic":  "Enseignement privé",
+                              "title":  "Intégrer les établissements privés au service public de l\u0027éducation",
+                              "description":  null,
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=92"
+                          },
+                          {
+                              "theme":  "La fiscalité",
+                              "topic":  "Patrimoine",
+                              "title":  "Rétablir l\u0027ISF avec un volet climatique",
+                              "description":  "Plus une taxe Zucman de 2 % au-delà de 100 M€ de patrimoine et une exit tax élargie.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=66"
+                          },
+                          {
+                              "theme":  "La fiscalité",
+                              "topic":  "TVA",
+                              "title":  "TVA verte",
+                              "description":  "Taux réduits sur les biens de première nécessité et les produits écologiques ; relevés sur le luxe et les produits nocifs (ultra-transformés, vols intérieurs…).",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=67"
+                          },
+                          {
+                              "theme":  "La fiscalité",
+                              "topic":  "Capital",
+                              "title":  "Taxer plus fortement le capital que le travail",
+                              "description":  null,
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=68"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Temps de travail",
+                              "title":  "32 heures dans les métiers pénibles ou de nuit",
+                              "description":  "Sans perte de salaire, en conditionnant les aides aux entreprises ; compte épargne-temps universel.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=57"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Chômage",
+                              "title":  "Garantie d\u0027emploi pour les chômeurs de 55 ans",
+                              "description":  "En étendant le dispositif Territoires zéro chômeur de longue durée.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=57"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Climat",
+                              "title":  "Congé climatique de 5 jours par an",
+                              "description":  "Face aux températures extrêmes ou aux catastrophes climatiques.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=57"
+                          },
+                          {
+                              "theme":  "Les inégalités sociales",
+                              "topic":  "Minima sociaux",
+                              "title":  "Remplacer le RSA par une « garantie d\u0027autonomie »",
+                              "description":  "Montant porté à 50 % du SMIC net, ouvert dès 18 ans aux personnes fiscalement indépendantes, sans les 15 heures d\u0027activité obligatoires.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=119"
+                          },
+                          {
+                              "theme":  "Les inégalités sociales",
+                              "topic":  "Aides au logement",
+                              "title":  "APL revalorisées de 10 %",
+                              "description":  "Avec un mécanisme empêchant leur répercussion sur les loyers.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=119"
+                          },
+                          {
+                              "theme":  "Les inégalités sociales",
+                              "topic":  "Salaires",
+                              "title":  "Écart de salaires limité de 1 à 20 en entreprise",
+                              "description":  "Entre la rémunération des dirigeants et le salaire médian de l\u0027entreprise.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=55"
+                          },
+                          {
+                              "theme":  "L\u0027environnement",
+                              "topic":  "Nucléaire",
+                              "title":  "Planifier la sortie du nucléaire",
+                              "description":  "Fin des programmes EPR-2 et SMR ; arrêt progressif du parc étalé sur une vingtaine d\u0027années.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=17"
+                          },
+                          {
+                              "theme":  "L\u0027environnement",
+                              "topic":  "Énergies renouvelables",
+                              "title":  "44 % d\u0027électricité renouvelable en 2030",
+                              "description":  "Loi de programmation énergie-climat et révision de la PPE3.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=16"
+                          },
+                          {
+                              "theme":  "L\u0027environnement",
+                              "topic":  "Chauffage",
+                              "title":  "Fin des chauffages au fioul en 2032",
+                              "description":  null,
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=21"
+                          },
+                          {
+                              "theme":  "Le logement",
+                              "topic":  "Loyers",
+                              "title":  "Généraliser l\u0027encadrement des loyers",
+                              "description":  "À toutes les villes universitaires, avec des amendes alourdies et une garantie universelle des loyers.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=20"
+                          },
+                          {
+                              "theme":  "Le logement",
+                              "topic":  "Rénovation",
+                              "title":  "500 000 rénovations performantes par an",
+                              "description":  "Pour sortir un million de personnes par an de la précarité énergétique ; travaux pris en charge pour les propriétaires modestes.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=21"
+                          },
+                          {
+                              "theme":  "Le logement",
+                              "topic":  "Logements vacants",
+                              "title":  "Utiliser le droit de réquisition des logements vacants",
+                              "description":  null,
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=20"
+                          },
+                          {
+                              "theme":  "Le rôle de la France dans le monde",
+                              "topic":  "Défense",
+                              "title":  "Un commandement militaire européen intégré",
+                              "description":  "Sous la tutelle du Conseil de l\u0027UE, sans pouvoir mobiliser directement les armées nationales.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=195"
+                          },
+                          {
+                              "theme":  "Le rôle de la France dans le monde",
+                              "topic":  "Ukraine",
+                              "title":  "140 Md€ d\u0027avoirs russes gelés pour l\u0027Ukraine",
+                              "description":  "Affectés aux réparations de guerre et au remboursement du prêt européen.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=197"
+                          },
+                          {
+                              "theme":  "Le rôle de la France dans le monde",
+                              "topic":  "Ukraine",
+                              "title":  "Stopper les importations de gaz, d\u0027uranium et d\u0027engrais russes",
+                              "description":  "Ainsi que biélorusses.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=197"
+                          },
+                          {
+                              "theme":  "L\u0027intelligence artificielle",
+                              "topic":  "Régulation",
+                              "title":  "« IA Act II » avec un droit au retrait de l\u0027IA",
+                              "description":  "Droit de refuser l\u0027IA dans les logiciels, régulation renforcée des grands modèles, puce IA européenne.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=82"
+                          },
+                          {
+                              "theme":  "L\u0027intelligence artificielle",
+                              "topic":  "Data centers",
+                              "title":  "Encadrer l\u0027implantation des data centers",
+                              "description":  "Fin de l\u0027exemption d\u0027étude d\u0027impact, seuils maximaux, planification de leur consommation d\u0027électricité et d\u0027eau.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=82"
+                          },
+                          {
+                              "theme":  "La construction européenne",
+                              "topic":  "Institutions",
+                              "title":  "Un « saut fédéral » européen",
+                              "description":  "Vote à la majorité qualifiée à la place du veto national (droits fondamentaux, protection sociale, fiscalité, politique étrangère).",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=190"
+                          },
+                          {
+                              "theme":  "La construction européenne",
+                              "topic":  "Budget",
+                              "title":  "Budget européen à 2 % du PIB en 2035",
+                              "description":  "Puis 5 % en 2050.",
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=190"
+                          },
+                          {
+                              "theme":  "La construction européenne",
+                              "topic":  "Climat",
+                              "title":  "Refuser l\u0027extension du marché carbone aux particuliers",
+                              "description":  null,
+                              "sourceUrl":  "https://lesecologistes.fr/document/6U1S2oqef5fsSsPej3SkeR/vf2-1307-programme.pdf#page=18"
+                          }
+                      ]
+    },
+    {
+        "id":  "nathalie-arthaud",
+        "name":  "Nathalie Arthaud",
+        "party":  "Lutte ouvrière",
+        "status":  "Declared",
+        "orientation":  "FarLeft",
+        "summary":  "Porte-parole de Lutte ouvrière. Revendications présentées comme « objectifs de lutte » plutôt que promesses électorales.",
+        "programUrl":  "https://www.nathalie-arthaud.info",
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Nathalie_Arthaud_%28LO%29_19-05-2024.jpg/330px-Nathalie_Arthaud_%28LO%29_19-05-2024.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Nathalie_Arthaud",
+        "verified":  true,
+        "proposals":  [
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "SMIC",
+                              "title":  "SMIC à 2 200 € net",
+                              "description":  "Minimum présenté comme nécessaire pour vivre dignement.",
+                              "sourceUrl":  "https://www.lutte-ouvriere.org/portail/brochures/meeting-26-septembre-2026-discours-nathalie-arthaud-197446.html"
+                          },
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "Salaires",
+                              "title":  "Échelle mobile des salaires",
+                              "description":  "Indexer salaires, pensions et allocations sur les prix.",
+                              "sourceUrl":  "https://www.lutte-ouvriere.org/portail/brochures/meeting-26-septembre-2026-discours-nathalie-arthaud-197446.html"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Temps de travail",
+                              "title":  "Répartir le travail sans perte de salaire",
+                              "description":  "Partager le travail entre tous plutôt que licencier.",
+                              "sourceUrl":  "https://www.lutte-ouvriere.org/portail/brochures/meeting-26-septembre-2026-discours-nathalie-arthaud-197446.html"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Licenciements",
+                              "title":  "Interdiction des licenciements",
+                              "description":  "« On ne licencie personne ».",
+                              "sourceUrl":  "https://www.lutte-ouvriere.org/portail/brochures/meeting-26-septembre-2026-discours-nathalie-arthaud-197446.html"
+                          }
+                      ]
+    },
+    {
+        "id":  "nicolas-dupont-aignan",
+        "name":  "Nicolas Dupont-Aignan",
+        "party":  "Debout la France",
+        "status":  "Declared",
+        "orientation":  "Right",
+        "summary":  "Président de Debout la France, candidat en 2012, 2017 et 2022. Programme en cours d\u0027actualisation pour 2027 : certaines pages datent du programme précédent.",
+        "programUrl":  "https://www.debout-la-france.fr/notre-projet/",
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Nicolas_Dupont-Aignan%2C_homme_politique_fran%C3%A7ais.jpg/330px-Nicolas_Dupont-Aignan%2C_homme_politique_fran%C3%A7ais.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Nicolas_Dupont-Aignan",
+        "verified":  false,
+        "proposals":  [
+                          {
+                              "theme":  "Le pouvoir d\u0027achat",
+                              "topic":  "Salaires",
+                              "title":  "+8 % de salaire net jusqu\u0027à 3 SMIC",
+                              "description":  "L\u0027équivalent d\u0027un 13e mois, financé par la baisse des cotisations salariales.",
+                              "sourceUrl":  "https://www.debout-la-france.fr/projet/economie-travail/"
+                          },
+                          {
+                              "theme":  "Le système de santé",
+                              "topic":  "Hôpital",
+                              "title":  "10 000 lits de réanimation",
+                              "description":  "Doubler le nombre de lits de réanimation en cinq ans.",
+                              "sourceUrl":  "https://www.debout-la-france.fr/projet/sante/"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Police",
+                              "title":  "10 000 policiers et gendarmes de plus",
+                              "description":  "En cinq ans, plus 10 000 douaniers et policiers aux frontières.",
+                              "sourceUrl":  "https://www.debout-la-france.fr/projet/securite/"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Prisons",
+                              "title":  "40 000 nouvelles places de prison",
+                              "description":  "Et 20 000 surveillants supplémentaires.",
+                              "sourceUrl":  "https://www.debout-la-france.fr/projet/securite/"
+                          },
+                          {
+                              "theme":  "La dette et les déficits",
+                              "topic":  null,
+                              "title":  "130 Md€ d\u0027économies sur 5 ans",
+                              "description":  "Ramener le déficit sous 3 % du PIB.",
+                              "sourceUrl":  "https://www.debout-la-france.fr/projet/economie-travail/"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  null,
+                              "title":  "Maintenir l\u0027âge de départ actuel",
+                              "description":  "Garder l\u0027âge minimum et la durée de cotisation aux niveaux actuels ; financer par l\u0027emploi et la politique familiale.",
+                              "sourceUrl":  "https://www.debout-la-france.fr/projet/retraites/"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  null,
+                              "title":  "Pensions indexées au minimum sur l\u0027inflation",
+                              "description":  "Fin des périodes de gel des pensions.",
+                              "sourceUrl":  "https://www.debout-la-france.fr/projet/retraites/"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  "Frontières",
+                              "title":  "Sortir de Schengen et 10 000 agents aux frontières",
+                              "description":  "Rétablir le contrôle aux frontières nationales.",
+                              "sourceUrl":  "https://www.debout-la-france.fr/projet/immigration-et-assimilation/"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Temps de travail",
+                              "title":  "Heures supplémentaires défiscalisées",
+                              "description":  "Au-delà de 1 607 heures par an, dans la limite de 100 heures.",
+                              "sourceUrl":  "https://www.debout-la-france.fr/projet/economie-travail/"
+                          },
+                          {
+                              "theme":  "L\u0027environnement",
+                              "topic":  "Énergie",
+                              "title":  "Nucléaire à 70 % minimum de l\u0027électricité",
+                              "description":  "Et redéploiement des soutiens au solaire et à l\u0027éolien vers l\u0027isolation et le nucléaire.",
+                              "sourceUrl":  "https://www.debout-la-france.fr/projet/environnement/"
+                          },
+                          {
+                              "theme":  "Le logement",
+                              "topic":  "Accession",
+                              "title":  "Prêt à taux zéro élargi",
+                              "description":  "Relever le plafond du PTZ de 100 000 €.",
+                              "sourceUrl":  "https://www.debout-la-france.fr/projet/logement/"
+                          },
+                          {
+                              "theme":  "Le rôle de la France dans le monde",
+                              "topic":  "Défense",
+                              "title":  "Défense à 2,5 % du PIB",
+                              "description":  "Et sortie du commandement intégré de l\u0027OTAN.",
+                              "sourceUrl":  "https://www.debout-la-france.fr/projet/defense/"
+                          }
+                      ]
+    },
+    {
+        "id":  "natacha-polony",
+        "name":  "Natacha Polony",
+        "party":  "Sans parti (revue L\u0027Audace !)",
+        "status":  "Declared",
+        "orientation":  "Other",
+        "summary":  "Journaliste et essayiste, directrice de la revue L\u0027Audace !. Candidate déclarée depuis le 14 octobre 2026, sous le slogan « Nous sommes la France ».",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Natacha_Polony_Cannes_2015.jpg/330px-Natacha_Polony_Cannes_2015.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Natacha_Polony",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "david-lisnard",
+        "name":  "David Lisnard",
+        "party":  "Nouvelle Énergie",
+        "status":  "Declared",
+        "orientation":  "Right",
+        "summary":  "Maire de Cannes, président de l\u0027Association des maires de France (réélu le 25 novembre 2026), fondateur de Nouvelle Énergie. Candidat déclaré depuis le 31 mars 2026, date de son départ des Républicains ; il reste favorable à une primaire de la droite.",
+        "programUrl":  "https://www.unenouvelleenergie.fr/notre-programme/",
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/David_Lisnard_en_2026.jpg/330px-David_Lisnard_en_2026.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/David_Lisnard",
+        "verified":  true,
+        "proposals":  [
+                          {
+                              "theme":  "L\u0027éducation et la formation",
+                              "topic":  "École",
+                              "title":  "Supprimer la carte scolaire et créer un chèque-éducation",
+                              "description":  "Libre choix de l\u0027école, garanti par la transparence des résultats et l\u0027instauration progressive d\u0027un chèque-éducation.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/education/"
+                          },
+                          {
+                              "theme":  "L\u0027éducation et la formation",
+                              "topic":  "Enseignants",
+                              "title":  "+20 % de rémunération des enseignants en cinq ans",
+                              "description":  "Conditionnée à une réorganisation : autonomie accrue, présence renforcée dans l\u0027établissement, formation continue obligatoire.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/education/"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  null,
+                              "title":  "Diviser par huit la délivrance de titres de séjour",
+                              "description":  "Avec des quotas de main-d\u0027œuvre qualifiée et un regroupement familial conditionné à des ressources et à des tests d\u0027intégration.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+                          },
+                          {
+                              "theme":  "L\u0027immigration",
+                              "topic":  "AME",
+                              "title":  "Remplacer l\u0027Aide médicale d\u0027État par une aide d\u0027urgence",
+                              "description":  "Économie annoncée de 700 millions d\u0027euros.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+                          },
+                          {
+                              "theme":  "Le système de santé",
+                              "topic":  "Formation",
+                              "title":  "Doubler le nombre d\u0027étudiants en médecine d\u0027ici 2030",
+                              "description":  "Et supprimer Parcoursup, simplifier la LAS/PASS, autoriser l\u0027exercice sous supervision dès la 5e année.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/sante/"
+                          },
+                          {
+                              "theme":  "Le système de santé",
+                              "topic":  "Organisation",
+                              "title":  "Supprimer les agences régionales de santé",
+                              "description":  "Transférer leurs responsabilités aux préfets et aux élus ; les maires retrouvent la présidence des conseils d\u0027administration des hôpitaux.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/sante/"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Justice",
+                              "title":  "Peines planchers pour les récidivistes, fin des réductions de peine automatiques",
+                              "description":  "Et une sanction systématique, même courte, dès la première infraction.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+                          },
+                          {
+                              "theme":  "La sécurité",
+                              "topic":  "Mineurs",
+                              "title":  "Majorité pénale abaissée à 16 ans",
+                              "description":  "Inversion de l\u0027excuse de minorité dès 13 ans et internats disciplinaires fermés.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  null,
+                              "title":  "Âge légal de la retraite à 65 ans",
+                              "description":  "Préalable à une réforme combinant répartition et capitalisation.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+                          },
+                          {
+                              "theme":  "Les retraites",
+                              "topic":  "Capitalisation",
+                              "title":  "Socle par répartition et minimum vieillesse à 1 000 € par mois",
+                              "description":  "Les autres régimes évoluent vers la capitalisation, à partir des cotisations obligatoires.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Contrat de travail",
+                              "title":  "Contrat de travail unique pour les nouveaux emplois",
+                              "description":  "Fusion du CDI et du CDD, avec des indemnités de licenciement progressives.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+                          },
+                          {
+                              "theme":  "L\u0027emploi",
+                              "topic":  "Insertion",
+                              "title":  "Charges patronales négatives pour embaucher des allocataires du RSA",
+                              "description":  "Pour les personnes au RSA depuis plus de deux ans.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+                          },
+                          {
+                              "theme":  "La fiscalité",
+                              "topic":  "Entreprises",
+                              "title":  "Supprimer la C3S et la CVAE",
+                              "description":  "Poursuivre la baisse des impôts de production et réformer les droits de succession sur les entreprises.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+                          },
+                          {
+                              "theme":  "La dette et les déficits",
+                              "topic":  null,
+                              "title":  "Une « règle d\u0027or » de limitation des déficits publics",
+                              "description":  "Inscrite dans les institutions, avec un plan de lutte contre les gaspillages et doublons pendant cinq ans.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/"
+                          },
+                          {
+                              "theme":  "La construction européenne",
+                              "topic":  null,
+                              "title":  "Négocier un traité de démocratisation de l\u0027Europe",
+                              "description":  "Et permettre un référendum quand des règles supranationales bloquent l\u0027exercice de la souveraineté.",
+                              "sourceUrl":  "https://www.unenouvelleenergie.fr/notre-programme/etre-maitre-de-notre-destin/"
+                          }
+                      ]
+    },
+    {
+        "id":  "bernard-cazeneuve",
+        "name":  "Bernard Cazeneuve",
+        "party":  "La Convention",
+        "status":  "Declared",
+        "orientation":  "Left",
+        "summary":  "Ancien Premier ministre (2016-2017). Candidat déclaré depuis le 16 juillet 2026, sans passer par la primaire socialiste, sous le slogan « Tenir la promesse de la France ».",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg/330px-Bernard_Cazeneuve%2C_%2842399145362%29_%28cropped%29.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Bernard_Cazeneuve",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "karim-bouamrane",
+        "name":  "Karim Bouamrane",
+        "party":  "Parti socialiste",
+        "status":  "Declared",
+        "orientation":  "Left",
+        "summary":  "Maire de Saint-Ouen-sur-Seine, vice-président du conseil départemental de la Seine-Saint-Denis. Candidat déclaré depuis le 9 juin 2026, sous le slogan « La France humaine et forte ».",
+        "programUrl":  null,
+        "electorate":  "Parti socialiste",
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Karim_Bouamrane_en_2026_%28cropped%29.jpg/330px-Karim_Bouamrane_en_2026_%28cropped%29.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Karim_Bouamrane",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "delphine-batho",
+        "name":  "Delphine Batho",
+        "party":  "Génération écologie",
+        "status":  "Declared",
+        "orientation":  "Left",
+        "summary":  "Présidente de Génération écologie, députée des Deux-Sèvres, ancienne ministre de l\u0027Écologie. Candidate déclarée depuis le 25 novembre 2025, sous le slogan « L\u0027espérance ».",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Delphine_Batho_%28cropped-2%29.png/330px-Delphine_Batho_%28cropped-2%29.png",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Delphine_Batho",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "selma-labib",
+        "name":  "Selma Labib",
+        "party":  "NPA – Révolutionnaires",
+        "status":  "Declared",
+        "orientation":  "FarLeft",
+        "summary":  "Porte-parole du NPA – Révolutionnaires. Candidature annoncée par son parti le 17 juin 2026.",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  null,
+        "photoCreditUrl":  null,
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "florian-philippot",
+        "name":  "Florian Philippot",
+        "party":  "Les Patriotes",
+        "status":  "Declared",
+        "orientation":  "FarRight",
+        "summary":  "Président des Patriotes, ancien vice-président du Front national. Candidat déclaré depuis le 9 mai 2026 ; il se dit prêt à se retirer au profit d\u0027une candidature souverainiste « plus rassembleuse ».",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/2022-04-16_16-49-26_MAM-Paris_02.jpg/330px-2022-04-16_16-49-26_MAM-Paris_02.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Florian_Philippot",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "teddy-riner",
+        "name":  "Teddy Riner",
+        "party":  "Sans étiquette",
+        "status":  "Declared",
+        "orientation":  "Other",
+        "summary":  "Judoka, champion olympique et du monde. Candidat déclaré depuis le 9 novembre 2026, « ni à droite, ni à gauche », sous le slogan « La France qu\u0027on veut ». Programme non publié au 29 novembre 2026 : seules des orientations ont été données dans la presse.",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Teddy_Riner_Cannes_2016.jpg/330px-Teddy_Riner_Cannes_2016.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Teddy_Riner",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "francois-ruffin",
+        "name":  "François Ruffin",
+        "party":  "Debout !",
+        "status":  "Withdrawn",
+        "orientation":  "Left",
+        "summary":  "Député de la Somme, président de Debout !. Candidat déclaré le 1er avril 2025, il a retiré sa candidature le 21 novembre 2026, faute de « grande primaire » de toute la gauche.",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Fran%C3%A7ois_Ruffin_%28cropped%29.jpg/330px-Fran%C3%A7ois_Ruffin_%28cropped%29.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Ruffin",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "francois-asselineau",
+        "name":  "François Asselineau",
+        "party":  "Union populaire républicaine",
+        "status":  "Declared",
+        "orientation":  "Other",
+        "summary":  "Président de l\u0027Union populaire républicaine, candidat en 2017 (0,92 %). Candidat déclaré depuis le 31 août 2023, sous le slogan « La France retrouvée ».",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Fran%C3%A7ois_ASSELINEAU.jpg/330px-Fran%C3%A7ois_ASSELINEAU.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Fran%C3%A7ois_Asselineau",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "olivier-becht",
+        "name":  "Olivier Becht",
+        "party":  "Renaissance / Agir",
+        "status":  "Declared",
+        "orientation":  "Center",
+        "summary":  "Député du Haut-Rhin, ancien ministre délégué au Commerce extérieur. Candidat déclaré depuis le 24 septembre 2026, sous le slogan « Le projet France ».",
+        "programUrl":  null,
+        "electorate":  "Majorité présidentielle",
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Olivier_Becht_2023_%28cropped%29.jpg/330px-Olivier_Becht_2023_%28cropped%29.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Olivier_Becht",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "gilles-platret",
+        "name":  "Gilles Platret",
+        "party":  "Divers droite",
+        "status":  "Declared",
+        "orientation":  "Right",
+        "summary":  "Maire de Chalon-sur-Saône, ancien vice-président des Républicains. Candidat déclaré depuis le 8 octobre 2026, sous le slogan « Parlons de la France ! ».",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  null,
+        "photoCreditUrl":  null,
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "anasse-kazib",
+        "name":  "Anasse Kazib",
+        "party":  "Révolution permanente",
+        "status":  "Declared",
+        "orientation":  "FarLeft",
+        "summary":  "Cheminot, porte-parole de Révolution permanente. Candidat déclaré depuis le 1er juin 2026, sous le slogan « Faire entendre la voix de notre classe ».",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Anasse_Kazib%2C_d%C3%A9cembre_2021.jpg/330px-Anasse_Kazib%2C_d%C3%A9cembre_2021.jpg",
+        "photoCreditUrl":  "https://fr.wikipedia.org/wiki/Anasse_Kazib",
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    },
+    {
+        "id":  "mira-markovic",
+        "name":  "Mira Markovic",
+        "party":  "Parti animaliste",
+        "status":  "Declared",
+        "orientation":  "Other",
+        "summary":  "Cofondatrice du Parti animaliste. Candidate déclarée depuis le 2 octobre 2026, sous le slogan « Les animaux ont leur candidate ».",
+        "programUrl":  null,
+        "electorate":  null,
+        "photoUrl":  null,
+        "photoCreditUrl":  null,
+        "verified":  false,
+        "proposals":  [
+
+                      ]
+    }
+]

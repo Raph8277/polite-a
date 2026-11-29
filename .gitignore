@@ -424,3 +424,34 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# ===== Politeia =====
+# Compilation
+bin/
+obj/
+artifacts/
+publish/
+TestResults/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+*.user
+*.suo
+*.rsuser
+.vscode/*
+!.vscode/extensions.json
+
+# Bases SQLite locales (politeia.db est reconstruite au démarrage, news.db contient des données d'exploitation)
+*.db
+*.db-shm
+*.db-wal
+
+# Secrets : jamais dans le dépôt
+*.env
+secrets.json
+appsettings.*.local.json
+.claude/settings.local.json
+
+# Fichier ayant contenu une clé d'API (désormais vide)
+docs/politeia

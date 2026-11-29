@@ -1,0 +1,207 @@
+@page "/"
+@page "/tableau-de-bord"
+@using Politeia.Web.Components.Shared
+@using Politeia.Web.Models
+@using Politeia.Web.Services
+@inject ICandidateRepository Repo
+@inject IIssueCatalog Catalog
+@inject Politeia.Web.Services.News.INewsStore NewsStore
+
+<PageTitle>Politeïa – Présidentielle 2027</PageTitle>
+
+<header class="home-hero">
+    <h1>La présidentielle 2027 en un coup d'œil</h1>
+    <MudText Class="mud-text-secondary">
+        Rapports de force, seconds tours testés, attentes des électeurs et propositions des candidats, toutes sourcées.
+    </MudText>
+</header>
+
+<nav class="entry-grid" aria-label="Par où commencer ?">
+    @foreach (var e in _entries)
+    {
+        <a class="entry-card" href="@e.Href">
+            <img src="@PlitoScript.ImageOf(e.Pose)" alt="" />
+            <div><b>@e.Title</b><span>@e.Hint</span></div>
+        </a>
+    }
+</nav>
+
+@if (_loaded)
+{
+    @* Chiffres clés *@
+    <MudGrid Class="mb-2">
+        <MudItem xs="6" md="3">
+            <MudPaper Outlined="true" Class="pa-4 h-100 stat-tile">
+                <MudText Typo="Typo.caption" Class="mud-text-secondary">Candidats déclarés</MudText>
+                <div class="stat-value">@_ranked.Count</div>
+                <MudText Typo="Typo.caption" Class="mud-text-secondary">@_tested testés dans les sondages récents</MudText>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="6" md="3">
+            <MudPaper Outlined="true" Class="pa-4 h-100 stat-tile">
+                <MudText Typo="Typo.caption" Class="mud-text-secondary">En tête au 1er tour</MudText>
+                <div class="stat-value">@IntentionBadge.Format(_leader.Intention)</div>
+                <MudLink Href="@($"/candidat/{_leader.Candidate.Id}")" Typo="Typo.caption">@_leader.Candidate.Name</MudLink>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="6" md="3">
+            <MudPaper Outlined="true" Class="pa-4 h-100 stat-tile">
+                <MudText Typo="Typo.caption" Class="mud-text-secondary">Enjeu n°1 des électeurs</MudText>
+                <div class="stat-value">@_topIssue.Total %</div>
+                <MudLink Href="@EnjeuHref(_topIssue)" Typo="Typo.caption">@_topIssue.Name</MudLink>
+            </MudPaper>
+        </MudItem>
+        <MudItem xs="6" md="3">
+            <MudPaper Outlined="true" Class="pa-4 h-100 stat-tile">
+                <MudText Typo="Typo.caption" Class="mud-text-secondary">Propositions sourcées</MudText>
+                <div class="stat-value">@_proposals</div>
+                <MudText Typo="Typo.caption" Class="mud-text-secondary">@_verified fiches vérifiées sur @_ranked.Count</MudText>
+            </MudPaper>
+        </MudItem>
+    </MudGrid>
+    <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-4">
+        @($"Dernier sondage de premier tour : terrain achevé le {_lastPoll:dd/MM/yyyy}. Les sondages mesurent un rapport de force à un moment donné, pas un résultat.")
+    </MudText>
+
+    <DailyBriefCard Class="mb-4" />
+
+    <MudGrid>
+        @* Premier tour *@
+        <MudItem xs="12" md="6">
+            <MudPaper Outlined="true" Class="pa-4 h-100 viz-card">
+                <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center">
+                    <MudText Typo="Typo.h6">Intentions de vote au 1er tour</MudText>
+                    <MudLink Href="/candidats" Typo="Typo.body2">Détail</MudLink>
+                </MudStack>
+                <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-3">Moyenne des scénarios des sondages récents.</MudText>
+                @foreach (var r in _ranked.Where(r => r.Intention is not null))
+                {
+                    <HBar Label="@r.Candidate.Name" Href="@($"/candidat/{r.Candidate.Id}")"
+                          Value="r.Intention!.Value" Max="_maxIntention" ValueText="@IntentionBadge.Format(r.Intention)" />
+                }
+                @if (_ranked.Any(r => r.Intention is null))
+                {
+                    <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-2">
+                        Non testés : @string.Join(", ", _ranked.Where(r => r.Intention is null).Select(r => r.Candidate.Name)).
+                    </MudText>
+                }
+            </MudPaper>
+        </MudItem>
+
+        @* Second tour *@
+        <MudItem xs="12" md="6">
+            <MudPaper Outlined="true" Class="pa-4 h-100 viz-card">
+                <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center">
+                    <MudText Typo="Typo.h6">Seconds tours testés</MudText>
+                    <MudLink Href="/second-tour" Typo="Typo.body2">Détail</MudLink>
+                </MudStack>
+                <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-3">
+                    Moyenne des sondages des @RunoffAnalysis.WindowDays derniers jours de chaque duel.
+                </MudText>
+                @foreach (var d in _duels)
+                {
+                    <div class="mb-3">
+                        <DuelBar A="d.A" B="d.B" PercentA="d.AverageA" PercentB="d.AverageB" />
+                        <MudText Typo="Typo.caption" Class="mud-text-secondary">
+                            @(d.Leader is { } l ? $"{l.Name} en tête de {Runoff.Points(d.Gap)}" : "Égalité")@(d.WithinMargin ? " · écart dans la marge d'erreur" : "")
+                        </MudText>
+                    </div>
+                }
+            </MudPaper>
+        </MudItem>
+
+        @* Enjeux *@
+        <MudItem xs="12" md="6">
+            <MudPaper Outlined="true" Class="pa-4 h-100 viz-card">
+                <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center">
+                    <MudText Typo="Typo.h6">Ce qui comptera pour le vote</MudText>
+                    <MudLink Href="/enjeux" Typo="Typo.body2">Détail</MudLink>
+                </MudStack>
+                <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-3">
+                    Part des électeurs citant l'enjeu (plusieurs réponses possibles) · @Catalog.Survey.Pollster
+                </MudText>
+                @foreach (var issue in Catalog.Survey.Issues.Take(6))
+                {
+                    <HBar Label="@issue.Name" Href="@EnjeuHref(issue)" Value="issue.Total" Max="100" ValueText="@($"{issue.Total} %")" />
+                }
+            </MudPaper>
+        </MudItem>
+
+        @* Actualités *@
+        <MudItem xs="12" md="6">
+            <MudPaper Outlined="true" Class="pa-4 h-100">
+                <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center">
+                    <MudText Typo="Typo.h6">Dernières actualités</MudText>
+                    <MudLink Href="/actualites" Typo="Typo.body2">Tout le fil</MudLink>
+                </MudStack>
+                <NewsList Items="_news" Compact="true" EmptyText="Le fil se remplit à la première mise à jour…" />
+            </MudPaper>
+        </MudItem>
+
+        @* Couverture *@
+        <MudItem xs="12" md="6">
+            <MudPaper Outlined="true" Class="pa-4 h-100 viz-card">
+                <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center">
+                    <MudText Typo="Typo.h6">Les programmes répondent-ils ?</MudText>
+                    <MudLink Href="/enjeux" Typo="Typo.body2">Matrice</MudLink>
+                </MudStack>
+                <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mb-3">
+                    Nombre de candidats ayant au moins une proposition sourcée sur chacun des 6 enjeux prioritaires.
+                </MudText>
+                @foreach (var issue in Catalog.Survey.Issues.Take(6))
+                {
+                    var n = _ranked.Count(r => r.Candidate.Proposals.Any(p => p.Theme == issue.Name));
+                    <HBar Label="@issue.Name" Href="@EnjeuHref(issue)" Value="n" Max="_ranked.Count" ValueText="@($"{n} / {_ranked.Count}")" />
+                }
+                <MudText Typo="Typo.caption" Class="mud-text-secondary d-block mt-2">
+                    Mesure l'avancement du recensement, pas la qualité des programmes.
+                </MudText>
+            </MudPaper>
+        </MudItem>
+    </MudGrid>
+}
+
+@code {
+    private sealed record Entry(string Href, string Title, string Hint, PlitoPose Pose);
+
+    // Les questions que se pose un électeur, chacune menant à la page qui y répond.
+    private static readonly Entry[] _entries =
+    [
+        new("/candidats", "Qui sont les candidats ?", "Fiches, partis et sondages", PlitoPose.Debout),
+        new("/enjeux", "Que proposent-ils ?", "Les propositions, enjeu par enjeu", PlitoPose.Reflechit),
+        new("/comparer", "Comparer les programmes", "Côte à côte, sur un même sujet", PlitoPose.Pouce),
+        new("/second-tour", "Et au second tour ?", "Les duels testés par les instituts", PlitoPose.BrasCroises),
+        new("/actualites", "Quoi de neuf ?", "Le fil de la presse, en continu", PlitoPose.Court),
+        new("/memo", "Comprendre les institutions", "Qui vote les lois, qui fait quoi", PlitoPose.GardeAVous)
+    ];
+
+    private bool _loaded;
+    private IReadOnlyList<RankedCandidate> _ranked = [];
+    private IReadOnlyList<RunoffDuel> _duels = [];
+    private RankedCandidate _leader = default!;
+    private Issue _topIssue = default!;
+    private int _tested, _proposals, _verified;
+    private double _maxIntention;
+    private DateOnly _lastPoll;
+    private IReadOnlyList<NewsItem> _news = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var polls = await Repo.GetPollsAsync();
+        _ranked = CandidateRanking.Rank(await Repo.GetAllAsync(), polls);
+        _duels = RunoffAnalysis.OrderByPlausibility(
+            RunoffAnalysis.Duels(await Repo.GetRunoffsAsync(), _ranked.Select(r => r.Candidate)), _ranked);
+
+        _leader = _ranked[0];
+        _topIssue = Catalog.Survey.Issues[0];
+        _tested = _ranked.Count(r => r.Intention is not null);
+        _maxIntention = _ranked.Max(r => r.Intention ?? 0);
+        _proposals = _ranked.Sum(r => r.Candidate.Proposals.Count);
+        _verified = _ranked.Count(r => r.Candidate.Verified);
+        _lastPoll = polls.Count > 0 ? polls.Max(p => p.FieldworkEnd) : default;
+        _news = await NewsStore.GetLatestAsync(6);
+        _loaded = _ranked.Count > 0;
+    }
+
+    private static string EnjeuHref(Issue issue) => $"/enjeux?enjeu={Uri.EscapeDataString(issue.Name)}";
+}

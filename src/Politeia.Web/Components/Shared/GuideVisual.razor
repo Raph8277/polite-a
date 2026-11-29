@@ -1,0 +1,131 @@
+@using Politeia.Web.Services
+@* Animation d'illustration d'une étape du guide civique. Purement décorative : le texte de l'étape dit tout.
+   Les animations sont en CSS (app.css, « Guide civique ») et s'arrêtent si l'utilisateur réduit les animations. *@
+
+@switch (Kind)
+{
+    case GuideVisualKind.Navette:
+        <div class="gv gv-navette" aria-hidden="true">
+            <div class="gv-building"><MudIcon Icon="@Icons.Material.Filled.Groups" /><span>Assemblée</span></div>
+            <div class="gv-lane"><span class="gv-doc"><MudIcon Icon="@Icons.Material.Filled.Description" /></span></div>
+            <div class="gv-building"><MudIcon Icon="@Icons.Material.Filled.AccountBalance" /><span>Sénat</span></div>
+        </div>
+        break;
+
+    case GuideVisualKind.Urne:
+        <div class="gv gv-urne" aria-hidden="true">
+            <svg viewBox="0 0 120 110">
+                <rect class="gv-ballot" x="44" y="0" width="32" height="40" rx="2" />
+                <line class="gv-ballot-line" x1="50" y1="12" x2="70" y2="12" />
+                <line class="gv-ballot-line" x1="50" y1="20" x2="66" y2="20" />
+                <rect class="gv-box" x="15" y="50" width="90" height="56" rx="6" />
+                <rect class="gv-slot" x="38" y="47" width="44" height="6" rx="3" />
+                <text x="60" y="86" text-anchor="middle" class="gv-box-label">URNE</text>
+            </svg>
+        </div>
+        break;
+
+    case GuideVisualKind.Majorite:
+        <div class="gv gv-majorite" aria-hidden="true">
+            <div class="gv-gauge"><span class="gv-gauge-fill"></span><span class="gv-gauge-mark"></span></div>
+            <div class="gv-gauge-labels"><span>0</span><span class="gv-gauge-half">50 % + 1</span><span>100 %</span></div>
+            @if (Caption is not null)
+            {
+                <div class="gv-caption"><MudIcon Icon="@Icons.Material.Filled.CheckCircle" Size="Size.Small" Class="gv-check" /> @Caption</div>
+            }
+        </div>
+        break;
+
+    case GuideVisualKind.HemicyclePlein or GuideVisualKind.HemicycleVide:
+        <div class="gv gv-hemicycle" aria-hidden="true">
+            <Hemicycle Composition="InstitutionMemo.Assembly.Composition!" Unit="députés" HideLegend="true"
+                       Animation="@(Kind == GuideVisualKind.HemicyclePlein ? "pop" : "fade")" />
+        </div>
+        break;
+
+    case GuideVisualKind.SenatMoitie:
+        <div class="gv gv-senat" aria-hidden="true">
+            <svg viewBox="0 0 200 110">
+                <path class="gv-half gv-half-1" d="M10,100 A90,90 0 0,1 100,10 L100,55 A45,45 0 0,0 55,100 Z" />
+                <path class="gv-half gv-half-2" d="M100,10 A90,90 0 0,1 190,100 L145,100 A45,45 0 0,0 100,55 Z" />
+                <text x="52" y="72" text-anchor="middle" class="gv-half-label">Série 1</text>
+                <text x="148" y="72" text-anchor="middle" class="gv-half-label">Série 2</text>
+            </svg>
+            <div class="gv-caption">Schéma : une moitié des sièges est renouvelée tous les trois ans.</div>
+        </div>
+        break;
+
+    case GuideVisualKind.Compteur:
+        <div class="gv gv-compteur" aria-hidden="true">
+            <span class="gv-counter"></span>
+            <span class="gv-counter-unit">@(Caption ?? "")</span>
+        </div>
+        break;
+
+    case GuideVisualKind.Balance:
+        <div class="gv gv-balance" aria-hidden="true">
+            <MudIcon Icon="@Icons.Material.Filled.Balance" Class="gv-balance-icon" />
+        </div>
+        break;
+
+    case GuideVisualKind.Tampon:
+        <div class="gv gv-tampon" aria-hidden="true">
+            <div class="gv-paper">
+                <span></span><span></span><span></span><span></span>
+                <div class="gv-stamp">@(Caption ?? "Approuvé")</div>
+            </div>
+        </div>
+        break;
+
+    case GuideVisualKind.Delai:
+        <div class="gv gv-delai" aria-hidden="true">
+            <div class="gv-days">
+                @for (var d = 1; d <= 40; d++)
+                {
+                    <span class="@(d >= 20 ? "gv-day gv-day-window" : "gv-day")" style="--d:@d"></span>
+                }
+            </div>
+            <div class="gv-gauge-labels"><span>Dissolution</span><span>J+20</span><span>J+40</span></div>
+        </div>
+        break;
+
+    case GuideVisualKind.Chrono:
+        <div class="gv gv-chrono" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+                <circle class="gv-chrono-track" cx="60" cy="60" r="50" />
+                <circle class="gv-chrono-ring" cx="60" cy="60" r="50" pathLength="100" />
+                <line class="gv-chrono-hand" x1="60" y1="60" x2="60" y2="18" />
+                <text x="60" y="88" text-anchor="middle" class="gv-chrono-label">@(Caption ?? "")</text>
+            </svg>
+        </div>
+        break;
+
+    case GuideVisualKind.Parchemin:
+        <div class="gv gv-parchemin" aria-hidden="true">
+            <div class="gv-scroll">
+                <span class="gv-scroll-title">@(Caption ?? "Déclaration des droits")</span>
+                @for (var l = 0; l < 6; l++)
+                {
+                    <span class="gv-scroll-line" style="--l:@l"></span>
+                }
+                <MudIcon Icon="@Icons.Material.Filled.HistoryEdu" Class="gv-quill" />
+            </div>
+        </div>
+        break;
+
+    case GuideVisualKind.None when Icon is not null:
+        @* Étape sans animation dédiée : l'emblème de la station, pour que tous les blocs aient la même allure. *@
+        <div class="gv gv-emblem" aria-hidden="true">
+            <span class="gv-emblem-icon"><MudIcon Icon="@Icon" /></span>
+            @if (Caption is not null) { <span class="gv-emblem-label">@Caption</span> }
+        </div>
+        break;
+}
+
+@code {
+    [Parameter] public GuideVisualKind Kind { get; set; }
+    [Parameter] public string? Caption { get; set; }
+
+    /// <summary>Icône affichée quand l'étape n'a pas d'animation dédiée (Kind = None).</summary>
+    [Parameter] public string? Icon { get; set; }
+}

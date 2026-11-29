@@ -1,0 +1,93 @@
+@using Politeia.Web.Services
+
+@* Jeu à manches : une situation, trois réponses illustrées, la réaction de Plito, puis le score final. *@
+<div class="sgame">
+    @if (_round < Rounds.Count)
+    {
+        var r = Rounds[_round];
+        var answered = _choice is not null;
+        <div class="sgame-card" @key="_round">
+            <div class="journey-plito">
+                <img src="@PlitoScript.ImageOf(!answered ? PlitoPose.Reflechit : _choice == r.Answer ? PlitoPose.Saute : PlitoPose.Gene)" alt="" class="journey-plito-img sgame-plito" />
+            </div>
+            <div class="sgame-body">
+                <span class="sgame-step">@Label @(_round + 1) / @Rounds.Count · score @_score</span>
+                <p class="sgame-question">@r.Text</p>
+                @if (Prompt is not null)
+                {
+                    <MudText Typo="Typo.body2" Class="mud-text-secondary mb-2">@Prompt</MudText>
+                }
+                <div class="sgame-choices" role="group" aria-label="Réponses proposées">
+                    @for (var c = 0; c < r.Choices.Count; c++)
+                    {
+                        var ci = c;
+                        var choice = r.Choices[ci];
+                        var css = !answered ? "" : ci == r.Answer ? "right" : ci == _choice ? "wrong" : "dim";
+                        <button type="button" class="sgame-choice @css" disabled="@answered" @onclick="() => Answer(ci)">
+                            @if (choice.Badge is not null) { <span class="sgame-choice-num">@choice.Badge</span> }
+                            <span class="sgame-choice-icon"><MudIcon Icon="@choice.Icon" Size="Size.Small" /></span>
+                            <span>@choice.Label</span>
+                        </button>
+                    }
+                </div>
+                @if (answered)
+                {
+                    <p class="quiz-explanation" role="status">
+                        <b>@(_choice == r.Answer ? "Bravo !" : $"Raté : la bonne réponse était « {r.Choices[r.Answer].Label} ».")</b> @r.Explanation
+                    </p>
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" EndIcon="@Icons.Material.Filled.ChevronRight" OnClick="Next" Class="mt-2">
+                        @(_round == Rounds.Count - 1 ? "Voir mon score" : "Question suivante")
+                    </MudButton>
+                }
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="sgame-card" role="status">
+            <div class="journey-plito">
+                <img src="@PlitoScript.ImageOf(_score == Rounds.Count ? PlitoPose.Saute : _score * 2 >= Rounds.Count ? PlitoPose.Pouce : PlitoPose.Gene)" alt="" class="journey-plito-img sgame-plito" />
+            </div>
+            <div class="sgame-body">
+                <span class="sgame-score">@_score / @Rounds.Count</span>
+                <p class="sgame-question">@(_score == Rounds.Count ? Perfect : _score * 2 >= Rounds.Count ? "Bien joué ! Revoyez les explications pour les questions manquées." : "Pas facile ! Relisez la page, puis retentez votre chance.")</p>
+                <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Refresh" OnClick="Restart">Rejouer</MudButton>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<GameRound> Rounds { get; set; } = [];
+
+    /// <summary>Nom d'une manche (« Situation », « Question »).</summary>
+    [Parameter] public string Label { get; set; } = "Question";
+
+    /// <summary>Consigne commune affichée sous chaque situation.</summary>
+    [Parameter] public string? Prompt { get; set; }
+
+    [Parameter] public string Perfect { get; set; } = "Sans faute ! Bravo.";
+
+    private int _round, _score;
+    private int? _choice;
+
+    private void Answer(int choice)
+    {
+        if (_choice is not null) return;
+        _choice = choice;
+        if (choice == Rounds[_round].Answer) _score++;
+    }
+
+    private void Next()
+    {
+        _round++;
+        _choice = null;
+    }
+
+    private void Restart()
+    {
+        _round = 0;
+        _score = 0;
+        _choice = null;
+    }
+}
